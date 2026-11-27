@@ -1,33 +1,44 @@
-/* DeadlineRadar Layout & Shell - layout.css */
+/* ==========================================================================
+   DeadlineRadar "Pastel Interactive Study Studio" Layout & Shell
+   Floating Modern Navigation, Glass Headers & Bento Workspaces
+   ========================================================================== */
 
 .app-wrapper {
   display: flex;
   min-height: 100vh;
   position: relative;
   background-color: var(--bg-body);
+  z-index: 1;
 }
 
-/* Sidebar Styling */
+/* ==========================================================================
+   Modern Floating Sidebar Panel
+   ========================================================================== */
+
 .app-sidebar {
-  width: 260px;
-  background-color: var(--bg-sidebar);
-  border-right: 1px solid var(--border-color);
+  width: 270px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid var(--border-pastel-lavender);
+  box-shadow: 4px 0 24px rgba(221, 208, 250, 0.25);
   display: flex;
   flex-direction: column;
   position: fixed;
   top: 0;
   bottom: 0;
   left: 0;
-  z-index: 50;
+  z-index: 60;
   transition: width var(--transition-smooth), transform var(--transition-smooth);
 }
 
 .app-sidebar.collapsed {
-  width: 78px;
+  width: 84px;
 }
 
+/* Sidebar Brand Header */
 .sidebar-header {
-  height: 72px;
+  height: 80px;
   padding: 0 1.25rem;
   display: flex;
   align-items: center;
@@ -38,51 +49,78 @@
 .sidebar-logo {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  color: var(--slate-900);
+  gap: 0.85rem;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
   font-weight: 800;
-  font-size: 1.2rem;
-  letter-spacing: -0.02em;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
   text-decoration: none;
 }
 
 .sidebar-logo-icon {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
-  color: var(--white);
+  background: linear-gradient(135deg, var(--pastel-lavender) 0%, var(--pastel-blue) 100%);
+  color: var(--pastel-lavender-dark);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(124, 58, 237, 0.28);
+  box-shadow: 0 6px 18px rgba(221, 208, 250, 0.6);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-spring);
+}
+
+.sidebar-logo:hover .sidebar-logo-icon {
+  transform: rotate(8deg) scale(1.06);
 }
 
 .sidebar-logo-text {
-  transition: opacity var(--transition-fast);
+  display: flex;
+  flex-direction: column;
   white-space: nowrap;
+  transition: opacity var(--transition-fast);
+}
+
+.sidebar-logo-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--text-primary), var(--primary-700));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sidebar-logo-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pastel-lavender-dark);
 }
 
 .app-sidebar.collapsed .sidebar-logo-text {
   display: none;
 }
 
+/* Sidebar Navigation Items */
 .sidebar-nav {
   flex: 1;
-  padding: 1.25rem 0.75rem;
+  padding: 1.25rem 0.85rem;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.35rem;
 }
 
 .nav-section-label {
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.68rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--slate-400);
-  padding: 0.75rem 0.75rem 0.35rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 0.85rem 0.85rem 0.4rem;
 }
 
 .app-sidebar.collapsed .nav-section-label {
@@ -92,27 +130,48 @@
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.7rem 0.85rem;
+  gap: 0.95rem;
+  padding: 0.75rem 0.95rem;
   border-radius: var(--radius-md);
-  color: var(--slate-600);
+  color: var(--text-secondary);
   font-size: 0.925rem;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   transition: all var(--transition-fast);
   position: relative;
-  white-space: nowrap;
+  overflow: hidden;
+}
+
+.nav-item dr-icon,
+.nav-item svg {
+  color: var(--text-muted);
+  transition: transform var(--transition-spring), color var(--transition-fast);
+  flex-shrink: 0;
 }
 
 .nav-item:hover {
-  color: var(--primary-700);
-  background-color: var(--primary-50);
+  background: var(--pastel-lavender-light);
+  color: var(--primary-800);
 }
 
+.nav-item:hover dr-icon,
+.nav-item:hover svg {
+  transform: scale(1.18) rotate(4deg);
+  color: var(--primary-600);
+}
+
+/* Active Navigation Item */
 .nav-item.active {
-  color: var(--primary-700);
-  background-color: var(--primary-100);
-  font-weight: 600;
+  background: linear-gradient(135deg, var(--pastel-lavender) 0%, rgba(209, 228, 255, 0.85) 100%);
+  color: var(--pastel-lavender-dark);
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(221, 208, 250, 0.45);
+}
+
+.nav-item.active dr-icon,
+.nav-item.active svg {
+  color: var(--pastel-lavender-dark);
+  transform: scale(1.08);
 }
 
 .nav-item.active::before {
@@ -122,77 +181,110 @@
   top: 15%;
   bottom: 15%;
   width: 4px;
-  background-color: var(--primary-600);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  background: var(--pastel-lavender-dark);
 }
 
-.nav-badge {
-  margin-left: auto;
-  padding: 0.15rem 0.5rem;
-  background-color: var(--primary-600);
-  color: var(--white);
-  border-radius: var(--radius-full);
-  font-size: 0.725rem;
-  font-weight: 700;
-}
-
-.nav-badge.danger {
-  background-color: var(--prio-high);
+.app-sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 0.85rem 0;
 }
 
 .app-sidebar.collapsed .nav-item span {
   display: none;
 }
 
-.app-sidebar.collapsed .nav-item {
-  justify-content: center;
-  padding: 0.75rem;
+/* Tooltip in Collapsed Mode */
+.app-sidebar.collapsed .nav-item:hover::after {
+  content: attr(data-title);
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--text-primary);
+  color: #FFFFFF;
+  font-size: 0.775rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-md);
+  z-index: 100;
+  animation: pop-in 180ms ease forwards;
 }
 
+/* Notification Badge inside Nav */
+.nav-badge {
+  margin-left: auto;
+  background: var(--pastel-blush);
+  color: var(--pastel-blush-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  line-height: 1.3;
+}
+
+.nav-badge.danger {
+  background: var(--prio-high-pastel);
+  color: var(--pastel-blush-dark);
+}
+
+.app-sidebar.collapsed .nav-badge {
+  position: absolute;
+  top: 6px;
+  right: 14px;
+  font-size: 0.6rem;
+  padding: 0.1rem 0.35rem;
+}
+
+/* Sidebar Footer & Mini Profile */
 .sidebar-footer {
-  padding: 1rem 0.75rem;
+  padding: 1rem;
   border-top: 1px solid var(--border-subtle);
-  background-color: var(--slate-50);
+  background: rgba(255, 255, 255, 0.4);
 }
 
 .user-mini-card {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
+  text-decoration: none;
   padding: 0.5rem;
   border-radius: var(--radius-md);
-  text-decoration: none;
-  color: var(--slate-800);
-  transition: background-color var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 
 .user-mini-card:hover {
-  background-color: var(--white);
+  background: var(--pastel-lavender-light);
 }
 
 .user-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-full);
-  background: var(--primary-100);
-  color: var(--primary-700);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pastel-blush) 0%, var(--pastel-lavender) 100%);
+  color: var(--pastel-blush-dark);
+  font-weight: 800;
+  font-size: 1rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 0.9rem;
-  border: 1px solid var(--primary-200);
+  box-shadow: 0 4px 12px rgba(249, 208, 226, 0.5);
+  border: 2px solid #FFFFFF;
   flex-shrink: 0;
 }
 
 .user-details {
   overflow: hidden;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .user-name {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
@@ -200,7 +292,7 @@
 
 .user-email {
   font-size: 0.75rem;
-  color: var(--slate-500);
+  color: var(--text-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
@@ -210,29 +302,42 @@
   display: none;
 }
 
-/* App Main Content Area */
+.app-sidebar.collapsed .user-mini-card {
+  justify-content: center;
+  padding: 0.25rem 0;
+}
+
+/* ==========================================================================
+   Main Content Area & Topbar
+   ========================================================================== */
+
 .app-main {
   flex: 1;
-  margin-left: 260px;
+  margin-left: 270px;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   min-height: 100vh;
+  position: relative;
+  z-index: 1;
   transition: margin-left var(--transition-smooth);
 }
 
-.app-sidebar.collapsed + .app-main {
-  margin-left: 78px;
+.app-sidebar.collapsed ~ .app-main {
+  margin-left: 84px;
 }
 
-/* Top Navigation Bar */
+/* Topbar */
 .app-topbar {
-  height: 72px;
-  background-color: var(--white);
-  border-bottom: 1px solid var(--border-color);
+  height: 74px;
+  background: rgba(250, 249, 253, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2rem;
   position: sticky;
   top: 0;
   z-index: 40;
@@ -241,7 +346,7 @@
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .topbar-right {
@@ -251,12 +356,12 @@
 }
 
 .btn-icon-toggle {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
-  background: var(--white);
-  color: var(--slate-600);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -265,9 +370,10 @@
 }
 
 .btn-icon-toggle:hover {
-  background-color: var(--slate-50);
-  color: var(--primary-600);
-  border-color: var(--primary-300);
+  background: var(--pastel-lavender-light);
+  border-color: var(--pastel-lavender);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }
 
 .page-title-wrap {
@@ -275,41 +381,51 @@
   flex-direction: column;
 }
 
-.page-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--slate-900);
+.page-title-wrap .sub-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pastel-lavender-dark);
 }
 
-.page-subtitle {
-  font-size: 0.825rem;
-  color: var(--slate-500);
+.page-title-wrap .main-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
 }
 
-/* Page Container */
+/* Page View Content Container */
 .page-content {
   flex: 1;
-  padding: 2rem;
-  max-width: 1400px;
+  padding: 2.25rem 2.25rem 4rem;
+  max-width: 1440px;
   width: 100%;
   margin: 0 auto;
 }
 
-/* Mobile Overlay */
+/* Mobile Sidebar Overlay */
 .mobile-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(2px);
-  z-index: 48;
+  background: rgba(48, 43, 67, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 55;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
 }
 
-/* Responsive Rules */
+.mobile-overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+/* Responsive Breakpoints */
 @media (max-width: 992px) {
   .app-sidebar {
     transform: translateX(-100%);
-    width: 260px !important;
+    width: 270px !important;
   }
 
   .app-sidebar.mobile-open {
@@ -320,12 +436,8 @@
     margin-left: 0 !important;
   }
 
-  .mobile-overlay.active {
-    display: block;
-  }
-
   .page-content {
-    padding: 1.25rem;
+    padding: 1.5rem 1.25rem 3.5rem;
   }
 
   .app-topbar {

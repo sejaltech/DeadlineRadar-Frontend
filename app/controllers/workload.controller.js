@@ -83,14 +83,18 @@
                 {
                   label: 'Pending Workload (hrs)',
                   data: pendingHoursData.length > 0 ? pendingHoursData : [0],
-                  backgroundColor: '#7c3aed',
-                  borderRadius: 6
+                  backgroundColor: '#DDD0FA',
+                  borderColor: '#6443C7',
+                  borderWidth: 1.5,
+                  borderRadius: 8
                 },
                 {
                   label: 'Completed Workload (hrs)',
                   data: completedHoursData.length > 0 ? completedHoursData : [0],
-                  backgroundColor: '#c4b5fd',
-                  borderRadius: 6
+                  backgroundColor: '#C9EDDF',
+                  borderColor: '#1F7D5D',
+                  borderWidth: 1.5,
+                  borderRadius: 8
                 }
               ]
             },
@@ -118,8 +122,8 @@
                   vm.stats.statusDistribution['In Progress'],
                   vm.stats.statusDistribution.Completed
                 ],
-                backgroundColor: ['#f59e0b', '#3b82f6', '#10b981'],
-                borderWidth: 2,
+                backgroundColor: ['#FFF0B8', '#D1E4FF', '#C9EDDF'],
+                borderWidth: 3,
                 borderColor: '#ffffff'
               }]
             },
@@ -129,7 +133,7 @@
               plugins: {
                 legend: { position: 'bottom' }
               },
-              cutout: '65%'
+              cutout: '70%'
             }
           };
 
@@ -141,7 +145,7 @@
           vm.dailyWorkloadList.slice(0, 14).forEach(function(d) {
             timelineLabels.push(d.date);
             timelineHours.push(d.totalHours);
-            backgroundColors.push(d.isHeavy ? '#ef4444' : '#8b5cf6');
+            backgroundColors.push(d.isHeavy ? '#F9D0E2' : '#DDD0FA');
           });
 
           vm.dailyTimelineChart = {
@@ -151,8 +155,10 @@
               datasets: [{
                 label: 'Estimated Workload (hrs)',
                 data: timelineHours.length > 0 ? timelineHours : [0],
-                backgroundColor: backgroundColors.length > 0 ? backgroundColors : ['#8b5cf6'],
-                borderRadius: 4
+                backgroundColor: backgroundColors.length > 0 ? backgroundColors : ['#DDD0FA'],
+                borderColor: '#6443C7',
+                borderWidth: 1,
+                borderRadius: 6
               }]
             },
             options: {

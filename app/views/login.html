@@ -1,53 +1,76 @@
-<!-- Student Login View -->
-<div style="min-height: calc(100vh - 80px); display: flex; align-items: center; justify-content: center; padding: 2.5rem 1rem;">
-  <div style="width: 100%; max-width: 440px;">
+<!-- ==========================================================================
+     DeadlineRadar "Pastel Interactive Study Studio" Student Login
+     ========================================================================== -->
+
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2.5rem 1.25rem; position: relative;">
+
+  <!-- Floating Decorative Elements -->
+  <div style="position: absolute; top: 10%; left: 8%; width: 54px; height: 54px; pointer-events: none; animation: float-slow 5s ease-in-out infinite;">
+    <svg viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="28" fill="#FFDCC5"/>
+      <circle cx="32" cy="32" r="2.5" fill="#D9731E"/>
+      <line x1="32" y1="32" x2="32" y2="18" stroke="#D9731E" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="32" y1="32" x2="42" y2="32" stroke="#D9731E" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div style="position: absolute; bottom: 12%; right: 10%; width: 58px; height: 64px; pointer-events: none; animation: float-reverse 6s ease-in-out infinite;">
+    <svg viewBox="0 0 72 86" fill="none">
+      <rect x="6" y="4" width="62" height="78" rx="8" fill="#DDD0FA"/>
+      <rect x="12" y="10" width="50" height="66" rx="5" fill="#FFFFFF"/>
+      <line x1="20" y1="24" x2="54" y2="24" stroke="#C1AAF6" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="20" y1="36" x2="48" y2="36" stroke="#C1AAF6" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div style="width: 100%; max-width: 440px; position: relative; z-index: 10;">
     <!-- Logo & Title -->
-    <div class="text-center mb-6">
-      <a href="#/" style="display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; margin-bottom: 1rem;">
-        <div class="sidebar-logo-icon" style="width: 44px; height: 44px;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <a href="#/" style="display: inline-flex; align-items: center; gap: 0.85rem; text-decoration: none; margin-bottom: 1.25rem;">
+        <div class="sidebar-logo-icon" style="width: 48px; height: 48px;">
           <dr-icon name="radar" size="26"></dr-icon>
         </div>
-        <span style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); letter-spacing: -0.02em;">DeadlineRadar</span>
+        <span style="font-size: 1.6rem; font-weight: 800; font-family: var(--font-heading); color: var(--text-primary); letter-spacing: -0.025em;">
+          DeadlineRadar
+        </span>
       </a>
-      <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--slate-900);">Student Login</h2>
-      <p class="text-muted text-sm mt-1">Sign in to your account to manage your academic workload.</p>
+      <h2 style="font-size: 1.85rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em;">Welcome Back! ✨</h2>
+      <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.35rem;">
+        Sign in to your pastel study studio and balance your deadlines.
+      </p>
     </div>
 
     <!-- Login Card -->
-    <div class="dr-card" style="box-shadow: var(--shadow-lg);">
-      <!-- Error Banner -->
+    <div class="dr-card dr-card-lavender" style="padding: 2.25rem; border-radius: var(--radius-2xl); box-shadow: var(--shadow-xl); border: 1.5px solid var(--border-pastel-lavender);">
+      <!-- Error Alert -->
       <div class="alert alert-danger" ng-if="vm.errorMessage">
         <dr-icon name="alert-triangle" size="18"></dr-icon>
-        <span class="text-sm font-medium">{{ vm.errorMessage }}</span>
+        <span style="font-weight: 600;">{{ vm.errorMessage }}</span>
       </div>
 
       <form name="loginForm" ng-submit="vm.submitLogin(loginForm)" novalidate>
-        <!-- Email -->
+        <!-- Email Input -->
         <div class="form-group">
-          <label class="form-label" for="login-email">Email Address</label>
-          <div style="position: relative;">
-            <input
-              type="email"
-              id="login-email"
-              name="email"
-              class="form-control"
-              placeholder="e.g. student@university.edu"
-              ng-model="vm.formData.email"
-              required
-              ng-class="{'is-invalid': loginForm.email.$touched && loginForm.email.$invalid}"
-            />
-          </div>
+          <label class="form-label" for="login-email">Student Email Address</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            class="form-control"
+            placeholder="e.g. student@university.edu"
+            ng-model="vm.formData.email"
+            required
+            ng-class="{'is-invalid': loginForm.email.$touched && loginForm.email.$invalid}"
+          />
           <div class="form-error" ng-if="loginForm.email.$touched && loginForm.email.$invalid">
             <dr-icon name="alert-triangle" size="14"></dr-icon>
             <span>Please enter a valid university email address.</span>
           </div>
         </div>
 
-        <!-- Password -->
+        <!-- Password Input -->
         <div class="form-group">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-            <label class="form-label" for="login-password" style="margin-bottom: 0;">Password</label>
-          </div>
+          <label class="form-label" for="login-password">Password</label>
           <div style="position: relative; display: flex; align-items: center;">
             <input
               type="{{ vm.showPassword ? 'text' : 'password' }}"
@@ -64,7 +87,7 @@
               type="button"
               class="btn-ghost"
               ng-click="vm.toggleShowPassword()"
-              style="position: absolute; right: 8px; padding: 4px; border: none; background: transparent; cursor: pointer; color: var(--slate-400);"
+              style="position: absolute; right: 8px; padding: 6px; border: none; background: transparent; cursor: pointer; color: var(--text-muted);"
               title="{{ vm.showPassword ? 'Hide password' : 'Show password' }}"
             >
               <dr-icon name="{{ vm.showPassword ? 'eye-off' : 'eye' }}" size="18"></dr-icon>
@@ -79,19 +102,20 @@
         <!-- Submit Button -->
         <button
           type="submit"
-          class="btn btn-primary"
-          style="width: 100%; margin-top: 1.25rem; height: 44px;"
+          class="btn btn-primary btn-magnetic"
+          style="width: 100%; margin-top: 1.5rem; height: 48px;"
           ng-disabled="vm.loading"
         >
-          <span ng-if="!vm.loading">Log In to Dashboard</span>
+          <span ng-if="!vm.loading">Sign In to Study Studio</span>
           <span ng-if="vm.loading">Authenticating...</span>
+          <dr-icon name="arrow-right" size="16" ng-if="!vm.loading"></dr-icon>
         </button>
       </form>
 
       <!-- Switch to Register -->
-      <div class="text-center mt-6 text-sm" style="border-top: 1px solid var(--border-subtle); padding-top: 1.25rem;">
-        <span class="text-muted">Don't have an account?</span>
-        <a href="#/register" class="font-semibold" style="margin-left: 0.35rem;">Create an Account</a>
+      <div style="text-align: center; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle); font-size: 0.9rem;">
+        <span style="color: var(--text-secondary);">New to DeadlineRadar?</span>
+        <a href="#/register" style="font-weight: 700; color: var(--primary-700); margin-left: 0.4rem;">Create Free Account</a>
       </div>
     </div>
   </div>

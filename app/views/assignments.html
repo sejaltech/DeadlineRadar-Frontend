@@ -1,14 +1,26 @@
-<!-- Assignment Management View -->
+<!-- ==========================================================================
+     DeadlineRadar "Pastel Interactive Study Studio" Assignments View
+     Elegant Priority Indicators, Animated Completion & Search Studio
+     ========================================================================== -->
+
 <div>
   <!-- Header -->
-  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem;">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem;">
     <div>
-      <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--slate-900);">Assignment Management</h1>
-      <p class="text-muted text-sm mt-1">Track deadlines, prioritize coursework, and update assignment completion status in real-time.</p>
+      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+        <span class="badge badge-low">Coursework Studio</span>
+        <span class="handwritten-note" style="font-size: 1.15rem; color: var(--pastel-blush-dark);">stay on top of deliverables ✨</span>
+      </div>
+      <h1 style="font-size: 2.15rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em;">
+        Assignment Management
+      </h1>
+      <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.25rem;">
+        Track deadlines, prioritize coursework, and celebrate completed tasks in real time.
+      </p>
     </div>
 
     <div>
-      <button class="btn btn-primary" ng-click="vm.openAddModal()" ng-disabled="vm.subjects.length === 0">
+      <button class="btn btn-primary btn-magnetic" ng-click="vm.openAddModal()" ng-disabled="vm.subjects.length === 0">
         <dr-icon name="plus" size="18"></dr-icon>
         <span>New Assignment</span>
       </button>
@@ -16,60 +28,60 @@
   </div>
 
   <!-- Missing Subjects Notice -->
-  <div class="alert alert-warning" ng-if="!vm.loading && vm.subjects.length === 0">
+  <div class="alert alert-warning" ng-if="!vm.loading && vm.subjects.length === 0" style="border-radius: var(--radius-xl);">
     <dr-icon name="alert-triangle" size="20"></dr-icon>
     <div style="flex: 1;">
-      <strong>No subjects found:</strong> You must create at least one subject before you can add assignments.
+      <strong>No courses found:</strong> You must create at least one subject notebook before you can add assignments.
       <div class="mt-2">
-        <a href="#/subjects" class="btn btn-secondary btn-sm">Add Subject First</a>
+        <a href="#/subjects" class="btn btn-secondary btn-sm btn-magnetic">Create First Course Notebook</a>
       </div>
     </div>
   </div>
 
-  <!-- Search, Filter & Sort Controls Card -->
-  <div class="dr-card" style="margin-bottom: 1.5rem; padding: 1.25rem;">
-    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 1rem; align-items: flex-end;">
-      <!-- Search Input -->
+  <!-- Search & Filter Studio Card -->
+  <div class="dr-card dr-card-lavender" style="margin-bottom: 1.75rem; padding: 1.35rem 1.65rem;">
+    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 1rem; align-items: flex-end;" class="filter-controls-grid">
+      <!-- Search -->
       <div>
         <label class="form-label" style="font-size: 0.775rem;">Search Assignments</label>
         <div style="position: relative;">
           <input
             type="text"
             class="form-control"
-            placeholder="Search by title, subject, description..."
+            placeholder="Search by title, subject, notes..."
             ng-model="vm.searchQuery"
             ng-change="vm.applyFilters()"
-            style="padding-left: 2.25rem;"
+            style="padding-left: 2.4rem;"
           />
-          <div style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--slate-400);">
+          <div style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted);">
             <dr-icon name="search" size="16"></dr-icon>
           </div>
         </div>
       </div>
 
-      <!-- Filter by Subject -->
+      <!-- Subject Filter -->
       <div>
-        <label class="form-label" style="font-size: 0.775rem;">Filter by Subject</label>
+        <label class="form-label" style="font-size: 0.775rem;">Course / Subject</label>
         <select class="form-control" ng-model="vm.filterSubject" ng-change="vm.applyFilters()">
           <option value="">All Subjects</option>
           <option ng-repeat="s in vm.subjects" ng-value="s.subjectId">{{ s.subjectName }}</option>
         </select>
       </div>
 
-      <!-- Filter by Priority -->
+      <!-- Priority Filter -->
       <div>
-        <label class="form-label" style="font-size: 0.775rem;">Filter by Priority</label>
+        <label class="form-label" style="font-size: 0.775rem;">Priority</label>
         <select class="form-control" ng-model="vm.filterPriority" ng-change="vm.applyFilters()">
           <option value="">All Priorities</option>
-          <option value="High">High</option>
-          <option value="Medium">Medium</option>
-          <option value="Low">Low</option>
+          <option value="High">High Priority</option>
+          <option value="Medium">Medium Priority</option>
+          <option value="Low">Low Priority</option>
         </select>
       </div>
 
-      <!-- Filter by Status -->
+      <!-- Status Filter -->
       <div>
-        <label class="form-label" style="font-size: 0.775rem;">Filter by Status</label>
+        <label class="form-label" style="font-size: 0.775rem;">Status</label>
         <select class="form-control" ng-model="vm.filterStatus" ng-change="vm.applyFilters()">
           <option value="">All Statuses</option>
           <option value="Pending">Pending</option>
@@ -78,9 +90,9 @@
         </select>
       </div>
 
-      <!-- Clear Button -->
+      <!-- Reset -->
       <div>
-        <button class="btn btn-secondary" style="height: 42px;" ng-click="vm.clearFilters()" title="Reset Filters">
+        <button class="btn btn-secondary btn-magnetic" style="height: 44px;" ng-click="vm.clearFilters()" title="Reset Filters">
           <span>Reset</span>
         </button>
       </div>
@@ -89,8 +101,8 @@
 
   <!-- Loading State -->
   <div ng-if="vm.loading" style="padding: 4rem 2rem; text-align: center;">
-    <div style="display: inline-block; width: 40px; height: 40px; border: 3px solid var(--primary-100); border-top-color: var(--primary-600); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-    <p class="text-muted text-sm mt-3">Loading assignments...</p>
+    <div style="display: inline-block; width: 44px; height: 44px; border: 3px solid var(--pastel-lavender); border-top-color: var(--pastel-lavender-dark); border-radius: 50%; animation: radar-sweep 1s linear infinite;"></div>
+    <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 1rem; font-weight: 600;">Loading Coursework...</p>
   </div>
 
   <!-- Error State -->
@@ -104,99 +116,114 @@
     </div>
   </div>
 
-  <!-- Empty State (No filtered results) -->
-  <div class="empty-state" ng-if="!vm.loading && !vm.error && vm.filteredAssignments.length === 0">
+  <!-- Empty State -->
+  <div class="empty-state dr-card dr-card-lavender" ng-if="!vm.loading && !vm.error && vm.assignments.length === 0">
     <div class="empty-state-icon">
       <dr-icon name="assignment" size="28"></dr-icon>
     </div>
     <h3 class="empty-state-title">No Assignments Found</h3>
-    <p class="empty-state-text" ng-if="vm.assignments.length === 0">
-      You have not created any assignments yet. Click "New Assignment" to log your first deadline.
+    <p class="empty-state-text">
+      Add upcoming assignments, lab reports, and term projects to activate your Deadline Radar.
     </p>
-    <p class="empty-state-text" ng-if="vm.assignments.length > 0">
-      No assignments match your search or filter criteria. Try resetting filters.
-    </p>
-    <button class="btn btn-secondary btn-sm" ng-if="vm.assignments.length > 0" ng-click="vm.clearFilters()">
-      Reset All Filters
+    <button class="btn btn-primary btn-magnetic" ng-click="vm.openAddModal()" ng-disabled="vm.subjects.length === 0">
+      <dr-icon name="plus" size="18"></dr-icon>
+      <span>Add First Assignment</span>
     </button>
   </div>
 
-  <!-- Assignments Table Card -->
-  <div class="dr-card" style="padding: 0; overflow: hidden;" ng-if="!vm.loading && !vm.error && vm.filteredAssignments.length > 0">
+  <!-- Assignment Table Card -->
+  <div class="dr-card" ng-if="!vm.loading && !vm.error && vm.assignments.length > 0" style="padding: 0; overflow: hidden;">
+    <!-- Filter Result Count Bar -->
+    <div style="padding: 1rem 1.5rem; background: var(--pastel-lavender-light); border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between;">
+      <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">
+        Showing {{ vm.filteredAssignments.length }} of {{ vm.assignments.length }} Assignments
+      </span>
+      <span class="badge badge-low" style="font-size: 0.72rem;">Live Sorting & Filtering</span>
+    </div>
+
     <div class="table-responsive">
       <table class="dr-table">
         <thead>
           <tr>
             <th style="cursor: pointer;" ng-click="vm.toggleSort('title')">
               Assignment Title
-              <dr-icon name="chevron-down" size="14" ng-if="vm.sortBy === 'title'"></dr-icon>
+              <span ng-if="vm.sortBy === 'title'">{{ vm.sortDirection === 'asc' ? '▲' : '▼' }}</span>
             </th>
             <th style="cursor: pointer;" ng-click="vm.toggleSort('subjectName')">
               Subject
-              <dr-icon name="chevron-down" size="14" ng-if="vm.sortBy === 'subjectName'"></dr-icon>
+              <span ng-if="vm.sortBy === 'subjectName'">{{ vm.sortDirection === 'asc' ? '▲' : '▼' }}</span>
             </th>
             <th style="cursor: pointer;" ng-click="vm.toggleSort('dueDate')">
               Due Date
-              <dr-icon name="chevron-down" size="14" ng-if="vm.sortBy === 'dueDate'"></dr-icon>
+              <span ng-if="vm.sortBy === 'dueDate'">{{ vm.sortDirection === 'asc' ? '▲' : '▼' }}</span>
             </th>
             <th style="cursor: pointer;" ng-click="vm.toggleSort('priority')">
               Priority
-              <dr-icon name="chevron-down" size="14" ng-if="vm.sortBy === 'priority'"></dr-icon>
+              <span ng-if="vm.sortBy === 'priority'">{{ vm.sortDirection === 'asc' ? '▲' : '▼' }}</span>
             </th>
-            <th>Est. Workload</th>
+            <th>Estimated Time</th>
             <th>Status</th>
             <th style="text-align: right;">Actions</th>
           </tr>
         </thead>
         <tbody>
-          <tr ng-repeat="a in vm.filteredAssignments" ng-class="{'bg-red-50': vm.isOverdue(a)}">
+          <tr ng-repeat="item in vm.filteredAssignments">
+            <!-- Title -->
             <td>
-              <div class="font-bold text-sm" style="color: var(--slate-900);">{{ a.title }}</div>
-              <div class="text-xs text-muted mt-1" ng-if="a.description" style="max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                {{ a.description }}
+              <div style="font-weight: 800; font-size: 0.95rem; color: var(--text-primary);">
+                {{ item.title }}
+              </div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem;" ng-if="item.description">
+                {{ item.description | limitTo: 75 }}{{ item.description.length > 75 ? '...' : '' }}
               </div>
             </td>
+
+            <!-- Subject -->
             <td>
-              <span class="badge" style="background: var(--slate-100); color: var(--slate-700); border-color: var(--slate-300);">
-                {{ a.subjectName || 'Subject #' + a.subjectId }}
+              <span class="badge badge-low" style="font-size: 0.75rem;">{{ item.subjectName }}</span>
+            </td>
+
+            <!-- Due Date -->
+            <td>
+              <div style="font-weight: 700; font-size: 0.88rem;">{{ item.dueDate }}</div>
+            </td>
+
+            <!-- Priority -->
+            <td>
+              <span class="badge" ng-class="'badge-' + (item.priority | lowercase)">
+                {{ item.priority }}
               </span>
             </td>
+
+            <!-- Hours -->
             <td>
-              <div style="display: flex; align-items: center; gap: 0.35rem;">
-                <span class="font-semibold text-sm">{{ a.dueDate }}</span>
-                <span class="badge badge-overdue text-xs" ng-if="vm.isOverdue(a)" style="padding: 0.1rem 0.35rem; font-size: 0.65rem;">
-                  OVERDUE
-                </span>
-              </div>
-            </td>
-            <td>
-              <span class="badge" ng-class="'badge-' + (a.priority | lowercase)">
-                {{ a.priority }}
+              <span style="font-weight: 600; font-size: 0.85rem; color: var(--text-secondary);">
+                {{ item.estimatedHours || 0 }} hrs
               </span>
             </td>
+
+            <!-- Status Dropdown (Celebrates on Completed) -->
             <td>
-              <span class="text-sm font-medium">{{ a.estimatedHours || 0 }} hrs</span>
-            </td>
-            <td>
-              <!-- Interactive Status Select (calls PATCH endpoint) -->
               <select
                 class="form-control"
-                style="padding: 0.25rem 0.5rem; font-size: 0.8rem; width: 125px;"
-                ng-model="a.status"
-                ng-change="vm.updateStatus(a, a.status)"
+                style="padding: 0.35rem 0.65rem; font-size: 0.8rem; width: auto; font-weight: 600;"
+                ng-model="item.status"
+                ng-change="vm.updateStatus(item, item.status)"
               >
                 <option value="Pending">Pending</option>
                 <option value="In Progress">In Progress</option>
-                <option value="Completed">Completed</option>
+                <option value="Completed">Completed ✨</option>
               </select>
             </td>
+
+            <!-- Actions -->
             <td style="text-align: right;">
               <div style="display: inline-flex; gap: 0.35rem;">
-                <button class="btn btn-ghost btn-sm" ng-click="vm.openEditModal(a)" title="Edit Assignment">
-                  <dr-icon name="edit" size="16"></dr-icon>
+                <button class="btn-icon-toggle" style="width: 32px; height: 32px;" ng-click="vm.openEditModal(item)" title="Edit Assignment">
+                  <dr-icon name="edit" size="14"></dr-icon>
                 </button>
-                <button class="btn btn-ghost btn-sm" style="color: var(--prio-high);" ng-click="vm.confirmDelete(a)" title="Delete Assignment">
-                  <dr-icon name="trash" size="16"></dr-icon>
+                <button class="btn-icon-toggle" style="width: 32px; height: 32px; color: var(--prio-high);" ng-click="vm.confirmDelete(item)" title="Delete Assignment">
+                  <dr-icon name="trash" size="14"></dr-icon>
                 </button>
               </div>
             </td>
@@ -204,27 +231,19 @@
         </tbody>
       </table>
     </div>
-
-    <!-- Table Footer Count -->
-    <div style="padding: 0.75rem 1.25rem; background-color: var(--slate-50); border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--slate-500);">
-      <span>Showing {{ vm.filteredAssignments.length }} of {{ vm.assignments.length }} assignments</span>
-      <span class="text-xs">Sort by {{ vm.sortBy }} ({{ vm.sortDirection }})</span>
-    </div>
   </div>
 
-  <!-- Add / Edit Assignment Modal -->
+  <!-- Add / Edit Modal -->
   <div class="modal-backdrop" ng-if="vm.showModal" ng-click="vm.closeModal()">
     <div class="modal-dialog" ng-click="$event.stopPropagation()">
       <div class="modal-header">
-        <h3 class="modal-title">
-          {{ vm.modalMode === 'add' ? 'Create New Assignment' : 'Edit Assignment' }}
-        </h3>
+        <h3 class="modal-title">{{ vm.modalMode === 'add' ? 'New Coursework' : 'Edit Coursework' }}</h3>
         <button class="btn-ghost" ng-click="vm.closeModal()" style="border: none; background: transparent; cursor: pointer;">
           <dr-icon name="close" size="20"></dr-icon>
         </button>
       </div>
 
-      <form name="assignmentForm" ng-submit="vm.saveAssignment(assignmentForm)" novalidate>
+      <form name="assignmentForm" ng-submit="vm.submitForm(assignmentForm)" novalidate>
         <div class="modal-body">
           <div class="alert alert-danger" ng-if="vm.modalError">
             <dr-icon name="alert-triangle" size="16"></dr-icon>
@@ -233,14 +252,14 @@
 
           <!-- Subject Select -->
           <div class="form-group">
-            <label class="form-label" for="assign-subject">Subject *</label>
+            <label class="form-label" for="as-subject">Subject Notebook *</label>
             <select
-              id="assign-subject"
+              id="as-subject"
               class="form-control"
               ng-model="vm.assignmentForm.subjectId"
               required
             >
-              <option value="" disabled>-- Choose Subject --</option>
+              <option value="" disabled>-- Select Course --</option>
               <option ng-repeat="s in vm.subjects" ng-value="s.subjectId">
                 {{ s.subjectName }}
               </option>
@@ -249,12 +268,12 @@
 
           <!-- Assignment Title -->
           <div class="form-group">
-            <label class="form-label" for="assign-title">Assignment Title *</label>
+            <label class="form-label" for="as-title">Assignment Title *</label>
             <input
               type="text"
-              id="assign-title"
+              id="as-title"
               class="form-control"
-              placeholder="e.g. Operating Systems Kernel Lab 2"
+              placeholder="e.g. Distributed Systems Lab 3 & Benchmark"
               ng-model="vm.assignmentForm.title"
               required
               ng-minlength="2"
@@ -262,13 +281,13 @@
             />
           </div>
 
-          <!-- Due Date & Priority -->
+          <!-- Due Date & Priority Row -->
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
             <div class="form-group">
-              <label class="form-label" for="assign-date">Due Date *</label>
+              <label class="form-label" for="as-date">Due Date *</label>
               <input
                 type="date"
-                id="assign-date"
+                id="as-date"
                 class="form-control"
                 ng-model="vm.assignmentForm.dueDate"
                 required
@@ -276,39 +295,39 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="assign-priority">Priority *</label>
+              <label class="form-label" for="as-priority">Priority *</label>
               <select
-                id="assign-priority"
+                id="as-priority"
                 class="form-control"
                 ng-model="vm.assignmentForm.priority"
                 required
               >
-                <option value="High">High</option>
-                <option value="Medium">Medium</option>
-                <option value="Low">Low</option>
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
               </select>
             </div>
           </div>
 
-          <!-- Estimated Hours & Status -->
+          <!-- Estimated Hours & Status Row -->
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
             <div class="form-group">
-              <label class="form-label" for="assign-hours">Estimated Hours</label>
+              <label class="form-label" for="as-hours">Estimated Hours</label>
               <input
                 type="number"
                 step="0.5"
                 min="0"
-                id="assign-hours"
+                id="as-hours"
                 class="form-control"
-                placeholder="e.g. 5.0"
+                placeholder="e.g. 3.5"
                 ng-model="vm.assignmentForm.estimatedHours"
               />
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="assign-status">Status *</label>
+              <label class="form-label" for="as-status">Status *</label>
               <select
-                id="assign-status"
+                id="as-status"
                 class="form-control"
                 ng-model="vm.assignmentForm.status"
                 required
@@ -322,12 +341,12 @@
 
           <!-- Description -->
           <div class="form-group" style="margin-bottom: 0;">
-            <label class="form-label" for="assign-desc">Description (Optional)</label>
+            <label class="form-label" for="as-desc">Description / Rubric Notes (Optional)</label>
             <textarea
-              id="assign-desc"
+              id="as-desc"
               class="form-control"
               rows="3"
-              placeholder="Notes, instructions, rubric criteria..."
+              placeholder="Rubric notes, submission portal link, or key criteria..."
               ng-model="vm.assignmentForm.description"
               maxlength="1000"
             ></textarea>
@@ -336,38 +355,12 @@
 
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" ng-click="vm.closeModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary" ng-disabled="vm.modalLoading">
-            <span ng-if="!vm.modalLoading">{{ vm.modalMode === 'add' ? 'Create Assignment' : 'Save Changes' }}</span>
+          <button type="submit" class="btn btn-primary btn-magnetic" ng-disabled="vm.modalLoading">
+            <span ng-if="!vm.modalLoading">{{ vm.modalMode === 'add' ? 'Add Coursework' : 'Save Changes' }}</span>
             <span ng-if="vm.modalLoading">Saving...</span>
           </button>
         </div>
       </form>
-    </div>
-  </div>
-
-  <!-- Delete Confirmation Modal -->
-  <div class="modal-backdrop" ng-if="vm.showDeleteModal" ng-click="vm.closeDeleteModal()">
-    <div class="modal-dialog" ng-click="$event.stopPropagation()" style="max-width: 440px;">
-      <div class="modal-header">
-        <h3 class="modal-title" style="color: var(--prio-high);">Delete Assignment</h3>
-        <button class="btn-ghost" ng-click="vm.closeDeleteModal()" style="border: none; background: transparent; cursor: pointer;">
-          <dr-icon name="close" size="20"></dr-icon>
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <p class="text-sm">
-          Are you sure you want to permanently delete <strong>"{{ vm.assignmentToDelete.title }}"</strong>?
-        </p>
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" ng-click="vm.closeDeleteModal()" ng-disabled="vm.deleteLoading">Cancel</button>
-        <button type="button" class="btn btn-danger" ng-click="vm.executeDelete()" ng-disabled="vm.deleteLoading">
-          <span ng-if="!vm.deleteLoading">Delete Assignment</span>
-          <span ng-if="vm.deleteLoading">Deleting...</span>
-        </button>
-      </div>
     </div>
   </div>
 </div>

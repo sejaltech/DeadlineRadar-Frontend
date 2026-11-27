@@ -2,8 +2,8 @@
   'use strict';
 
   angular.module('deadlineRadarApp')
-    .controller('AssignmentsController', ['$q', 'AssignmentService', 'SubjectService', 'WorkloadService', 'ToastService', 'APP_CONFIG',
-      function($q, AssignmentService, SubjectService, WorkloadService, ToastService, APP_CONFIG) {
+    .controller('AssignmentsController', ['$rootScope', '$q', 'AssignmentService', 'SubjectService', 'WorkloadService', 'ToastService', 'APP_CONFIG',
+      function($rootScope, $q, AssignmentService, SubjectService, WorkloadService, ToastService, APP_CONFIG) {
         var vm = this;
 
         vm.assignments = [];
@@ -138,6 +138,9 @@
             .then(function(updated) {
               assignment.status = newStatus;
               vm.applyFilters();
+              if (newStatus === 'Completed') {
+                $rootScope.$broadcast('celebrate:confetti', { title: assignment.title });
+              }
             })
             .catch(function(err) {
               ToastService.error(err.message || 'Failed to update status.');

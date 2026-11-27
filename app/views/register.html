@@ -1,24 +1,51 @@
-<!-- Student Registration View -->
-<div style="min-height: calc(100vh - 80px); display: flex; align-items: center; justify-content: center; padding: 2.5rem 1rem;">
-  <div style="width: 100%; max-width: 480px;">
+<!-- ==========================================================================
+     DeadlineRadar "Pastel Interactive Study Studio" Student Registration
+     ========================================================================== -->
+
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2.5rem 1.25rem; position: relative;">
+
+  <!-- Floating Decorative SVGs -->
+  <div style="position: absolute; top: 12%; right: 10%; width: 56px; height: 56px; pointer-events: none; animation: float-slow 5s ease-in-out infinite;">
+    <svg viewBox="0 0 68 72" fill="none">
+      <rect x="4" y="8" width="60" height="58" rx="8" fill="#F9D0E2"/>
+      <rect x="4" y="8" width="60" height="18" rx="8" fill="#F5ADC9"/>
+      <rect x="10" y="32" width="10" height="10" rx="3" fill="#FFFFFF"/>
+      <rect x="25" y="32" width="10" height="10" rx="3" fill="#C9EDDF"/>
+    </svg>
+  </div>
+
+  <div style="position: absolute; bottom: 8%; left: 8%; width: 60px; height: 60px; pointer-events: none; animation: float-reverse 6.5s ease-in-out infinite;">
+    <svg viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="28" fill="#C9EDDF"/>
+      <circle cx="32" cy="32" r="2.5" fill="#1B8A62"/>
+      <line x1="32" y1="32" x2="32" y2="18" stroke="#1B8A62" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="32" y1="32" x2="42" y2="32" stroke="#1B8A62" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div style="width: 100%; max-width: 480px; position: relative; z-index: 10;">
     <!-- Logo & Title -->
-    <div class="text-center mb-6">
-      <a href="#/" style="display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; margin-bottom: 1rem;">
-        <div class="sidebar-logo-icon" style="width: 44px; height: 44px;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <a href="#/" style="display: inline-flex; align-items: center; gap: 0.85rem; text-decoration: none; margin-bottom: 1.25rem;">
+        <div class="sidebar-logo-icon" style="width: 48px; height: 48px;">
           <dr-icon name="radar" size="26"></dr-icon>
         </div>
-        <span style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); letter-spacing: -0.02em;">DeadlineRadar</span>
+        <span style="font-size: 1.6rem; font-weight: 800; font-family: var(--font-heading); color: var(--text-primary); letter-spacing: -0.025em;">
+          DeadlineRadar
+        </span>
       </a>
-      <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--slate-900);">Create Student Account</h2>
-      <p class="text-muted text-sm mt-1">Get started with intelligent academic workload and deadline planning.</p>
+      <h2 style="font-size: 1.85rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em;">Create Your Study Studio</h2>
+      <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.35rem;">
+        Master your workload and never panic about deadlines again.
+      </p>
     </div>
 
-    <!-- Register Card -->
-    <div class="dr-card" style="box-shadow: var(--shadow-lg);">
-      <!-- Error Banner -->
+    <!-- Registration Card -->
+    <div class="dr-card dr-card-lavender" style="padding: 2.25rem; border-radius: var(--radius-2xl); box-shadow: var(--shadow-xl); border: 1.5px solid var(--border-pastel-lavender);">
+      <!-- Error Alert -->
       <div class="alert alert-danger" ng-if="vm.errorMessage">
         <dr-icon name="alert-triangle" size="18"></dr-icon>
-        <span class="text-sm font-medium">{{ vm.errorMessage }}</span>
+        <span style="font-weight: 600;">{{ vm.errorMessage }}</span>
       </div>
 
       <form name="registerForm" ng-submit="vm.submitRegister(registerForm)" novalidate>
@@ -45,7 +72,7 @@
 
         <!-- Email Address -->
         <div class="form-group">
-          <label class="form-label" for="reg-email">Email Address</label>
+          <label class="form-label" for="reg-email">University Email Address</label>
           <input
             type="email"
             id="reg-email"
@@ -58,7 +85,7 @@
           />
           <div class="form-error" ng-if="registerForm.email.$touched && registerForm.email.$invalid">
             <dr-icon name="alert-triangle" size="14"></dr-icon>
-            <span>Please enter a valid email address.</span>
+            <span>Please enter a valid university email address.</span>
           </div>
         </div>
 
@@ -83,7 +110,7 @@
               type="button"
               class="btn-ghost"
               ng-click="vm.toggleShowPassword()"
-              style="position: absolute; right: 8px; padding: 4px; border: none; background: transparent; cursor: pointer; color: var(--slate-400);"
+              style="position: absolute; right: 8px; padding: 6px; border: none; background: transparent; cursor: pointer; color: var(--text-muted);"
               title="{{ vm.showPassword ? 'Hide password' : 'Show password' }}"
             >
               <dr-icon name="{{ vm.showPassword ? 'eye-off' : 'eye' }}" size="18"></dr-icon>
@@ -98,29 +125,17 @@
         <!-- Confirm Password -->
         <div class="form-group">
           <label class="form-label" for="reg-confirm-password">Confirm Password</label>
-          <div style="position: relative; display: flex; align-items: center;">
-            <input
-              type="{{ vm.showConfirmPassword ? 'text' : 'password' }}"
-              id="reg-confirm-password"
-              name="confirmPassword"
-              class="form-control"
-              placeholder="Re-enter your password"
-              ng-model="vm.formData.confirmPassword"
-              required
-              style="padding-right: 2.75rem;"
-              ng-class="{'is-invalid': registerForm.confirmPassword.$touched && (vm.formData.password !== vm.formData.confirmPassword)}"
-            />
-            <button
-              type="button"
-              class="btn-ghost"
-              ng-click="vm.toggleShowConfirmPassword()"
-              style="position: absolute; right: 8px; padding: 4px; border: none; background: transparent; cursor: pointer; color: var(--slate-400);"
-              title="{{ vm.showConfirmPassword ? 'Hide password' : 'Show password' }}"
-            >
-              <dr-icon name="{{ vm.showConfirmPassword ? 'eye-off' : 'eye' }}" size="18"></dr-icon>
-            </button>
-          </div>
-          <div class="form-error" ng-if="registerForm.confirmPassword.$touched && (vm.formData.password !== vm.formData.confirmPassword)">
+          <input
+            type="{{ vm.showPassword ? 'text' : 'password' }}"
+            id="reg-confirm-password"
+            name="confirmPassword"
+            class="form-control"
+            placeholder="Re-enter your password"
+            ng-model="vm.formData.confirmPassword"
+            required
+            ng-class="{'is-invalid': registerForm.confirmPassword.$touched && (registerForm.confirmPassword.$invalid || vm.formData.password !== vm.formData.confirmPassword)}"
+          />
+          <div class="form-error" ng-if="registerForm.confirmPassword.$touched && vm.formData.password !== vm.formData.confirmPassword">
             <dr-icon name="alert-triangle" size="14"></dr-icon>
             <span>Passwords do not match.</span>
           </div>
@@ -129,19 +144,20 @@
         <!-- Submit Button -->
         <button
           type="submit"
-          class="btn btn-primary"
-          style="width: 100%; margin-top: 1.25rem; height: 44px;"
+          class="btn btn-primary btn-magnetic"
+          style="width: 100%; margin-top: 1.5rem; height: 48px;"
           ng-disabled="vm.loading"
         >
-          <span ng-if="!vm.loading">Create Student Account</span>
+          <span ng-if="!vm.loading">Create Student Studio Account</span>
           <span ng-if="vm.loading">Creating Account...</span>
+          <dr-icon name="arrow-right" size="16" ng-if="!vm.loading"></dr-icon>
         </button>
       </form>
 
       <!-- Switch to Login -->
-      <div class="text-center mt-6 text-sm" style="border-top: 1px solid var(--border-subtle); padding-top: 1.25rem;">
-        <span class="text-muted">Already registered?</span>
-        <a href="#/login" class="font-semibold" style="margin-left: 0.35rem;">Log In</a>
+      <div style="text-align: center; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle); font-size: 0.9rem;">
+        <span style="color: var(--text-secondary);">Already registered?</span>
+        <a href="#/login" style="font-weight: 700; color: var(--primary-700); margin-left: 0.4rem;">Log In Here</a>
       </div>
     </div>
   </div>
