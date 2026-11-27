@@ -20,7 +20,7 @@
     </div>
 
     <div>
-      <button class="btn btn-primary btn-magnetic" ng-click="vm.openAddModal()" ng-disabled="vm.subjects.length === 0">
+      <button class="btn btn-primary btn-magnetic" ng-click="vm.openAddModal()">
         <dr-icon name="plus" size="18"></dr-icon>
         <span>New Assignment</span>
       </button>
@@ -31,7 +31,7 @@
   <div class="alert alert-warning" ng-if="!vm.loading && vm.subjects.length === 0" style="border-radius: var(--radius-xl);">
     <dr-icon name="alert-triangle" size="20"></dr-icon>
     <div style="flex: 1;">
-      <strong>No courses found:</strong> You must create at least one subject notebook before you can add assignments.
+      <strong>No course notebooks found:</strong> You must create at least one subject notebook before adding assignments.
       <div class="mt-2">
         <a href="#/subjects" class="btn btn-secondary btn-sm btn-magnetic">Create First Course Notebook</a>
       </div>
@@ -125,7 +125,7 @@
     <p class="empty-state-text">
       Add upcoming assignments, lab reports, and term projects to activate your Deadline Radar.
     </p>
-    <button class="btn btn-primary btn-magnetic" ng-click="vm.openAddModal()" ng-disabled="vm.subjects.length === 0">
+    <button class="btn btn-primary btn-magnetic" ng-click="vm.openAddModal()">
       <dr-icon name="plus" size="18"></dr-icon>
       <span>Add First Assignment</span>
     </button>
@@ -243,7 +243,7 @@
         </button>
       </div>
 
-      <form name="assignmentForm" ng-submit="vm.submitForm(assignmentForm)" novalidate>
+      <form name="assignmentForm" ng-submit="vm.saveAssignment(assignmentForm)" novalidate>
         <div class="modal-body">
           <div class="alert alert-danger" ng-if="vm.modalError">
             <dr-icon name="alert-triangle" size="16"></dr-icon>
@@ -278,6 +278,7 @@
               required
               ng-minlength="2"
               ng-maxlength="200"
+              autofocus
             />
           </div>
 
@@ -361,6 +362,35 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Delete Assignment Confirmation Modal -->
+  <div class="modal-backdrop" ng-if="vm.showDeleteModal" ng-click="vm.closeDeleteModal()">
+    <div class="modal-dialog" ng-click="$event.stopPropagation()" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: var(--prio-high);">Delete Assignment</h3>
+        <button class="btn-ghost" ng-click="vm.closeDeleteModal()" style="border: none; background: transparent; cursor: pointer;">
+          <dr-icon name="close" size="20"></dr-icon>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-primary);">
+          Are you sure you want to delete assignment <strong>"{{ vm.assignmentToDelete.title }}"</strong>?
+        </p>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+          This will permanently remove the assignment and update your workload statistics.
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" ng-click="vm.closeDeleteModal()" ng-disabled="vm.deleteLoading">Cancel</button>
+        <button type="button" class="btn btn-danger btn-magnetic" ng-click="vm.executeDelete()" ng-disabled="vm.deleteLoading">
+          <span ng-if="!vm.deleteLoading">Yes, Delete</span>
+          <span ng-if="vm.deleteLoading">Deleting...</span>
+        </button>
+      </div>
     </div>
   </div>
 </div>

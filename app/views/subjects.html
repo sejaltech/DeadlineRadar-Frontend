@@ -97,7 +97,7 @@
         <div style="padding: 1.35rem 1.5rem 1.5rem; flex: 1; display: flex; flex-direction: column;">
           <!-- Course Description / Notes -->
           <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem; min-height: 38px;">
-            {{ subject.description || 'Semester course tracking and workload assignments.' }}
+            Course module and assignment tracker for {{ subject.subjectName }}.
           </p>
 
           <!-- Metrics Row -->
@@ -154,7 +154,7 @@
         </button>
       </div>
 
-      <form name="subjectForm" ng-submit="vm.submitForm(subjectForm)" novalidate>
+      <form name="subjectForm" ng-submit="vm.saveSubject(subjectForm)" novalidate>
         <div class="modal-body">
           <div class="alert alert-danger" ng-if="vm.modalError">
             <dr-icon name="alert-triangle" size="16"></dr-icon>
@@ -162,7 +162,7 @@
           </div>
 
           <!-- Course Name -->
-          <div class="form-group">
+          <div class="form-group" style="margin-bottom: 0;">
             <label class="form-label" for="subj-name">Subject / Course Title *</label>
             <input
               type="text"
@@ -174,26 +174,16 @@
               required
               ng-minlength="2"
               ng-maxlength="100"
+              autofocus
               ng-class="{'is-invalid': subjectForm.subjectName.$touched && subjectForm.subjectName.$invalid}"
             />
             <div class="form-error" ng-if="subjectForm.subjectName.$touched && subjectForm.subjectName.$invalid">
               <dr-icon name="alert-triangle" size="14"></dr-icon>
               <span>Subject name must be between 2 and 100 characters.</span>
             </div>
-          </div>
-
-          <!-- Course Description -->
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="form-label" for="subj-desc">Course Description / Notes (Optional)</label>
-            <textarea
-              id="subj-desc"
-              name="description"
-              class="form-control"
-              rows="3"
-              placeholder="e.g. Spring 2026 Core Module with lab deliverables..."
-              ng-model="vm.subjectForm.description"
-              maxlength="500"
-            ></textarea>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem;">
+              Enter a descriptive name for your course (2 to 100 characters).
+            </div>
           </div>
         </div>
 
@@ -208,21 +198,53 @@
     </div>
   </div>
 
-  <!-- Subject Assignments Detail Drawer / Modal -->
-  <div class="modal-backdrop" ng-if="vm.selectedSubject" ng-click="vm.selectedSubject = null">
-    <div class="modal-dialog" style="max-width: 620px;" ng-click="$event.stopPropagation()">
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" ng-if="vm.showDeleteModal" ng-click="vm.closeDeleteModal()">
+    <div class="modal-dialog" ng-click="$event.stopPropagation()" style="max-width: 460px;">
       <div class="modal-header">
-        <div>
-          <h3 class="modal-title">{{ vm.selectedSubject.subjectName }}</h3>
-          <span style="font-size: 0.75rem; color: var(--text-muted);">Associated Course Assignments</span>
-        </div>
-        <button class="btn-ghost" ng-click="vm.selectedSubject = null" style="border: none; background: transparent; cursor: pointer;">
+        <h3 class="modal-title" style="color: var(--prio-high);">Delete Course Notebook</h3>
+        <button class="btn-ghost" ng-click="vm.closeDeleteModal()" style="border: none; background: transparent; cursor: pointer;">
           <dr-icon name="close" size="20"></dr-icon>
         </button>
       </div>
 
       <div class="modal-body">
-        <div ng-if="vm.subjectAssignments.length === 0" class="empty-state" style="padding: 2rem 1rem;">
+        <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-primary);">
+          Are you sure you want to delete <strong>"{{ vm.subjectToDelete.subjectName }}"</strong>?
+        </p>
+        <div class="alert alert-warning" style="margin-top: 1rem; margin-bottom: 0; font-size: 0.825rem;">
+          <dr-icon name="alert-triangle" size="18"></dr-icon>
+          <span>
+            <strong>Warning:</strong> Deleting this subject notebook will also remove all associated assignments.
+          </span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" ng-click="vm.closeDeleteModal()" ng-disabled="vm.deleteLoading">Cancel</button>
+        <button type="button" class="btn btn-danger btn-magnetic" ng-click="vm.executeDelete()" ng-disabled="vm.deleteLoading">
+          <span ng-if="!vm.deleteLoading">Yes, Delete Subject</span>
+          <span ng-if="vm.deleteLoading">Deleting...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subject Assignments Detail Drawer / Modal -->
+  <div class="modal-backdrop" ng-if="vm.selectedSubject" ng-click="vm.closeDetails()">
+    <div class="modal-dialog" style="max-width: 640px;" ng-click="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">{{ vm.selectedSubject.subjectName }}</h3>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Associated Coursework ({{ vm.selectedSubjectAssignments.length }})</span>
+        </div>
+        <button class="btn-ghost" ng-click="vm.closeDetails()" style="border: none; background: transparent; cursor: pointer;">
+          <dr-icon name="close" size="20"></dr-icon>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div ng-if="vm.selectedSubjectAssignments.length === 0" class="empty-state" style="padding: 2rem 1rem;">
           <div class="empty-state-icon">
             <dr-icon name="assignment" size="24"></dr-icon>
           </div>
@@ -232,7 +254,7 @@
           </p>
         </div>
 
-        <div class="table-responsive" ng-if="vm.subjectAssignments.length > 0">
+        <div class="table-responsive" ng-if="vm.selectedSubjectAssignments.length > 0">
           <table class="dr-table">
             <thead>
               <tr>
@@ -243,7 +265,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr ng-repeat="a in vm.subjectAssignments">
+              <tr ng-repeat="a in vm.selectedSubjectAssignments">
                 <td>
                   <div style="font-weight: 700;">{{ a.title }}</div>
                   <div style="font-size: 0.72rem; color: var(--text-muted);">{{ a.estimatedHours || 0 }} hrs</div>
@@ -262,7 +284,8 @@
       </div>
 
       <div class="modal-footer">
-        <a href="#/assignments" class="btn btn-primary btn-sm btn-magnetic" ng-click="vm.selectedSubject = null">
+        <button type="button" class="btn btn-secondary" ng-click="vm.closeDetails()">Close</button>
+        <a href="#/assignments" class="btn btn-primary btn-sm btn-magnetic" ng-click="vm.closeDetails()">
           <span>Manage All Coursework</span>
           <dr-icon name="arrow-right" size="14"></dr-icon>
         </a>

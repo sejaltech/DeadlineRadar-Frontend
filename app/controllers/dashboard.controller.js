@@ -215,14 +215,41 @@
             });
         };
 
+        function toDateObj(val) {
+          if (!val) return new Date();
+          if (val instanceof Date) return val;
+          var parts = String(val).split('T')[0].split('-');
+          if (parts.length === 3) {
+            return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          }
+          return new Date(val);
+        }
+
+        function toDateString(d) {
+          if (!d) return '';
+          if (d instanceof Date) {
+            var year = d.getFullYear();
+            var month = ('0' + (d.getMonth() + 1)).slice(-2);
+            var day = ('0' + d.getDate()).slice(-2);
+            return year + '-' + month + '-' + day;
+          }
+          return String(d).split('T')[0];
+        }
+
         // Quick add assignment modal
         vm.openQuickAddModal = function() {
+          if (vm.subjects.length === 0) {
+            ToastService.warning('Please create at least one subject notebook first!');
+            $location.path('/subjects');
+            return;
+          }
+
           vm.quickAddError = '';
           vm.newAssignment = {
             subjectId: vm.subjects.length > 0 ? vm.subjects[0].subjectId : '',
             title: '',
             description: '',
-            dueDate: WorkloadService.getTodayString(),
+            dueDate: toDateObj(WorkloadService.getTodayString()),
             priority: 'Medium',
             estimatedHours: 2.0,
             status: 'Pending'
@@ -235,12 +262,41 @@
         };
 
         vm.submitQuickAdd = function(form) {
-          if (form.$invalid) return;
+          if (form && form.$invalid) {
+            vm.quickAddError = 'Please fill out all required fields (course, title, due date).';
+            return;
+          }
+
+          if (!vm.newAssignment.subjectId) {
+            vm.quickAddError = 'Please select a subject.';
+            return;
+          }
+
+          if (!vm.newAssignment.title || vm.newAssignment.title.trim().length < 2) {
+            vm.quickAddError = 'Title must be at least 2 characters long.';
+            return;
+          }
+
+          var dateStr = toDateString(vm.newAssignment.dueDate);
+          if (!dateStr) {
+            vm.quickAddError = 'Due date is required.';
+            return;
+          }
+
+          var payload = {
+            subjectId: Number(vm.newAssignment.subjectId),
+            title: vm.newAssignment.title.trim(),
+            description: vm.newAssignment.description ? vm.newAssignment.description.trim() : '',
+            dueDate: dateStr,
+            priority: vm.newAssignment.priority || 'Medium',
+            estimatedHours: Number(vm.newAssignment.estimatedHours) || 0,
+            status: vm.newAssignment.status || 'Pending'
+          };
 
           vm.quickAddLoading = true;
           vm.quickAddError = '';
 
-          AssignmentService.createAssignment(vm.newAssignment)
+          AssignmentService.createAssignment(payload)
             .then(function() {
               vm.closeQuickAddModal();
               vm.loadDashboardData();
