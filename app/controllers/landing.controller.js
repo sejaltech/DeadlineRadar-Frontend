@@ -7,6 +7,12 @@
 
       vm.isAuthenticated = AuthService.isAuthenticated();
 
+      // If already logged in, redirect directly to dashboard
+      if (vm.isAuthenticated) {
+        $location.path('/dashboard');
+        return;
+      }
+
       vm.getStarted = function() {
         if (vm.isAuthenticated) {
           $location.path('/dashboard');
