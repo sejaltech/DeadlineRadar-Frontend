@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="deadlineRadarApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeadlineRadar – Academic Workload Planner</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237c3aed'><circle cx='12' cy='12' r='10'/></svg>">
+
+  <!-- Application Stylesheets -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body ng-controller="MainController as mainVm">
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" aria-live="polite">
+    <div
+      ng-repeat="toast in mainVm.getToasts()"
+      class="toast"
+      ng-class="'toast-' + toast.type"
+    >
+      <div class="toast-content">
+        <div class="toast-title" ng-if="toast.title">{{ toast.title }}</div>
+        <div class="toast-message">{{ toast.message }}</div>
+      </div>
+      <button class="toast-close" ng-click="mainVm.removeToast(toast.id)">&times;</button>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATED APP SHELL -->
+  <div class="app-wrapper" ng-if="mainVm.isAuthenticated()">
+    <!-- Mobile Sidebar Backdrop Overlay -->
+    <div
+      class="mobile-overlay"
+      ng-class="{'active': mainVm.isMobileSidebarOpen}"
+      ng-click="mainVm.closeMobileSidebar()"
+    ></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar" ng-class="{'collapsed': mainVm.isSidebarCollapsed, 'mobile-open': mainVm.isMobileSidebarOpen}">
+      <!-- Header -->
+      <div class="sidebar-header">
+        <a href="#/dashboard" class="sidebar-logo">
+          <div class="sidebar-logo-icon">
+            <dr-icon name="radar" size="22"></dr-icon>
+          </div>
+          <span class="sidebar-logo-text">DeadlineRadar</span>
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Academic Planning</div>
+
+        <a href="#/dashboard" class="nav-item" ng-class="{'active': mainVm.isActive('/dashboard')}">
+          <dr-icon name="dashboard" size="18"></dr-icon>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="#/subjects" class="nav-item" ng-class="{'active': mainVm.isActive('/subjects')}">
+          <dr-icon name="book" size="18"></dr-icon>
+          <span>Subjects</span>
+        </a>
+
+        <a href="#/assignments" class="nav-item" ng-class="{'active': mainVm.isActive('/assignments')}">
+          <dr-icon name="assignment" size="18"></dr-icon>
+          <span>Assignments</span>
+        </a>
+
+        <a href="#/calendar" class="nav-item" ng-class="{'active': mainVm.isActive('/calendar')}">
+          <dr-icon name="calendar" size="18"></dr-icon>
+          <span>Calendar</span>
+        </a>
+
+        <div class="nav-section-label">Analysis & Radar</div>
+
+        <a href="#/workload" class="nav-item" ng-class="{'active': mainVm.isActive('/workload')}">
+          <dr-icon name="workload" size="18"></dr-icon>
+          <span>Workload Analysis</span>
+        </a>
+
+        <a href="#/conflicts" class="nav-item" ng-class="{'active': mainVm.isActive('/conflicts')}">
+          <dr-icon name="conflict" size="18"></dr-icon>
+          <span>Deadline Conflicts</span>
+        </a>
+
+        <a href="#/notifications" class="nav-item" ng-class="{'active': mainVm.isActive('/notifications')}">
+          <dr-icon name="bell" size="18"></dr-icon>
+          <span>Notifications</span>
+          <span class="nav-badge" ng-if="mainVm.notificationBadgeCount > 0" ng-class="{'danger': mainVm.notificationBadgeCount > 0}">
+            {{ mainVm.notificationBadgeCount }}
+          </span>
+        </a>
+
+        <a href="#/reports" class="nav-item" ng-class="{'active': mainVm.isActive('/reports')}">
+          <dr-icon name="report" size="18"></dr-icon>
+          <span>Weekly Reports</span>
+        </a>
+
+        <div class="nav-section-label">Account</div>
+
+        <a href="#/profile" class="nav-item" ng-class="{'active': mainVm.isActive('/profile')}">
+          <dr-icon name="profile" size="18"></dr-icon>
+          <span>Profile</span>
+        </a>
+
+        <a href="javascript:void(0)" class="nav-item" ng-click="mainVm.logout()" style="color: var(--prio-high);">
+          <dr-icon name="logout" size="18"></dr-icon>
+          <span>Logout</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer / Mini Profile -->
+      <div class="sidebar-footer">
+        <a href="#/profile" class="user-mini-card">
+          <div class="user-avatar">
+            {{ mainVm.getCurrentUser().name.charAt(0).toUpperCase() || 'S' }}
+          </div>
+          <div class="user-details">
+            <div class="user-name">{{ mainVm.getCurrentUser().name || 'Student' }}</div>
+            <div class="user-email">{{ mainVm.getCurrentUser().email || '' }}</div>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main">
+      <!-- Topbar -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <!-- Desktop Toggle -->
+          <button class="btn-icon-toggle" ng-click="mainVm.toggleSidebar()" title="Toggle Sidebar" style="display: none; @media (min-width: 993px) { display: flex; }">
+            <dr-icon name="menu" size="18"></dr-icon>
+          </button>
+
+          <!-- Mobile Toggle -->
+          <button class="btn-icon-toggle" ng-click="mainVm.toggleMobileSidebar()" title="Open Menu">
+            <dr-icon name="menu" size="18"></dr-icon>
+          </button>
+
+          <div class="page-title-wrap">
+            <span class="text-xs font-bold uppercase text-muted">DeadlineRadar</span>
+            <span class="font-bold text-sm text-slate-800">Academic Workload Planner</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Notification Bell Shortcut -->
+          <a href="#/notifications" class="btn-icon-toggle" style="position: relative;" title="View Notifications">
+            <dr-icon name="bell" size="18"></dr-icon>
+            <span class="nav-badge danger" ng-if="mainVm.notificationBadgeCount > 0" style="position: absolute; top: -4px; right: -4px; font-size: 0.65rem; padding: 0.1rem 0.35rem;">
+              {{ mainVm.notificationBadgeCount }}
+            </span>
+          </a>
+
+          <!-- Profile Badge -->
+          <a href="#/profile" class="user-avatar" style="text-decoration: none;" title="My Profile">
+            {{ mainVm.getCurrentUser().name.charAt(0).toUpperCase() || 'S' }}
+          </a>
+        </div>
+      </header>
+
+      <!-- View Container -->
+      <main class="page-content">
+        <div ng-view></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- PUBLIC APP SHELL (Landing, Login, Register) -->
+  <div ng-if="!mainVm.isAuthenticated()">
+    <div ng-view></div>
+  </div>
+
+  <!-- Vendor Scripts -->
+  <script src="assets/vendor/angular.min.js"></script>
+  <script src="assets/vendor/angular-route.min.js"></script>
+  <script src="assets/vendor/chart.min.js"></script>
+
+  <!-- Application Core Scripts -->
+  <script src="app/app.module.js"></script>
+  <script src="app/app.constants.js"></script>
+  <script src="app/app.config.js"></script>
+
+  <!-- Interceptors -->
+  <script src="app/interceptors/auth.interceptor.js"></script>
+
+  <!-- Directives -->
+  <script src="app/directives/icon.directive.js"></script>
+  <script src="app/directives/chart.directive.js"></script>
+
+  <!-- Services -->
+  <script src="app/services/toast.service.js"></script>
+  <script src="app/services/api.service.js"></script>
+  <script src="app/services/auth.service.js"></script>
+  <script src="app/services/subject.service.js"></script>
+  <script src="app/services/assignment.service.js"></script>
+  <script src="app/services/workload.service.js"></script>
+  <script src="app/services/conflict.service.js"></script>
+  <script src="app/services/notification.service.js"></script>
+
+  <!-- Controllers -->
+  <script src="app/controllers/main.controller.js"></script>
+  <script src="app/controllers/landing.controller.js"></script>
+  <script src="app/controllers/auth.controller.js"></script>
+  <script src="app/controllers/dashboard.controller.js"></script>
+  <script src="app/controllers/subjects.controller.js"></script>
+  <script src="app/controllers/assignments.controller.js"></script>
+  <script src="app/controllers/calendar.controller.js"></script>
+  <script src="app/controllers/workload.controller.js"></script>
+  <script src="app/controllers/conflicts.controller.js"></script>
+  <script src="app/controllers/notifications.controller.js"></script>
+  <script src="app/controllers/reports.controller.js"></script>
+  <script src="app/controllers/profile.controller.js"></script>
+
+</body>
+</html>

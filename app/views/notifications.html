@@ -1,0 +1,99 @@
+<!-- In-App Notifications View -->
+<div>
+  <!-- Header -->
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem;">
+    <div>
+      <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--slate-900);">Notification Center</h1>
+      <p class="text-muted text-sm mt-1">Real-time academic alerts, deadlines due today, overdue tasks, and conflict warnings.</p>
+    </div>
+
+    <div style="display: flex; gap: 0.5rem;">
+      <button class="btn btn-secondary btn-sm" ng-click="vm.clearAllDismissed()" ng-disabled="vm.getVisibleNotifications().length === 0">
+        Dismiss All
+      </button>
+      <button class="btn btn-ghost btn-sm" ng-click="vm.resetDismissed()">
+        Reset View
+      </button>
+    </div>
+  </div>
+
+  <!-- Notification Category Tabs -->
+  <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+    <button class="btn btn-sm" ng-class="{'btn-primary': vm.activeTab === 'ALL', 'btn-ghost': vm.activeTab !== 'ALL'}" ng-click="vm.activeTab = 'ALL'">
+      All ({{ vm.getTabCount('ALL') }})
+    </button>
+    <button class="btn btn-sm" ng-class="{'btn-danger': vm.activeTab === 'due_today', 'btn-ghost': vm.activeTab !== 'due_today'}" ng-click="vm.activeTab = 'due_today'">
+      Due Today ({{ vm.getTabCount('due_today') }})
+    </button>
+    <button class="btn btn-sm" ng-class="{'btn-danger': vm.activeTab === 'overdue', 'btn-ghost': vm.activeTab !== 'overdue'}" ng-click="vm.activeTab = 'overdue'">
+      Overdue ({{ vm.getTabCount('overdue') }})
+    </button>
+    <button class="btn btn-sm" ng-class="{'btn-secondary': vm.activeTab === 'upcoming', 'btn-ghost': vm.activeTab !== 'upcoming'}" ng-click="vm.activeTab = 'upcoming'">
+      Upcoming 3 Days ({{ vm.getTabCount('upcoming') }})
+    </button>
+    <button class="btn btn-sm" ng-class="{'btn-secondary': vm.activeTab === 'conflict', 'btn-ghost': vm.activeTab !== 'conflict'}" ng-click="vm.activeTab = 'conflict'">
+      Conflicts ({{ vm.getTabCount('conflict') }})
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div ng-if="vm.loading" style="padding: 4rem 2rem; text-align: center;">
+    <div style="display: inline-block; width: 40px; height: 40px; border: 3px solid var(--primary-100); border-top-color: var(--primary-600); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+    <p class="text-muted text-sm mt-3">Retrieving notifications...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" ng-if="!vm.loading && vm.getVisibleNotifications().length === 0">
+    <div class="empty-state-icon" style="background: var(--primary-50); color: var(--primary-600);">
+      <dr-icon name="bell" size="28"></dr-icon>
+    </div>
+    <h3 class="empty-state-title">All Caught Up!</h3>
+    <p class="empty-state-text">
+      No unread academic notifications or active deadline alerts in this view.
+    </p>
+  </div>
+
+  <!-- Notification List -->
+  <div ng-if="!vm.loading && vm.getVisibleNotifications().length > 0" style="display: flex; flex-direction: column; gap: 0.85rem;">
+    <div
+      ng-repeat="n in vm.getVisibleNotifications()"
+      class="dr-card"
+      style="padding: 1.15rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; border-left: 4px solid var(--primary-600);"
+      ng-class="{
+        'border-red-500': n.level === 'danger',
+        'border-amber-500': n.level === 'warning',
+        'border-purple-500': n.level === 'info'
+      }"
+    >
+      <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+        <div class="stat-icon" ng-class="{'danger': n.level === 'danger', 'warning': n.level === 'warning', 'primary': n.level === 'info'}" style="width: 36px; height: 36px; flex-shrink: 0;">
+          <dr-icon name="{{ n.type === 'conflict' ? 'alert-triangle' : (n.type === 'overdue' ? 'clock' : 'bell') }}" size="18"></dr-icon>
+        </div>
+
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+            <span class="badge" ng-class="{'badge-high': n.level === 'danger', 'badge-medium': n.level === 'warning', 'badge-low': n.level === 'info'}">
+              {{ n.badge }}
+            </span>
+            <span class="text-xs text-muted">{{ n.date }}</span>
+          </div>
+
+          <div class="font-bold text-sm" style="color: var(--slate-900);">{{ n.title }}</div>
+          <p class="text-xs text-slate-600 mt-1" style="line-height: 1.5;">{{ n.message }}</p>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="#/assignments" class="btn btn-secondary btn-sm" ng-if="n.assignmentId" style="font-size: 0.75rem;">
+          View
+        </a>
+        <a href="#/conflicts" class="btn btn-secondary btn-sm" ng-if="n.type === 'conflict'" style="font-size: 0.75rem;">
+          Conflicts
+        </a>
+        <button class="btn btn-ghost btn-sm" ng-click="vm.dismiss(n.id)" title="Dismiss">
+          <dr-icon name="close" size="14"></dr-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

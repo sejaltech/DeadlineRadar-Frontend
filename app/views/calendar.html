@@ -1,0 +1,177 @@
+<!-- Interactive Monthly Calendar View -->
+<div>
+  <!-- Header with Month Navigation -->
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem;">
+    <div>
+      <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--slate-900);">Deadline Calendar</h1>
+      <p class="text-muted text-sm mt-1">Interactive monthly visual overview of all scheduled deadlines, priority indicators, and date details.</p>
+    </div>
+
+    <!-- Month Controls -->
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <button class="btn btn-secondary btn-sm" ng-click="vm.prevMonth()" title="Previous Month">
+        <dr-icon name="chevron-left" size="16"></dr-icon>
+      </button>
+
+      <div style="font-weight: 800; font-size: 1.15rem; min-width: 170px; text-align: center; color: var(--slate-900);">
+        {{ vm.monthNames[vm.currentMonth] }} {{ vm.currentYear }}
+      </div>
+
+      <button class="btn btn-secondary btn-sm" ng-click="vm.nextMonth()" title="Next Month">
+        <dr-icon name="chevron-right" size="16"></dr-icon>
+      </button>
+
+      <button class="btn btn-secondary btn-sm" ng-click="vm.goToToday()" style="margin-left: 0.5rem;">
+        Today
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div ng-if="vm.loading" style="padding: 4rem 2rem; text-align: center;">
+    <div style="display: inline-block; width: 40px; height: 40px; border: 3px solid var(--primary-100); border-top-color: var(--primary-600); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+    <p class="text-muted text-sm mt-3">Rendering calendar...</p>
+  </div>
+
+  <!-- Main Calendar Layout -->
+  <div ng-if="!vm.loading" style="display: grid; grid-template-columns: 2.5fr 1fr; gap: 1.5rem; align-items: start;">
+    <!-- Calendar Grid Card -->
+    <div class="calendar-card">
+      <!-- Days of Week Header -->
+      <div class="calendar-grid-header">
+        <div ng-repeat="dayName in vm.weekDays">{{ dayName }}</div>
+      </div>
+
+      <!-- Days Grid (Weeks) -->
+      <div ng-repeat="week in vm.calendarWeeks" class="calendar-grid">
+        <div
+          ng-repeat="day in week"
+          class="calendar-day-cell"
+          ng-class="{
+            'other-month': !day.isCurrentMonth,
+            'is-today': day.isToday,
+            'selected': day.dateStr === vm.selectedDateStr
+          }"
+          ng-click="vm.selectDate(day.dateStr)"
+        >
+          <!-- Day Number -->
+          <div class="day-number">{{ day.dayNumber }}</div>
+
+          <!-- Assignment Badges / Indicators inside Cell -->
+          <div class="day-indicators">
+            <div
+              ng-repeat="a in day.assignments | limitTo: 3"
+              class="day-pill"
+              ng-class="{
+                'high': a.priority === 'High' && a.status !== 'Completed',
+                'medium': a.priority === 'Medium' && a.status !== 'Completed',
+                'low': a.priority === 'Low' && a.status !== 'Completed',
+                'completed': a.status === 'Completed'
+              }"
+              title="{{ a.title }} ({{ a.subjectName }})"
+            >
+              {{ a.title }}
+            </div>
+            <div ng-if="day.assignments.length > 3" class="text-xs font-bold" style="color: var(--primary-600); font-size: 0.65rem;">
+              +{{ day.assignments.length - 3 }} more
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar Legend -->
+      <div style="padding: 0.85rem 1.25rem; background: var(--slate-50); border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; font-size: 0.775rem; color: var(--slate-600);">
+        <div style="display: flex; gap: 1.25rem; align-items: center;">
+          <div style="display: flex; align-items: center; gap: 0.35rem;">
+            <div style="width: 10px; height: 10px; border-radius: 2px; background: var(--prio-high);"></div>
+            <span>High Priority</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.35rem;">
+            <div style="width: 10px; height: 10px; border-radius: 2px; background: var(--prio-medium);"></div>
+            <span>Medium Priority</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.35rem;">
+            <div style="width: 10px; height: 10px; border-radius: 2px; background: var(--prio-low);"></div>
+            <span>Low Priority</span>
+          </div>
+        </div>
+        <div>
+          <span>Click any day to view and manage assignments</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selected Date Details Panel & Upcoming Deadlines -->
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+      <!-- Selected Date Card -->
+      <div class="dr-card">
+        <div class="card-header">
+          <div>
+            <div class="text-xs font-bold uppercase text-muted">Selected Date Details</div>
+            <div class="font-bold text-base" style="color: var(--slate-900);">
+              {{ vm.selectedDateStr }}
+              <span class="badge badge-low text-xs" ng-if="vm.selectedDateStr === vm.todayStr" style="margin-left: 0.35rem;">TODAY</span>
+            </div>
+          </div>
+          <span class="badge badge-medium">{{ vm.selectedDateAssignments.length }} Due</span>
+        </div>
+
+        <div ng-if="vm.selectedDateAssignments.length === 0" class="text-center" style="padding: 2rem 1rem;">
+          <dr-icon name="check-circle" size="28" style="color: var(--slate-300); margin-bottom: 0.5rem;"></dr-icon>
+          <div class="font-semibold text-sm">No assignments due on this date</div>
+          <p class="text-xs text-muted mt-1">Enjoy your study break or prepare for upcoming tasks.</p>
+        </div>
+
+        <div ng-if="vm.selectedDateAssignments.length > 0" style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <div
+            ng-repeat="item in vm.selectedDateAssignments"
+            style="background: var(--slate-50); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem;"
+          >
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.35rem;">
+              <div class="font-bold text-sm">{{ item.title }}</div>
+              <span class="badge" ng-class="'badge-' + (item.priority | lowercase)">{{ item.priority }}</span>
+            </div>
+
+            <div class="text-xs text-muted mb-2">
+              {{ item.subjectName }} &bull; {{ item.estimatedHours || 0 }} hrs estimated
+            </div>
+
+            <p class="text-xs text-slate-600 mb-2" ng-if="item.description">
+              {{ item.description }}
+            </p>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-subtle); padding-top: 0.5rem;">
+              <span class="text-xs font-semibold">Status:</span>
+              <select
+                class="form-control"
+                style="padding: 0.15rem 0.4rem; font-size: 0.75rem; width: auto;"
+                ng-model="item.status"
+                ng-change="vm.quickUpdateStatus(item, item.status)"
+              >
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overdue Deadlines Warning Box (If any) -->
+      <div class="dr-card" style="border-left: 4px solid var(--prio-high);" ng-if="vm.overdueAssignments.length > 0">
+        <div class="card-header" style="border-bottom: none; margin-bottom: 0.5rem; padding-bottom: 0;">
+          <div class="card-title" style="color: var(--prio-high); font-size: 0.95rem;">
+            <dr-icon name="alert-triangle" size="18"></dr-icon>
+            <span>Overdue Backlog ({{ vm.overdueAssignments.length }})</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <div ng-repeat="ov in vm.overdueAssignments | limitTo: 3" style="font-size: 0.8rem; display: flex; justify-content: space-between;">
+            <span class="font-medium text-slate-800">{{ ov.title }}</span>
+            <span class="text-xs text-red-600 font-bold">{{ ov.dueDate }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

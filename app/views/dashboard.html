@@ -1,0 +1,449 @@
+<!-- Student Dashboard View -->
+<div>
+  <!-- Welcome Banner & Quick Action Header -->
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem;">
+    <div>
+      <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--slate-900);">
+        Welcome back, {{ vm.user.name || 'Student' }}! 👋
+      </h1>
+      <p class="text-muted text-sm mt-1">
+        Here is your academic workload radar and deadline schedule for today.
+      </p>
+    </div>
+
+    <div style="display: flex; gap: 0.75rem; align-items: center;">
+      <button class="btn btn-primary" ng-click="vm.openQuickAddModal()">
+        <dr-icon name="plus" size="18"></dr-icon>
+        <span>Quick Add Assignment</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div ng-if="vm.loading" style="padding: 4rem 2rem; text-align: center;">
+    <div style="display: inline-block; width: 40px; height: 40px; border: 3px solid var(--primary-100); border-top-color: var(--primary-600); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+    <p class="text-muted text-sm mt-3">Analyzing academic workload...</p>
+    <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+  </div>
+
+  <!-- Error State -->
+  <div class="alert alert-danger" ng-if="vm.error && !vm.loading">
+    <dr-icon name="alert-triangle" size="20"></dr-icon>
+    <div style="flex: 1;">
+      <strong>Unable to load dashboard data:</strong> {{ vm.error }}
+      <div class="mt-2">
+        <button class="btn btn-secondary btn-sm" ng-click="vm.loadDashboardData()">Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Content -->
+  <div ng-if="!vm.loading && !vm.error">
+    <!-- Deadline Conflict Alert Banner (If Conflicts Exist) -->
+    <div class="alert alert-danger" ng-if="vm.conflicts.length > 0" style="margin-bottom: 2rem;">
+      <dr-icon name="alert-triangle" size="22"></dr-icon>
+      <div style="flex: 1;">
+        <div class="font-bold text-sm" style="color: #991b1b;">
+          ⚠️ {{ vm.conflicts.length }} Academic Scheduling Conflict(s) Detected!
+        </div>
+        <p class="text-xs mt-1" style="color: #b91c1c;">
+          {{ vm.conflicts[0].title }} — {{ vm.conflicts[0].description }}
+        </p>
+      </div>
+      <a href="#/conflicts" class="btn btn-danger btn-sm" style="align-self: center;">
+        <span>Review Conflicts</span>
+        <dr-icon name="arrow-right" size="14"></dr-icon>
+      </a>
+    </div>
+
+    <!-- 1. Key Metrics Cards Grid -->
+    <div class="stats-grid">
+      <!-- Total Assignments -->
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Total Assignments</div>
+          <div class="stat-value">{{ vm.stats.total }}</div>
+          <div class="stat-subtext">{{ vm.stats.totalHours }} estimated hrs</div>
+        </div>
+        <div class="stat-icon primary">
+          <dr-icon name="assignment" size="22"></dr-icon>
+        </div>
+      </div>
+
+      <!-- Pending Assignments -->
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Pending</div>
+          <div class="stat-value">{{ vm.stats.pending }}</div>
+          <div class="stat-subtext">{{ vm.stats.pendingHours }} hrs to do</div>
+        </div>
+        <div class="stat-icon warning">
+          <dr-icon name="clock" size="22"></dr-icon>
+        </div>
+      </div>
+
+      <!-- In Progress -->
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">In Progress</div>
+          <div class="stat-value">{{ vm.stats.inProgress }}</div>
+          <div class="stat-subtext">{{ vm.stats.inProgressHours }} hrs active</div>
+        </div>
+        <div class="stat-icon info">
+          <dr-icon name="workload" size="22"></dr-icon>
+        </div>
+      </div>
+
+      <!-- Completed -->
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Completed</div>
+          <div class="stat-value" style="color: var(--prio-low);">{{ vm.stats.completed }}</div>
+          <div class="stat-subtext">{{ vm.stats.completionRate }}% completion</div>
+        </div>
+        <div class="stat-icon success">
+          <dr-icon name="check-circle" size="22"></dr-icon>
+        </div>
+      </div>
+
+      <!-- Overdue Warnings -->
+      <div class="stat-card" style="border-left: 4px solid var(--prio-high);" ng-if="vm.stats.overdue > 0">
+        <div>
+          <div class="stat-label" style="color: var(--prio-high);">Overdue</div>
+          <div class="stat-value" style="color: var(--prio-high);">{{ vm.stats.overdue }}</div>
+          <div class="stat-subtext" style="color: var(--prio-high);">Urgent attention needed</div>
+        </div>
+        <div class="stat-icon danger">
+          <dr-icon name="alert-triangle" size="22"></dr-icon>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Academic Progress & Priority Row -->
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+      <!-- Workload Completion Progress Card -->
+      <div class="dr-card">
+        <div class="card-header">
+          <div class="card-title">
+            <dr-icon name="zap" size="18" style="color: var(--primary-600);"></dr-icon>
+            <span>Academic Workload Progress</span>
+          </div>
+          <span class="badge badge-medium">{{ vm.stats.completionRate }}% Overall</span>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.5rem;">
+            <span class="text-muted">Assignments Completed</span>
+            <span class="font-bold">{{ vm.stats.completed }} / {{ vm.stats.total }}</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" ng-style="{'width': vm.stats.completionRate + '%'}"></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.5rem;">
+            <span class="text-muted">Estimated Hours Completed</span>
+            <span class="font-bold">{{ vm.stats.completedHours }} / {{ vm.stats.totalHours }} hrs</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" style="background: linear-gradient(90deg, #10b981, #059669);" ng-style="{'width': vm.stats.hoursCompletionRate + '%'}"></div>
+          </div>
+        </div>
+
+        <!-- Quick Subject Breakdown Pills -->
+        <div style="border-top: 1px solid var(--border-subtle); padding-top: 1rem;">
+          <div class="text-xs font-semibold text-muted uppercase mb-2">Subject Workload Snapshot</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <div ng-repeat="(subId, item) in vm.stats.subjectWorkload" ng-if="item.totalAssignments > 0" style="background: var(--slate-50); border: 1px solid var(--border-color); padding: 0.5rem 0.75rem; border-radius: var(--radius-md); font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+              <span class="font-semibold">{{ item.subjectName }}:</span>
+              <span class="text-muted">{{ item.completedCount }}/{{ item.totalAssignments }} done</span>
+              <span class="badge badge-low" style="font-size: 0.65rem;">{{ item.pendingHours }}h pending</span>
+            </div>
+            <div ng-if="vm.subjects.length === 0" class="text-xs text-muted">
+              No subjects registered yet. <a href="#/subjects">Add your first subject</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Priority Distribution Chart Card -->
+      <div class="dr-card">
+        <div class="card-header">
+          <div class="card-title">
+            <dr-icon name="conflict" size="18" style="color: var(--primary-600);"></dr-icon>
+            <span>Priority Distribution</span>
+          </div>
+        </div>
+        <div style="height: 190px; position: relative;">
+          <canvas dr-chart="vm.priorityChart" ng-if="vm.stats.total > 0"></canvas>
+          <div ng-if="vm.stats.total === 0" style="height: 100%; display: flex; align-items: center; justify-content: center;" class="text-muted text-sm">
+            No assignments to analyze.
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-around; margin-top: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 0.75rem; font-size: 0.75rem;">
+          <div class="text-center">
+            <div class="font-bold" style="color: var(--prio-high);">{{ vm.stats.priorityDistribution.High.count }}</div>
+            <div class="text-muted">High</div>
+          </div>
+          <div class="text-center">
+            <div class="font-bold" style="color: var(--prio-medium);">{{ vm.stats.priorityDistribution.Medium.count }}</div>
+            <div class="text-muted">Medium</div>
+          </div>
+          <div class="text-center">
+            <div class="font-bold" style="color: var(--prio-low);">{{ vm.stats.priorityDistribution.Low.count }}</div>
+            <div class="text-muted">Low</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Upcoming Deadlines & Recent Assignments -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+      <!-- Upcoming Deadlines Card -->
+      <div class="dr-card">
+        <div class="card-header">
+          <div class="card-title">
+            <dr-icon name="calendar" size="18" style="color: var(--primary-600);"></dr-icon>
+            <span>Upcoming Deadlines (Next 7 Days)</span>
+          </div>
+          <a href="#/calendar" class="text-sm font-semibold">View Calendar &rarr;</a>
+        </div>
+
+        <div ng-if="vm.upcomingAssignments.length === 0" class="empty-state" style="padding: 2rem 1rem;">
+          <div class="empty-state-icon" style="width: 44px; height: 44px; margin-bottom: 0.75rem;">
+            <dr-icon name="check-circle" size="22"></dr-icon>
+          </div>
+          <div class="empty-state-title" style="font-size: 1rem;">No Imminent Deadlines!</div>
+          <p class="empty-state-text text-xs" style="margin-bottom: 0;">You have no pending assignments due in the next 7 days.</p>
+        </div>
+
+        <div class="table-responsive" ng-if="vm.upcomingAssignments.length > 0">
+          <table class="dr-table">
+            <thead>
+              <tr>
+                <th>Assignment</th>
+                <th>Due Date</th>
+                <th>Priority</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="item in vm.upcomingAssignments">
+                <td>
+                  <div class="font-semibold">{{ item.title }}</div>
+                  <div class="text-xs text-muted">{{ item.subjectName }} &bull; {{ item.estimatedHours || 0 }} hrs</div>
+                </td>
+                <td>
+                  <span class="font-medium text-sm">{{ item.dueDate }}</span>
+                </td>
+                <td>
+                  <span class="badge" ng-class="'badge-' + (item.priority | lowercase)">{{ item.priority }}</span>
+                </td>
+                <td>
+                  <select
+                    class="form-control"
+                    style="padding: 0.25rem 0.5rem; font-size: 0.775rem; width: auto;"
+                    ng-model="item.status"
+                    ng-change="vm.quickUpdateStatus(item, item.status)"
+                  >
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Assignments Card -->
+      <div class="dr-card">
+        <div class="card-header">
+          <div class="card-title">
+            <dr-icon name="assignment" size="18" style="color: var(--primary-600);"></dr-icon>
+            <span>Recently Added Assignments</span>
+          </div>
+          <a href="#/assignments" class="text-sm font-semibold">Manage All &rarr;</a>
+        </div>
+
+        <div ng-if="vm.recentAssignments.length === 0" class="empty-state" style="padding: 2rem 1rem;">
+          <div class="empty-state-icon" style="width: 44px; height: 44px; margin-bottom: 0.75rem;">
+            <dr-icon name="assignment" size="22"></dr-icon>
+          </div>
+          <div class="empty-state-title" style="font-size: 1rem;">No Assignments Yet</div>
+          <p class="empty-state-text text-xs" style="margin-bottom: 1rem;">Add your first assignment to track deadlines and workload.</p>
+          <button class="btn btn-primary btn-sm" ng-click="vm.openQuickAddModal()">
+            <dr-icon name="plus" size="14"></dr-icon> Add Assignment
+          </button>
+        </div>
+
+        <div class="table-responsive" ng-if="vm.recentAssignments.length > 0">
+          <table class="dr-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Subject</th>
+                <th>Due</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="item in vm.recentAssignments">
+                <td>
+                  <div class="font-semibold">{{ item.title }}</div>
+                </td>
+                <td>
+                  <span class="text-sm text-muted">{{ item.subjectName }}</span>
+                </td>
+                <td>
+                  <span class="text-sm">{{ item.dueDate }}</span>
+                </td>
+                <td>
+                  <span class="badge" ng-class="{'badge-completed': item.status === 'Completed', 'badge-in-progress': item.status === 'In Progress', 'badge-pending': item.status === 'Pending'}">
+                    {{ item.status }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Add Assignment Modal -->
+  <div class="modal-backdrop" ng-if="vm.showQuickAddModal" ng-click="vm.closeQuickAddModal()">
+    <div class="modal-dialog" ng-click="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">Quick Add Assignment</h3>
+        <button class="btn-ghost" ng-click="vm.closeQuickAddModal()" style="border: none; background: transparent; cursor: pointer;">
+          <dr-icon name="close" size="20"></dr-icon>
+        </button>
+      </div>
+
+      <form name="quickAddForm" ng-submit="vm.submitQuickAdd(quickAddForm)" novalidate>
+        <div class="modal-body">
+          <div class="alert alert-danger" ng-if="vm.quickAddError">
+            <dr-icon name="alert-triangle" size="16"></dr-icon>
+            <span>{{ vm.quickAddError }}</span>
+          </div>
+
+          <!-- Subject Select -->
+          <div class="form-group">
+            <label class="form-label" for="qa-subject">Subject *</label>
+            <select
+              id="qa-subject"
+              class="form-control"
+              ng-model="vm.newAssignment.subjectId"
+              required
+            >
+              <option value="" disabled>-- Select Subject --</option>
+              <option ng-repeat="s in vm.subjects" ng-value="s.subjectId">
+                {{ s.subjectName }}
+              </option>
+            </select>
+            <div class="form-hint" ng-if="vm.subjects.length === 0">
+              No subjects registered yet. <a href="#/subjects">Create a subject first</a>.
+            </div>
+          </div>
+
+          <!-- Assignment Title -->
+          <div class="form-group">
+            <label class="form-label" for="qa-title">Assignment Title *</label>
+            <input
+              type="text"
+              id="qa-title"
+              class="form-control"
+              placeholder="e.g. Architecture Report & Class Diagrams"
+              ng-model="vm.newAssignment.title"
+              required
+              ng-minlength="2"
+              ng-maxlength="200"
+            />
+          </div>
+
+          <!-- Due Date & Priority Row -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="qa-date">Due Date *</label>
+              <input
+                type="date"
+                id="qa-date"
+                class="form-control"
+                ng-model="vm.newAssignment.dueDate"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="qa-priority">Priority *</label>
+              <select
+                id="qa-priority"
+                class="form-control"
+                ng-model="vm.newAssignment.priority"
+                required
+              >
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Estimated Hours & Status Row -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="qa-hours">Est. Completion Hours</label>
+              <input
+                type="number"
+                step="0.5"
+                min="0"
+                id="qa-hours"
+                class="form-control"
+                placeholder="e.g. 4.5"
+                ng-model="vm.newAssignment.estimatedHours"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="qa-status">Status *</label>
+              <select
+                id="qa-status"
+                class="form-control"
+                ng-model="vm.newAssignment.status"
+                required
+              >
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="qa-desc">Description (Optional)</label>
+            <textarea
+              id="qa-desc"
+              class="form-control"
+              rows="3"
+              placeholder="Provide brief notes, submission instructions, or rubric highlights..."
+              ng-model="vm.newAssignment.description"
+              maxlength="1000"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" ng-click="vm.closeQuickAddModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" ng-disabled="vm.quickAddLoading || vm.subjects.length === 0">
+            <span ng-if="!vm.quickAddLoading">Save Assignment</span>
+            <span ng-if="vm.quickAddLoading">Saving...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+{
+  "name": "deadlineradar-frontend",
+  "version": "1.0.0",
+  "description": "DeadlineRadar - Academic Workload Planner Frontend (AngularJS 1.8)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "node server.js"
+  },
+  "dependencies": {
+    "angular": "^1.8.3",
+    "angular-route": "^1.8.3",
+    "chart.js": "^4.4.2"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1"
+  }
+}

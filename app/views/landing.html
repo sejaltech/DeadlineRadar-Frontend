@@ -1,0 +1,223 @@
+<!-- Public Landing Page -->
+<div class="landing-page">
+  <!-- Public Navbar -->
+  <header style="background: var(--white); border-bottom: 1px solid var(--border-color); padding: 1rem 2rem; position: sticky; top: 0; z-index: 30;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+      <a href="#/" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none;">
+        <div class="sidebar-logo-icon">
+          <dr-icon name="radar" size="22"></dr-icon>
+        </div>
+        <span style="font-size: 1.25rem; font-weight: 800; color: var(--slate-900); letter-spacing: -0.02em;">DeadlineRadar</span>
+      </a>
+
+      <nav style="display: flex; align-items: center; gap: 1.5rem;">
+        <a href="#features" class="font-medium text-sm" style="color: var(--slate-600);">Features</a>
+        <a href="#how-it-works" class="font-medium text-sm" style="color: var(--slate-600);">How It Works</a>
+        <a href="#benefits" class="font-medium text-sm" style="color: var(--slate-600);">Benefits</a>
+        
+        <div ng-if="!vm.isAuthenticated" style="display: flex; gap: 0.75rem; align-items: center;">
+          <a href="#/login" class="btn btn-secondary btn-sm">Log In</a>
+          <a href="#/register" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+        <div ng-if="vm.isAuthenticated" style="display: flex; gap: 0.75rem; align-items: center;">
+          <a href="#/dashboard" class="btn btn-primary btn-sm">
+            <dr-icon name="dashboard" size="16"></dr-icon> Go to Dashboard
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="landing-hero">
+    <div class="hero-tag">
+      <dr-icon name="zap" size="14"></dr-icon>
+      <span>Next-Gen Academic Workload Management</span>
+    </div>
+
+    <h1 class="hero-title">
+      Stay Ahead of Every <span class="gradient-text">Deadline.</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Organize assignments, manage academic workload, and take control of your student life with intelligent conflict detection and smart scheduling.
+    </p>
+
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg" ng-click="vm.getStarted()">
+        <span>Get Started Free</span>
+        <dr-icon name="arrow-right" size="18"></dr-icon>
+      </button>
+      <button class="btn btn-secondary btn-lg" ng-click="vm.goToLogin()" ng-if="!vm.isAuthenticated">
+        <span>Student Login</span>
+      </button>
+    </div>
+
+    <!-- Hero Visual Preview Card -->
+    <div style="max-width: 900px; margin: 3.5rem auto 0; background: var(--white); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); border: 1px solid var(--border-color); padding: 1.5rem; text-align: left;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;">
+        <div style="display: flex; gap: 0.5rem;">
+          <div style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444;"></div>
+          <div style="width: 12px; height: 12px; border-radius: 50%; background: #f59e0b;"></div>
+          <div style="width: 12px; height: 12px; border-radius: 50%; background: #10b981;"></div>
+        </div>
+        <span class="badge badge-medium">Active Academic Radar Active</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+        <div style="background: var(--primary-50); padding: 1rem; border-radius: var(--radius-md);">
+          <div class="text-xs text-muted font-semibold">PENDING WORKLOAD</div>
+          <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary-700);">14.5 hrs</div>
+          <div class="text-xs text-muted mt-1">Across 4 Subjects</div>
+        </div>
+        <div style="background: var(--prio-high-bg); padding: 1rem; border-radius: var(--radius-md);">
+          <div class="text-xs text-muted font-semibold">CONFLICT DETECTED</div>
+          <div style="font-size: 1.5rem; font-weight: 800; color: var(--prio-high);">2 Clashing</div>
+          <div class="text-xs text-muted mt-1">Due on Same Friday</div>
+        </div>
+        <div style="background: var(--prio-low-bg); padding: 1rem; border-radius: var(--radius-md);">
+          <div class="text-xs text-muted font-semibold">COMPLETION RATE</div>
+          <div style="font-size: 1.5rem; font-weight: 800; color: var(--prio-low);">78%</div>
+          <div class="text-xs text-muted mt-1">On schedule this semester</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Overview Section -->
+  <section id="features" style="padding: 5rem 2rem; max-width: 1200px; margin: 0 auto;">
+    <div class="text-center" style="margin-bottom: 3.5rem;">
+      <h2 style="font-size: 2.25rem; font-weight: 800; color: var(--slate-900);">Built For Serious Academic Success</h2>
+      <p class="text-muted mt-2" style="font-size: 1.05rem;">Everything you need to eliminate deadline panic and balance your study schedule.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+      <div class="dr-card">
+        <div class="stat-icon primary mb-4">
+          <dr-icon name="conflict" size="24"></dr-icon>
+        </div>
+        <h3 class="font-bold text-lg mb-2">Automated Conflict Detection</h3>
+        <p class="text-muted text-sm">
+          Detects when multiple high-stakes assignments fall on the same day or when your estimated workload exceeds sustainable daily limits.
+        </p>
+      </div>
+
+      <div class="dr-card">
+        <div class="stat-icon warning mb-4">
+          <dr-icon name="workload" size="24"></dr-icon>
+        </div>
+        <h3 class="font-bold text-lg mb-2">Workload Analysis & Insights</h3>
+        <p class="text-muted text-sm">
+          Distinguishes estimated completion hours from actual progress, giving you clear weekly distributions and subject-wise load charts.
+        </p>
+      </div>
+
+      <div class="dr-card">
+        <div class="stat-icon info mb-4">
+          <dr-icon name="calendar" size="24"></dr-icon>
+        </div>
+        <h3 class="font-bold text-lg mb-2">Interactive Deadline Calendar</h3>
+        <p class="text-muted text-sm">
+          Navigate your monthly schedule with priority color badges, overdue warnings, and day-by-day task breakdowns.
+        </p>
+      </div>
+
+      <div class="dr-card">
+        <div class="stat-icon success mb-4">
+          <dr-icon name="report" size="24"></dr-icon>
+        </div>
+        <h3 class="font-bold text-lg mb-2">Weekly Progress Reports</h3>
+        <p class="text-muted text-sm">
+          Generate structured weekly reviews tracking completion percentage, subject velocity, and remaining study commitments.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" style="background: var(--white); padding: 5rem 2rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <div class="text-center mb-6">
+        <h2 style="font-size: 2.25rem; font-weight: 800;">How DeadlineRadar Works</h2>
+        <p class="text-muted mt-2">Three straightforward steps to take full command of your academic semester.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; margin-top: 3rem;">
+        <div style="text-align: center; padding: 1.5rem;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--primary-100); color: var(--primary-700); font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem;">1</div>
+          <h4 class="font-bold mb-2">Register Your Subjects</h4>
+          <p class="text-muted text-sm">Create courses such as Software Engineering, Operating Systems, or Linear Algebra in seconds.</p>
+        </div>
+
+        <div style="text-align: center; padding: 1.5rem;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--primary-100); color: var(--primary-700); font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem;">2</div>
+          <h4 class="font-bold mb-2">Log Assignments & Hours</h4>
+          <p class="text-muted text-sm">Add assignments with due dates, priority tiers (High, Medium, Low), and estimated study hours.</p>
+        </div>
+
+        <div style="text-align: center; padding: 1.5rem;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--primary-100); color: var(--primary-700); font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem;">3</div>
+          <h4 class="font-bold mb-2">Follow The Radar</h4>
+          <p class="text-muted text-sm">Let intelligent conflict warnings alert you before crunch days happen and monitor your progress in real-time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section id="benefits" style="padding: 5rem 2rem; max-width: 1100px; margin: 0 auto;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; align-items: center;">
+      <div>
+        <div class="hero-tag mb-4">
+          <dr-icon name="star" size="14"></dr-icon> Student-First Design
+        </div>
+        <h2 style="font-size: 2.25rem; font-weight: 800; line-height: 1.25; margin-bottom: 1.25rem;">
+          Designed For Clarity, Focus, and Peace of Mind
+        </h2>
+        <p class="text-muted" style="margin-bottom: 1.5rem; line-height: 1.7;">
+          College coursework shouldn't feel like a guessing game. DeadlineRadar transforms fragmented syllabi into an organized, actionable radar that prevents burnout.
+        </p>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem;">
+          <li style="display: flex; align-items: center; gap: 0.75rem;">
+            <div style="color: var(--prio-low);"><dr-icon name="check-circle" size="20"></dr-icon></div>
+            <span class="font-medium text-sm">Never miss a hidden assignment due at 11:59 PM</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 0.75rem;">
+            <div style="color: var(--prio-low);"><dr-icon name="check-circle" size="20"></dr-icon></div>
+            <span class="font-medium text-sm">Balance heavy engineering coursework and exams</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 0.75rem;">
+            <div style="color: var(--prio-low);"><dr-icon name="check-circle" size="20"></dr-icon></div>
+            <span class="font-medium text-sm">One-click status transitions: Pending → In Progress → Completed</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="dr-card" style="background: linear-gradient(145deg, #ffffff, var(--primary-50)); border: 1px solid var(--primary-200); padding: 2.25rem;">
+        <h3 class="font-bold text-xl mb-4">Ready to upgrade your semester?</h3>
+        <p class="text-muted text-sm mb-6">Create your student account in 30 seconds and experience stress-free deadline tracking.</p>
+        <button class="btn btn-primary btn-lg" style="width: 100%;" ng-click="vm.getStarted()">
+          <span>Create Free Account</span>
+          <dr-icon name="arrow-right" size="18"></dr-icon>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: var(--slate-900); color: var(--slate-400); padding: 3rem 2rem; border-top: 1px solid var(--slate-800);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem;">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div class="sidebar-logo-icon">
+          <dr-icon name="radar" size="22"></dr-icon>
+        </div>
+        <div>
+          <span style="font-weight: 800; font-size: 1.1rem; color: var(--white);">DeadlineRadar</span>
+          <p class="text-xs" style="color: var(--slate-400);">Academic Workload Planner</p>
+        </div>
+      </div>
+      <div class="text-sm">
+        &copy; 2026 DeadlineRadar. Engineered for student productivity.
+      </div>
+    </div>
+  </footer>
+</div>

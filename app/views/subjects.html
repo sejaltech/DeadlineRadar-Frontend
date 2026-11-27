@@ -1,0 +1,244 @@
+<!-- Subject Management View -->
+<div>
+  <!-- Header -->
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem;">
+    <div>
+      <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--slate-900);">Subject Management</h1>
+      <p class="text-muted text-sm mt-1">Organize your academic courses, view associated assignments, and track subject-level velocity.</p>
+    </div>
+
+    <div>
+      <button class="btn btn-primary" ng-click="vm.openAddModal()">
+        <dr-icon name="plus" size="18"></dr-icon>
+        <span>Add Subject</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div ng-if="vm.loading" style="padding: 4rem 2rem; text-align: center;">
+    <div style="display: inline-block; width: 40px; height: 40px; border: 3px solid var(--primary-100); border-top-color: var(--primary-600); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+    <p class="text-muted text-sm mt-3">Loading subjects...</p>
+  </div>
+
+  <!-- Error Alert -->
+  <div class="alert alert-danger" ng-if="vm.error && !vm.loading">
+    <dr-icon name="alert-triangle" size="20"></dr-icon>
+    <div style="flex: 1;">
+      <strong>Failed to load subjects:</strong> {{ vm.error }}
+      <div class="mt-2">
+        <button class="btn btn-secondary btn-sm" ng-click="vm.loadData()">Retry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" ng-if="!vm.loading && !vm.error && vm.subjects.length === 0">
+    <div class="empty-state-icon">
+      <dr-icon name="book" size="28"></dr-icon>
+    </div>
+    <h3 class="empty-state-title">No Subjects Registered</h3>
+    <p class="empty-state-text">
+      Add the courses you are currently taking this semester (e.g. Software Engineering, Operating Systems) to begin organizing deadlines.
+    </p>
+    <button class="btn btn-primary" ng-click="vm.openAddModal()">
+      <dr-icon name="plus" size="18"></dr-icon>
+      <span>Add First Subject</span>
+    </button>
+  </div>
+
+  <!-- Subjects Grid -->
+  <div ng-if="!vm.loading && !vm.error && vm.subjects.length > 0">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;">
+      <div class="dr-card" ng-repeat="subject in vm.subjects">
+        <!-- Subject Card Header -->
+        <div class="card-header">
+          <div class="card-title">
+            <dr-icon name="book" size="20" style="color: var(--primary-600);"></dr-icon>
+            <span>{{ subject.subjectName }}</span>
+          </div>
+          <div style="display: flex; gap: 0.35rem;">
+            <button class="btn btn-ghost btn-sm" ng-click="vm.openEditModal(subject)" title="Edit Subject">
+              <dr-icon name="edit" size="16"></dr-icon>
+            </button>
+            <button class="btn btn-ghost btn-sm" style="color: var(--prio-high);" ng-click="vm.confirmDelete(subject)" title="Delete Subject">
+              <dr-icon name="trash" size="16"></dr-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Subject Statistics -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem;">
+          <div style="background: var(--slate-50); padding: 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <div class="text-xs text-muted font-semibold uppercase">Assignments</div>
+            <div style="font-size: 1.35rem; font-weight: 800; color: var(--slate-900);">
+              {{ subject.totalAssignments }}
+            </div>
+            <div class="text-xs text-muted mt-1">{{ subject.pendingAssignments }} pending</div>
+          </div>
+
+          <div style="background: var(--slate-50); padding: 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <div class="text-xs text-muted font-semibold uppercase">Total Workload</div>
+            <div style="font-size: 1.35rem; font-weight: 800; color: var(--primary-700);">
+              {{ subject.totalHours }} hrs
+            </div>
+            <div class="text-xs text-muted mt-1">{{ subject.completionRate }}% completed</div>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div style="margin-bottom: 1.25rem;">
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" ng-style="{'width': subject.completionRate + '%'}"></div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div style="border-top: 1px solid var(--border-subtle); padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+          <span class="text-xs text-muted">ID: #{{ subject.subjectId }}</span>
+          <button class="btn btn-secondary btn-sm" ng-click="vm.viewSubjectDetails(subject)">
+            <span>View Assignments ({{ subject.totalAssignments }})</span>
+            <dr-icon name="arrow-right" size="14"></dr-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Subject Modal -->
+  <div class="modal-backdrop" ng-if="vm.showModal" ng-click="vm.closeModal()">
+    <div class="modal-dialog" ng-click="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          {{ vm.modalMode === 'add' ? 'Add New Subject' : 'Edit Subject' }}
+        </h3>
+        <button class="btn-ghost" ng-click="vm.closeModal()" style="border: none; background: transparent; cursor: pointer;">
+          <dr-icon name="close" size="20"></dr-icon>
+        </button>
+      </div>
+
+      <form name="subjectForm" ng-submit="vm.saveSubject(subjectForm)" novalidate>
+        <div class="modal-body">
+          <div class="alert alert-danger" ng-if="vm.modalError">
+            <dr-icon name="alert-triangle" size="16"></dr-icon>
+            <span>{{ vm.modalError }}</span>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="sub-name">Subject Name *</label>
+            <input
+              type="text"
+              id="sub-name"
+              name="subjectName"
+              class="form-control"
+              placeholder="e.g. Distributed Operating Systems"
+              ng-model="vm.subjectForm.subjectName"
+              required
+              ng-minlength="2"
+              ng-maxlength="100"
+              autofocus
+            />
+            <div class="form-hint">
+              Enter a descriptive name for your course (2 to 100 characters).
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" ng-click="vm.closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" ng-disabled="vm.modalLoading">
+            <span ng-if="!vm.modalLoading">{{ vm.modalMode === 'add' ? 'Create Subject' : 'Save Changes' }}</span>
+            <span ng-if="vm.modalLoading">Saving...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Subject Confirmation Modal -->
+  <div class="modal-backdrop" ng-if="vm.showDeleteModal" ng-click="vm.closeDeleteModal()">
+    <div class="modal-dialog" ng-click="$event.stopPropagation()" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: var(--prio-high);">Delete Subject</h3>
+        <button class="btn-ghost" ng-click="vm.closeDeleteModal()" style="border: none; background: transparent; cursor: pointer;">
+          <dr-icon name="close" size="20"></dr-icon>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="text-sm" style="line-height: 1.6;">
+          Are you sure you want to delete <strong>"{{ vm.subjectToDelete.subjectName }}"</strong>?
+        </p>
+        <div class="alert alert-warning mt-4" style="margin-bottom: 0; font-size: 0.825rem;">
+          <dr-icon name="alert-triangle" size="18"></dr-icon>
+          <span>
+            <strong>Warning:</strong> Deleting this subject will also delete all associated assignments stored in your database.
+          </span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" ng-click="vm.closeDeleteModal()" ng-disabled="vm.deleteLoading">Cancel</button>
+        <button type="button" class="btn btn-danger" ng-click="vm.executeDelete()" ng-disabled="vm.deleteLoading">
+          <span ng-if="!vm.deleteLoading">Yes, Delete Subject</span>
+          <span ng-if="vm.deleteLoading">Deleting...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Associated Assignments Modal / Drawer -->
+  <div class="modal-backdrop" ng-if="vm.selectedSubject" ng-click="vm.closeDetails()">
+    <div class="modal-dialog" ng-click="$event.stopPropagation()" style="max-width: 680px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">{{ vm.selectedSubject.subjectName }}</h3>
+          <div class="text-xs text-muted mt-1">Associated Assignments ({{ vm.selectedSubjectAssignments.length }})</div>
+        </div>
+        <button class="btn-ghost" ng-click="vm.closeDetails()" style="border: none; background: transparent; cursor: pointer;">
+          <dr-icon name="close" size="20"></dr-icon>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div ng-if="vm.selectedSubjectAssignments.length === 0" class="empty-state" style="padding: 2rem 1rem;">
+          <dr-icon name="assignment" size="28" style="color: var(--slate-400); margin-bottom: 0.5rem;"></dr-icon>
+          <div class="empty-state-title" style="font-size: 1rem;">No Assignments Under This Subject</div>
+          <p class="empty-state-text text-xs" style="margin-bottom: 0;">Add an assignment and assign it to this subject.</p>
+        </div>
+
+        <div class="table-responsive" ng-if="vm.selectedSubjectAssignments.length > 0">
+          <table class="dr-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Due Date</th>
+                <th>Priority</th>
+                <th>Hours</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="a in vm.selectedSubjectAssignments">
+                <td class="font-semibold">{{ a.title }}</td>
+                <td>{{ a.dueDate }}</td>
+                <td><span class="badge" ng-class="'badge-' + (a.priority | lowercase)">{{ a.priority }}</span></td>
+                <td>{{ a.estimatedHours || 0 }} hrs</td>
+                <td>
+                  <span class="badge" ng-class="{'badge-completed': a.status === 'Completed', 'badge-in-progress': a.status === 'In Progress', 'badge-pending': a.status === 'Pending'}">
+                    {{ a.status }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" ng-click="vm.closeDetails()">Close</button>
+        <a href="#/assignments" class="btn btn-primary">Go to Assignment Manager</a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+<!-- Student Login View -->
+<div style="min-height: calc(100vh - 80px); display: flex; align-items: center; justify-content: center; padding: 2.5rem 1rem;">
+  <div style="width: 100%; max-width: 440px;">
+    <!-- Logo & Title -->
+    <div class="text-center mb-6">
+      <a href="#/" style="display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; margin-bottom: 1rem;">
+        <div class="sidebar-logo-icon" style="width: 44px; height: 44px;">
+          <dr-icon name="radar" size="26"></dr-icon>
+        </div>
+        <span style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); letter-spacing: -0.02em;">DeadlineRadar</span>
+      </a>
+      <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--slate-900);">Student Login</h2>
+      <p class="text-muted text-sm mt-1">Sign in to your account to manage your academic workload.</p>
+    </div>
+
+    <!-- Login Card -->
+    <div class="dr-card" style="box-shadow: var(--shadow-lg);">
+      <!-- Error Banner -->
+      <div class="alert alert-danger" ng-if="vm.errorMessage">
+        <dr-icon name="alert-triangle" size="18"></dr-icon>
+        <span class="text-sm font-medium">{{ vm.errorMessage }}</span>
+      </div>
+
+      <form name="loginForm" ng-submit="vm.submitLogin(loginForm)" novalidate>
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <div style="position: relative;">
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              class="form-control"
+              placeholder="e.g. student@university.edu"
+              ng-model="vm.formData.email"
+              required
+              ng-class="{'is-invalid': loginForm.email.$touched && loginForm.email.$invalid}"
+            />
+          </div>
+          <div class="form-error" ng-if="loginForm.email.$touched && loginForm.email.$invalid">
+            <dr-icon name="alert-triangle" size="14"></dr-icon>
+            <span>Please enter a valid university email address.</span>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+            <label class="form-label" for="login-password" style="margin-bottom: 0;">Password</label>
+          </div>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input
+              type="{{ vm.showPassword ? 'text' : 'password' }}"
+              id="login-password"
+              name="password"
+              class="form-control"
+              placeholder="••••••••"
+              ng-model="vm.formData.password"
+              required
+              style="padding-right: 2.75rem;"
+              ng-class="{'is-invalid': loginForm.password.$touched && loginForm.password.$invalid}"
+            />
+            <button
+              type="button"
+              class="btn-ghost"
+              ng-click="vm.toggleShowPassword()"
+              style="position: absolute; right: 8px; padding: 4px; border: none; background: transparent; cursor: pointer; color: var(--slate-400);"
+              title="{{ vm.showPassword ? 'Hide password' : 'Show password' }}"
+            >
+              <dr-icon name="{{ vm.showPassword ? 'eye-off' : 'eye' }}" size="18"></dr-icon>
+            </button>
+          </div>
+          <div class="form-error" ng-if="loginForm.password.$touched && loginForm.password.$invalid">
+            <dr-icon name="alert-triangle" size="14"></dr-icon>
+            <span>Password is required.</span>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="btn btn-primary"
+          style="width: 100%; margin-top: 1.25rem; height: 44px;"
+          ng-disabled="vm.loading"
+        >
+          <span ng-if="!vm.loading">Log In to Dashboard</span>
+          <span ng-if="vm.loading">Authenticating...</span>
+        </button>
+      </form>
+
+      <!-- Switch to Register -->
+      <div class="text-center mt-6 text-sm" style="border-top: 1px solid var(--border-subtle); padding-top: 1.25rem;">
+        <span class="text-muted">Don't have an account?</span>
+        <a href="#/register" class="font-semibold" style="margin-left: 0.35rem;">Create an Account</a>
+      </div>
+    </div>
+  </div>
+</div>
