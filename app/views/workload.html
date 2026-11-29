@@ -1,23 +1,35 @@
-<!-- Workload Analysis View -->
+<!-- ==========================================================================
+     DeadlineRadar "Pastel Interactive Study Studio" Workload Analysis View
+     Pastel Workload Charts, Bottleneck Radar & Daily Distribution
+     ========================================================================== -->
+
 <div>
   <!-- Header -->
-  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem;">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem;">
     <div>
-      <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--slate-900);">Workload Analysis</h1>
-      <p class="text-muted text-sm mt-1">Deep analysis of estimated academic study hours, subject distributions, and heavy workload bottlenecks.</p>
+      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+        <span class="badge badge-low">Workload Analytics</span>
+        <span class="handwritten-note" style="font-size: 1.15rem; color: var(--pastel-lavender-dark);">study balance studio 📊</span>
+      </div>
+      <h1 style="font-size: 2.15rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em;">
+        Workload Analysis
+      </h1>
+      <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.25rem;">
+        Deep analysis of estimated study hours, subject workload distributions, and heavy crunch bottlenecks.
+      </p>
     </div>
 
     <!-- Clarification Badge -->
-    <div style="background: var(--primary-50); border: 1px solid var(--primary-200); padding: 0.5rem 0.85rem; border-radius: var(--radius-md); font-size: 0.775rem; color: var(--primary-800);">
-      <dr-icon name="info" size="14"></dr-icon>
-      <span>Metrics represent <strong>Estimated Hours</strong> planned for assignments.</span>
+    <div style="background: #FFFFFF; border: 1.5px solid var(--border-pastel-lavender); padding: 0.55rem 1rem; border-radius: var(--radius-pill); font-size: 0.8rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem; box-shadow: var(--shadow-xs);">
+      <dr-icon name="info" size="16" style="color: var(--primary-600);"></dr-icon>
+      <span>Metrics represent <strong>Estimated Study Hours</strong> planned.</span>
     </div>
   </div>
 
   <!-- Loading State -->
   <div ng-if="vm.loading" style="padding: 4rem 2rem; text-align: center;">
-    <div style="display: inline-block; width: 40px; height: 40px; border: 3px solid var(--primary-100); border-top-color: var(--primary-600); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-    <p class="text-muted text-sm mt-3">Computing academic workload analysis...</p>
+    <div style="display: inline-block; width: 44px; height: 44px; border: 3px solid var(--pastel-lavender); border-top-color: var(--pastel-lavender-dark); border-radius: 50%; animation: radar-sweep 1s linear infinite;"></div>
+    <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 1rem; font-weight: 600;">Calculating Academic Load...</p>
   </div>
 
   <!-- Error State -->
@@ -29,157 +41,163 @@
   </div>
 
   <div ng-if="!vm.loading && !vm.error">
-    <!-- 1. High-Level Summary Stat Cards -->
+    <!-- 1. Summary Metrics Bento Row -->
     <div class="stats-grid">
-      <div class="stat-card">
+      <!-- Pending -->
+      <div class="stat-card dr-card-lavender">
         <div>
           <div class="stat-label">Pending Workload</div>
-          <div class="stat-value" style="color: var(--primary-700);">{{ vm.stats.pendingHours }} hrs</div>
+          <div class="stat-value" style="color: var(--pastel-lavender-dark);">{{ vm.stats.pendingHours }} hrs</div>
           <div class="stat-subtext">{{ vm.stats.pending }} pending tasks</div>
         </div>
         <div class="stat-icon primary">
-          <dr-icon name="clock" size="22"></dr-icon>
+          <dr-icon name="clock" size="24"></dr-icon>
         </div>
       </div>
 
-      <div class="stat-card">
+      <!-- In Progress -->
+      <div class="stat-card dr-card-blue">
         <div>
-          <div class="stat-label">In-Progress Workload</div>
-          <div class="stat-value" style="color: #2563eb;">{{ vm.stats.inProgressHours }} hrs</div>
+          <div class="stat-label">Active Flow</div>
+          <div class="stat-value" style="color: var(--pastel-blue-dark);">{{ vm.stats.inProgressHours }} hrs</div>
           <div class="stat-subtext">{{ vm.stats.inProgress }} active tasks</div>
         </div>
         <div class="stat-icon info">
-          <dr-icon name="workload" size="22"></dr-icon>
+          <dr-icon name="workload" size="24"></dr-icon>
         </div>
       </div>
 
-      <div class="stat-card">
+      <!-- Completed -->
+      <div class="stat-card dr-card-mint">
         <div>
           <div class="stat-label">Completed Workload</div>
-          <div class="stat-value" style="color: var(--prio-low);">{{ vm.stats.completedHours }} hrs</div>
-          <div class="stat-subtext">{{ vm.stats.hoursCompletionRate }}% of total hours done</div>
+          <div class="stat-value" style="color: var(--pastel-mint-dark);">{{ vm.stats.completedHours }} hrs</div>
+          <div class="stat-subtext">{{ vm.stats.hoursCompletionRate }}% of hours finished</div>
         </div>
         <div class="stat-icon success">
-          <dr-icon name="check-circle" size="22"></dr-icon>
+          <dr-icon name="check-circle" size="24"></dr-icon>
         </div>
       </div>
 
-      <div class="stat-card">
+      <!-- Total -->
+      <div class="stat-card dr-card-yellow">
         <div>
-          <div class="stat-label">Total Semester Workload</div>
+          <div class="stat-label">Semester Commitment</div>
           <div class="stat-value">{{ vm.stats.totalHours }} hrs</div>
           <div class="stat-subtext">Across {{ vm.stats.total }} total assignments</div>
         </div>
-        <div class="stat-icon primary">
-          <dr-icon name="book" size="22"></dr-icon>
+        <div class="stat-icon yellow">
+          <dr-icon name="book" size="24"></dr-icon>
         </div>
       </div>
     </div>
 
-    <!-- Heavy Workload Warning Banner (If any days > 8 hours) -->
-    <div class="alert alert-warning" ng-if="vm.heavyWorkloadDays.length > 0" style="margin-bottom: 2rem;">
-      <dr-icon name="alert-triangle" size="22"></dr-icon>
+    <!-- Bottleneck Warning Banner (If any days >= 8 hours) -->
+    <div class="alert alert-warning" ng-if="vm.heavyWorkloadDays.length > 0" style="margin-bottom: 2rem; border-radius: var(--radius-xl);">
+      <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--pastel-peach); color: var(--pastel-peach-dark); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <dr-icon name="alert-triangle" size="20"></dr-icon>
+      </div>
       <div style="flex: 1;">
-        <div class="font-bold text-sm" style="color: #92400e;">
+        <div style="font-size: 0.95rem; font-weight: 800; color: #8C470E;">
           Heavy Workload Bottlenecks Detected on {{ vm.heavyWorkloadDays.length }} Date(s)
         </div>
-        <p class="text-xs mt-1" style="color: #b45309;">
+        <p style="font-size: 0.85rem; color: #8C470E; margin-top: 0.2rem;">
           Upcoming days where pending assignment workload reaches or exceeds 8.0 hours:
-          <span ng-repeat="hd in vm.heavyWorkloadDays" class="badge badge-medium" style="margin-left: 0.25rem;">
+          <span ng-repeat="hd in vm.heavyWorkloadDays" class="badge badge-medium" style="margin-left: 0.35rem;">
             {{ hd.date }} ({{ hd.pendingHours }} hrs)
           </span>
         </p>
       </div>
-      <a href="#/conflicts" class="btn btn-secondary btn-sm" style="align-self: center;">
+      <a href="#/conflicts" class="btn btn-secondary btn-sm btn-magnetic" style="align-self: center;">
         View Conflict Radar
       </a>
     </div>
 
-    <!-- 2. Charts Row: Subject Distribution & Daily Timeline -->
-    <div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+    <!-- 2. Charts Row: Subject Stacked Bar & Status Doughnut -->
+    <div style="display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 1.75rem; margin-bottom: 2rem;" class="workload-charts-grid">
       <!-- Subject-Wise Workload Bar Chart -->
-      <div class="dr-card">
+      <div class="dr-card dr-card-lavender">
         <div class="card-header">
           <div class="card-title">
-            <dr-icon name="book" size="18" style="color: var(--primary-600);"></dr-icon>
-            <span>Subject-Wise Workload Distribution (Hours)</span>
+            <dr-icon name="workload" size="20"></dr-icon>
+            <span>Subject-Wise Workload (Hours)</span>
           </div>
+          <span class="badge badge-low" style="font-size: 0.72rem;">Stacked Hours</span>
         </div>
-        <div style="height: 260px;">
-          <canvas dr-chart="vm.subjectHoursChart"></canvas>
-        </div>
-        <div class="text-xs text-muted mt-2 text-center">
-          Stacked view of pending vs. completed hours per academic course.
+
+        <div style="height: 250px; position: relative;">
+          <canvas dr-chart="vm.subjectHoursChart" ng-if="vm.stats.total > 0"></canvas>
+          <div ng-if="vm.stats.total === 0" style="height: 100%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--text-muted);">
+            No coursework data available.
+          </div>
         </div>
       </div>
 
-      <!-- Status Breakdown Doughnut Chart -->
-      <div class="dr-card">
+      <!-- Status Distribution Doughnut Chart -->
+      <div class="dr-card dr-card-mint">
         <div class="card-header">
           <div class="card-title">
-            <dr-icon name="workload" size="18" style="color: var(--primary-600);"></dr-icon>
-            <span>Assignment Status Share</span>
+            <dr-icon name="check-circle" size="20" style="color: var(--pastel-mint-dark);"></dr-icon>
+            <span>Assignment Status Mix</span>
           </div>
         </div>
-        <div style="height: 230px;">
-          <canvas dr-chart="vm.statusBreakdownChart"></canvas>
-        </div>
-        <div style="display: flex; justify-content: space-around; font-size: 0.775rem; border-top: 1px solid var(--border-subtle); padding-top: 0.75rem; margin-top: 0.75rem;">
-          <span class="text-muted">Pending: <strong>{{ vm.stats.statusDistribution.Pending }}</strong></span>
-          <span class="text-muted">In Progress: <strong>{{ vm.stats.statusDistribution['In Progress'] }}</strong></span>
-          <span class="text-muted">Completed: <strong>{{ vm.stats.statusDistribution.Completed }}</strong></span>
+
+        <div style="height: 250px; position: relative;">
+          <canvas dr-chart="vm.statusBreakdownChart" ng-if="vm.stats.total > 0"></canvas>
+          <div ng-if="vm.stats.total === 0" style="height: 100%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--text-muted);">
+            No assignments to display.
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 3. Daily Workload Schedule & Timeline Table -->
+    <!-- 3. Daily Timeline Bar Chart -->
     <div class="dr-card" style="margin-bottom: 2rem;">
       <div class="card-header">
         <div class="card-title">
-          <dr-icon name="calendar" size="18" style="color: var(--primary-600);"></dr-icon>
+          <dr-icon name="calendar" size="20"></dr-icon>
           <span>Daily Workload Timeline (Next 14 Days)</span>
         </div>
-      </div>
-      <div style="height: 220px; margin-bottom: 1.5rem;">
-        <canvas dr-chart="vm.dailyTimelineChart"></canvas>
+        <span class="badge badge-low" style="font-size: 0.72rem;">Crunch Windows in Blush</span>
       </div>
 
-      <!-- Daily Schedule Breakdown Table -->
+      <div style="height: 220px; position: relative;">
+        <canvas dr-chart="vm.dailyTimelineChart" ng-if="vm.dailyWorkloadList.length > 0"></canvas>
+        <div ng-if="vm.dailyWorkloadList.length === 0" style="height: 100%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--text-muted);">
+          No deadlines scheduled in the next 14 days.
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Daily Breakdown Table -->
+    <div class="dr-card" style="padding: 0; overflow: hidden;">
+      <div style="padding: 1rem 1.5rem; background: var(--pastel-lavender-light); border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between;">
+        <span style="font-size: 0.9rem; font-weight: 800; color: var(--text-primary);">Detailed Day-by-Day Workload</span>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">{{ vm.dailyWorkloadList.length }} scheduled dates</span>
+      </div>
+
       <div class="table-responsive">
         <table class="dr-table">
           <thead>
             <tr>
               <th>Date</th>
-              <th>Status</th>
-              <th>Assignments Due</th>
-              <th>Pending Hours</th>
               <th>Total Hours</th>
-              <th>Workload Load Indicator</th>
+              <th>Pending Hours</th>
+              <th>Completed Hours</th>
+              <th>Assignments Count</th>
+              <th>Load Status</th>
             </tr>
           </thead>
           <tbody>
-            <tr ng-repeat="d in vm.dailyWorkloadList | limitTo: 10" ng-class="{'bg-red-50': d.isHeavy}">
-              <td class="font-bold">{{ d.date }}</td>
+            <tr ng-repeat="d in vm.dailyWorkloadList">
+              <td><strong>{{ d.date }}</strong></td>
+              <td><span style="font-weight: 700;">{{ d.totalHours }} hrs</span></td>
+              <td><span style="color: var(--primary-700); font-weight: 600;">{{ d.pendingHours }} hrs</span></td>
+              <td><span style="color: var(--pastel-mint-dark); font-weight: 600;">{{ d.completedHours }} hrs</span></td>
+              <td>{{ d.assignmentCount }} tasks</td>
               <td>
-                <span class="badge" ng-class="{'badge-low': d.date === vm.todayStr, 'badge-medium': d.date > vm.todayStr, 'badge-overdue': d.date < vm.todayStr}">
-                  {{ d.date === vm.todayStr ? 'Today' : (d.date < vm.todayStr ? 'Past' : 'Upcoming') }}
-                </span>
-              </td>
-              <td>
-                <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
-                  <span ng-repeat="a in d.assignments" class="badge" ng-class="'badge-' + (a.priority | lowercase)">
-                    {{ a.title }} ({{ a.estimatedHours || 0 }}h)
-                  </span>
-                </div>
-              </td>
-              <td class="font-semibold" style="color: var(--primary-700);">{{ d.pendingHours }} hrs</td>
-              <td class="font-semibold">{{ d.totalHours }} hrs</td>
-              <td>
-                <span class="badge badge-high" ng-if="d.isHeavy">
-                  <dr-icon name="alert-triangle" size="12"></dr-icon> Heavy (>8h / 3+ tasks)
-                </span>
-                <span class="badge badge-low" ng-if="!d.isHeavy">
-                  Normal Workload
+                <span class="badge" ng-class="{'badge-high': d.isHeavy, 'badge-low': !d.isHeavy}">
+                  {{ d.isHeavy ? 'Heavy Bottleneck' : 'Sustainable' }}
                 </span>
               </td>
             </tr>

@@ -1,54 +1,68 @@
-<!-- Deadline Conflict Detection View -->
+<!-- ==========================================================================
+     DeadlineRadar "Pastel Interactive Study Studio" Deadline Conflicts View
+     Pastel Conflict Radar, Clash Engine & Severity Indicators
+     ========================================================================== -->
+
 <div>
   <!-- Header -->
-  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem;">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem;">
     <div>
-      <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--slate-900);">Deadline Conflict Radar</h1>
-      <p class="text-muted text-sm mt-1">
-        Deterministic academic scheduling conflict engine detecting clashing due dates, consecutive crunch windows, and overload days.
+      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+        <span class="badge badge-high">Crunch Prevention</span>
+        <span class="handwritten-note" style="font-size: 1.15rem; color: var(--pastel-blush-dark);">zero deadline surprises ✨</span>
+      </div>
+      <h1 style="font-size: 2.15rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em;">
+        Deadline Conflict Radar
+      </h1>
+      <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.25rem;">
+        Deterministic academic scheduling engine detecting clashing due dates, crunch windows, and daily overloads.
       </p>
     </div>
 
     <!-- Severity Filter Tabs -->
-    <div style="display: flex; gap: 0.5rem; background: var(--white); padding: 0.35rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-      <button class="btn btn-sm" ng-class="{'btn-primary': vm.filterSeverity === 'ALL', 'btn-ghost': vm.filterSeverity !== 'ALL'}" ng-click="vm.filterSeverity = 'ALL'">
+    <div style="display: flex; gap: 0.5rem; background: #FFFFFF; padding: 0.35rem 0.5rem; border-radius: var(--radius-pill); border: 1.5px solid var(--border-pastel-lavender); box-shadow: var(--shadow-xs);">
+      <button class="btn btn-sm btn-magnetic" ng-class="{'btn-primary': vm.filterSeverity === 'ALL', 'btn-ghost': vm.filterSeverity !== 'ALL'}" ng-click="vm.filterSeverity = 'ALL'">
         All ({{ vm.conflicts.length }})
       </button>
-      <button class="btn btn-sm" ng-class="{'btn-danger': vm.filterSeverity === 'HIGH', 'btn-ghost': vm.filterSeverity !== 'HIGH'}" ng-click="vm.filterSeverity = 'HIGH'">
-        High Severity ({{ vm.getSeverityCount('HIGH') }})
+      <button class="btn btn-sm btn-magnetic" ng-class="{'btn-danger': vm.filterSeverity === 'HIGH', 'btn-ghost': vm.filterSeverity !== 'HIGH'}" ng-click="vm.filterSeverity = 'HIGH'">
+        High ({{ vm.getSeverityCount('HIGH') }})
       </button>
-      <button class="btn btn-sm" ng-class="{'btn-secondary': vm.filterSeverity === 'MEDIUM', 'btn-ghost': vm.filterSeverity !== 'MEDIUM'}" ng-click="vm.filterSeverity = 'MEDIUM'">
-        Medium Severity ({{ vm.getSeverityCount('MEDIUM') }})
+      <button class="btn btn-sm btn-magnetic" ng-class="{'btn-secondary': vm.filterSeverity === 'MEDIUM', 'btn-ghost': vm.filterSeverity !== 'MEDIUM'}" ng-click="vm.filterSeverity = 'MEDIUM'">
+        Medium ({{ vm.getSeverityCount('MEDIUM') }})
       </button>
     </div>
   </div>
 
-  <!-- Conflict Detection Rules Card -->
-  <div class="dr-card" style="margin-bottom: 2rem; background: var(--slate-50); border: 1px solid var(--border-color); padding: 1.25rem;">
-    <div class="font-bold text-sm mb-2" style="color: var(--slate-900); display: flex; align-items: center; gap: 0.5rem;">
+  <!-- Detection Rules Banner Card -->
+  <div class="dr-card dr-card-lavender" style="margin-bottom: 2rem; padding: 1.35rem 1.65rem;">
+    <div style="font-size: 0.95rem; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.75rem;">
       <dr-icon name="shield" size="18" style="color: var(--primary-600);"></dr-icon>
       <span>Academic Conflict Detection Rules</span>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; font-size: 0.775rem; color: var(--slate-600);">
-      <div>
-        <strong style="color: var(--slate-900);">1. Same-Day Clashes:</strong> 2 or more pending assignments scheduled on the same due date.
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; font-size: 0.8rem; color: var(--text-secondary);">
+      <div style="background: rgba(255, 255, 255, 0.7); padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+        <strong style="color: var(--text-primary); display: block; margin-bottom: 0.15rem;">1. Same-Day Clashes</strong>
+        2 or more pending assignments due on the exact same date.
       </div>
-      <div>
-        <strong style="color: var(--slate-900);">2. Daily Overload (>8h):</strong> Total estimated hours on a single day exceed 8.0 hours.
+      <div style="background: rgba(255, 255, 255, 0.7); padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+        <strong style="color: var(--text-primary); display: block; margin-bottom: 0.15rem;">2. Daily Overload (>8h)</strong>
+        Total estimated study hours on a single calendar day exceed 8.0h.
       </div>
-      <div>
-        <strong style="color: var(--slate-900);">3. Consecutive Deadlines:</strong> High-priority deadlines scheduled within 48 hours of each other.
+      <div style="background: rgba(255, 255, 255, 0.7); padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+        <strong style="color: var(--text-primary); display: block; margin-bottom: 0.15rem;">3. Consecutive Deadlines</strong>
+        High-priority deadlines scheduled within 48 hours of each other.
       </div>
-      <div>
-        <strong style="color: var(--slate-900);">4. Overdue Collision:</strong> Overdue assignments colliding with upcoming deadlines in the next 3 days.
+      <div style="background: rgba(255, 255, 255, 0.7); padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+        <strong style="color: var(--text-primary); display: block; margin-bottom: 0.15rem;">4. Overdue Collisions</strong>
+        Overdue coursework colliding with upcoming deadlines in the next 3 days.
       </div>
     </div>
   </div>
 
   <!-- Loading State -->
   <div ng-if="vm.loading" style="padding: 4rem 2rem; text-align: center;">
-    <div style="display: inline-block; width: 40px; height: 40px; border: 3px solid var(--primary-100); border-top-color: var(--primary-600); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-    <p class="text-muted text-sm mt-3">Scanning assignments for deadline conflicts...</p>
+    <div style="display: inline-block; width: 44px; height: 44px; border: 3px solid var(--pastel-lavender); border-top-color: var(--pastel-lavender-dark); border-radius: 50%; animation: radar-sweep 1s linear infinite;"></div>
+    <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 1rem; font-weight: 600;">Scanning Assignments for Scheduling Clashes...</p>
   </div>
 
   <!-- Error State -->
@@ -59,80 +73,72 @@
     </div>
   </div>
 
-  <!-- No Conflicts State (Peace of Mind) -->
-  <div class="empty-state" ng-if="!vm.loading && !vm.error && vm.getFilteredConflicts().length === 0">
-    <div class="empty-state-icon" style="background: var(--prio-low-bg); color: var(--prio-low);">
+  <!-- Empty State (Peace of Mind) -->
+  <div class="empty-state dr-card dr-card-mint" ng-if="!vm.loading && !vm.error && vm.getFilteredConflicts().length === 0">
+    <div class="empty-state-icon" style="background: var(--pastel-mint); color: var(--pastel-mint-dark);">
       <dr-icon name="check-circle" size="32"></dr-icon>
     </div>
-    <h3 class="empty-state-title" style="color: var(--prio-low);">No Scheduling Conflicts Detected!</h3>
+    <h3 class="empty-state-title" style="color: var(--pastel-mint-dark);">No Scheduling Conflicts Detected! ✨</h3>
     <p class="empty-state-text">
-      {{ vm.conflicts.length === 0 ? 'Your current assignments are well balanced with sustainable workload distributions across all course dates.' : 'No conflicts match the selected severity filter.' }}
+      {{ vm.conflicts.length === 0 ? 'Your semester coursework is beautifully balanced with sustainable study hours across all due dates.' : 'No conflicts match the selected severity filter.' }}
     </p>
   </div>
 
   <!-- Conflict Cards List -->
-  <div ng-if="!vm.loading && !vm.error && vm.getFilteredConflicts().length > 0">
+  <div ng-if="!vm.loading && !vm.error && vm.getFilteredConflicts().length > 0" style="display: flex; flex-direction: column; gap: 1.25rem;">
     <div
       ng-repeat="c in vm.getFilteredConflicts()"
-      class="conflict-card"
-      ng-class="'severity-' + (c.severity | lowercase)"
+      class="dr-card"
+      ng-class="{'dr-card-blush': c.severity === 'High', 'dr-card-peach': c.severity === 'Medium', 'dr-card-mint': c.severity === 'Low'}"
+      style="padding: 1.5rem 1.75rem;"
     >
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.85rem;">
         <div>
           <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
             <span class="badge" ng-class="{'badge-high': c.severity === 'High', 'badge-medium': c.severity === 'Medium', 'badge-low': c.severity === 'Low'}">
               {{ c.severity }} Severity Conflict
             </span>
-            <span class="text-xs text-muted font-semibold">{{ c.rule }}</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">{{ c.rule }}</span>
           </div>
-          <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--slate-900);">
+          <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-primary);">
             {{ c.title }}
           </h3>
         </div>
 
-        <div class="text-right">
-          <div class="text-xs text-muted font-bold uppercase">Date Affected</div>
-          <div class="font-bold text-sm" style="color: var(--slate-900);">{{ c.date }}</div>
-          <div class="text-xs font-semibold" style="color: var(--primary-700);">{{ c.totalHours }} hrs workload</div>
+        <div style="text-align: right;">
+          <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted);">Affected Date</div>
+          <div style="font-weight: 800; font-size: 1.05rem; color: var(--text-primary);">{{ c.date }}</div>
+          <div style="font-size: 0.775rem; font-weight: 700; color: var(--primary-700);">{{ c.totalHours }} hrs workload</div>
         </div>
       </div>
 
-      <p class="text-sm text-slate-700" style="margin-bottom: 1rem; line-height: 1.6;">
+      <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.15rem; line-height: 1.55;">
         {{ c.description }}
       </p>
 
-      <!-- Affected Assignments Grid -->
-      <div style="background: var(--slate-50); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem; margin-bottom: 1rem;">
-        <div class="text-xs font-bold text-muted uppercase mb-2">Affected Assignments:</div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.65rem;">
+      <!-- Colliding Assignments Pills -->
+      <div style="background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 0.85rem 1.15rem;">
+        <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem;">
+          Colliding Assignments In This Crunch Window
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
           <div
-            ng-repeat="a in c.affectedAssignments"
-            style="background: var(--white); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.65rem; display: flex; justify-content: space-between; align-items: center;"
+            ng-repeat="a in c.assignments"
+            style="background: #FFFFFF; border: 1.5px solid var(--border-card); padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem;"
           >
-            <div>
-              <div class="font-bold text-xs" style="color: var(--slate-900);">{{ a.title }}</div>
-              <div class="text-xs text-muted">{{ a.subjectName }} &bull; {{ a.estimatedHours || 0 }}h</div>
-            </div>
-            <div>
-              <button
-                class="btn btn-secondary btn-sm"
-                style="padding: 0.2rem 0.5rem; font-size: 0.7rem;"
-                ng-click="vm.quickUpdateStatus(a, 'Completed')"
-                title="Mark as Completed"
-              >
-                Mark Done
-              </button>
-            </div>
+            <span style="font-weight: 700; color: var(--text-primary);">{{ a.title }}</span>
+            <span style="font-size: 0.72rem; color: var(--text-muted);">({{ a.subjectName }})</span>
+            <span class="badge" ng-class="'badge-' + (a.priority | lowercase)" style="font-size: 0.62rem; padding: 0.1rem 0.35rem;">{{ a.priority }}</span>
+            <span style="font-size: 0.72rem; font-weight: 700; color: var(--primary-700);">{{ a.estimatedHours || 0 }}h</span>
           </div>
         </div>
       </div>
 
-      <!-- Actionable Recommendation -->
-      <div style="display: flex; align-items: flex-start; gap: 0.5rem; background: var(--primary-50); border: 1px solid var(--primary-200); border-radius: var(--radius-md); padding: 0.75rem; font-size: 0.825rem; color: var(--primary-900);">
-        <dr-icon name="zap" size="16" style="color: var(--primary-600); margin-top: 2px;"></dr-icon>
-        <div>
-          <strong>Recommendation:</strong> {{ c.recommendation }}
-        </div>
+      <div style="margin-top: 1rem; display: flex; justify-content: flex-end;">
+        <a href="#/assignments" class="btn btn-secondary btn-sm btn-magnetic">
+          <span>Reschedule / Balance in Assignments</span>
+          <dr-icon name="arrow-right" size="14"></dr-icon>
+        </a>
       </div>
     </div>
   </div>

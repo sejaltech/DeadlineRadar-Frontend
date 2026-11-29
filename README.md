@@ -83,6 +83,38 @@ frontend/
 
 ---
 
+## 📦 Installation Instructions
+
+Ensure you have **Node.js 18+** installed on your system.
+
+```bash
+# Clone repository
+git clone https://github.com/sejaltech/DeadlineRadar-Frontend.git
+cd DeadlineRadar-Frontend
+
+# Install dependencies
+npm install
+```
+
+---
+
+## ⚙️ Environment Configuration
+
+Copy the example environment configuration file:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Default Value | Description |
+|---|---|---|
+| `PORT` | `4200` | Port for the lightweight static web server |
+| `API_BASE_URL` | `http://localhost:8080` | Spring Boot backend REST API base URL |
+
+*(Note: Never commit your `.env` file containing any sensitive settings. `.gitignore` is pre-configured to exclude all `.env` files.)*
+
+---
+
 ## ⚡ Exact Terminal Commands to Run the Application
 
 ### 1. Run the Spring Boot Backend (Port 8080)

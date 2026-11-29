@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DeadlineRadar – Academic Workload Planner</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237c3aed'><circle cx='12' cy='12' r='10'/></svg>">
+  <title>DeadlineRadar – Pastel Interactive Study Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236443c7'><circle cx='12' cy='12' r='10'/><circle cx='12' cy='12' r='4' fill='%23ddd0fa'/></svg>">
 
   <!-- Application Stylesheets -->
   <link rel="stylesheet" href="assets/css/main.css">
@@ -12,6 +12,31 @@
   <link rel="stylesheet" href="assets/css/components.css">
 </head>
 <body ng-controller="MainController as mainVm">
+
+  <!-- Morphing Pastel Background Blobs -->
+  <div class="pastel-bg-blobs" aria-hidden="true">
+    <div class="pastel-blob pastel-blob-1"></div>
+    <div class="pastel-blob pastel-blob-2"></div>
+    <div class="pastel-blob pastel-blob-3"></div>
+  </div>
+
+  <!-- Confetti Celebration Burst Container -->
+  <div class="confetti-container" ng-if="mainVm.confettiActive" aria-hidden="true">
+    <div
+      ng-repeat="piece in mainVm.confettiPieces"
+      class="confetti-piece"
+      ng-style="{
+        'left': piece.left,
+        'top': piece.top,
+        'background-color': piece.color,
+        'width': piece.size,
+        'height': piece.size,
+        '--tx': piece.tx,
+        '--ty': piece.ty,
+        '--tr': piece.tr
+      }"
+    ></div>
+  </div>
 
   <!-- Toast Notification Stack -->
   <div class="toast-container" aria-live="polite">
@@ -45,47 +70,50 @@
           <div class="sidebar-logo-icon">
             <dr-icon name="radar" size="22"></dr-icon>
           </div>
-          <span class="sidebar-logo-text">DeadlineRadar</span>
+          <div class="sidebar-logo-text">
+            <span class="sidebar-logo-title">DeadlineRadar</span>
+            <span class="sidebar-logo-badge">Study Studio</span>
+          </div>
         </a>
       </div>
 
       <!-- Navigation Links -->
       <nav class="sidebar-nav">
-        <div class="nav-section-label">Academic Planning</div>
+        <div class="nav-section-label">Academic Studio</div>
 
-        <a href="#/dashboard" class="nav-item" ng-class="{'active': mainVm.isActive('/dashboard')}">
+        <a href="#/dashboard" class="nav-item" ng-class="{'active': mainVm.isActive('/dashboard')}" data-title="Dashboard">
           <dr-icon name="dashboard" size="18"></dr-icon>
           <span>Dashboard</span>
         </a>
 
-        <a href="#/subjects" class="nav-item" ng-class="{'active': mainVm.isActive('/subjects')}">
+        <a href="#/subjects" class="nav-item" ng-class="{'active': mainVm.isActive('/subjects')}" data-title="Subjects">
           <dr-icon name="book" size="18"></dr-icon>
           <span>Subjects</span>
         </a>
 
-        <a href="#/assignments" class="nav-item" ng-class="{'active': mainVm.isActive('/assignments')}">
+        <a href="#/assignments" class="nav-item" ng-class="{'active': mainVm.isActive('/assignments')}" data-title="Assignments">
           <dr-icon name="assignment" size="18"></dr-icon>
           <span>Assignments</span>
         </a>
 
-        <a href="#/calendar" class="nav-item" ng-class="{'active': mainVm.isActive('/calendar')}">
+        <a href="#/calendar" class="nav-item" ng-class="{'active': mainVm.isActive('/calendar')}" data-title="Calendar">
           <dr-icon name="calendar" size="18"></dr-icon>
           <span>Calendar</span>
         </a>
 
-        <div class="nav-section-label">Analysis & Radar</div>
+        <div class="nav-section-label">Intelligence & Radar</div>
 
-        <a href="#/workload" class="nav-item" ng-class="{'active': mainVm.isActive('/workload')}">
+        <a href="#/workload" class="nav-item" ng-class="{'active': mainVm.isActive('/workload')}" data-title="Workload Analysis">
           <dr-icon name="workload" size="18"></dr-icon>
           <span>Workload Analysis</span>
         </a>
 
-        <a href="#/conflicts" class="nav-item" ng-class="{'active': mainVm.isActive('/conflicts')}">
+        <a href="#/conflicts" class="nav-item" ng-class="{'active': mainVm.isActive('/conflicts')}" data-title="Deadline Conflicts">
           <dr-icon name="conflict" size="18"></dr-icon>
           <span>Deadline Conflicts</span>
         </a>
 
-        <a href="#/notifications" class="nav-item" ng-class="{'active': mainVm.isActive('/notifications')}">
+        <a href="#/notifications" class="nav-item" ng-class="{'active': mainVm.isActive('/notifications')}" data-title="Notifications">
           <dr-icon name="bell" size="18"></dr-icon>
           <span>Notifications</span>
           <span class="nav-badge" ng-if="mainVm.notificationBadgeCount > 0" ng-class="{'danger': mainVm.notificationBadgeCount > 0}">
@@ -93,19 +121,19 @@
           </span>
         </a>
 
-        <a href="#/reports" class="nav-item" ng-class="{'active': mainVm.isActive('/reports')}">
+        <a href="#/reports" class="nav-item" ng-class="{'active': mainVm.isActive('/reports')}" data-title="Weekly Reports">
           <dr-icon name="report" size="18"></dr-icon>
           <span>Weekly Reports</span>
         </a>
 
         <div class="nav-section-label">Account</div>
 
-        <a href="#/profile" class="nav-item" ng-class="{'active': mainVm.isActive('/profile')}">
+        <a href="#/profile" class="nav-item" ng-class="{'active': mainVm.isActive('/profile')}" data-title="Profile">
           <dr-icon name="profile" size="18"></dr-icon>
           <span>Profile</span>
         </a>
 
-        <a href="javascript:void(0)" class="nav-item" ng-click="mainVm.logout()" style="color: var(--prio-high);">
+        <a href="javascript:void(0)" class="nav-item" ng-click="mainVm.logout()" style="color: var(--prio-high);" data-title="Logout">
           <dr-icon name="logout" size="18"></dr-icon>
           <span>Logout</span>
         </a>
@@ -130,19 +158,14 @@
       <!-- Topbar -->
       <header class="app-topbar">
         <div class="topbar-left">
-          <!-- Desktop Toggle -->
-          <button class="btn-icon-toggle" ng-click="mainVm.toggleSidebar()" title="Toggle Sidebar" style="display: none; @media (min-width: 993px) { display: flex; }">
-            <dr-icon name="menu" size="18"></dr-icon>
-          </button>
-
-          <!-- Mobile Toggle -->
-          <button class="btn-icon-toggle" ng-click="mainVm.toggleMobileSidebar()" title="Open Menu">
+          <!-- Desktop Sidebar Toggle -->
+          <button class="btn-icon-toggle" ng-click="mainVm.toggleSidebar()" title="Toggle Sidebar">
             <dr-icon name="menu" size="18"></dr-icon>
           </button>
 
           <div class="page-title-wrap">
-            <span class="text-xs font-bold uppercase text-muted">DeadlineRadar</span>
-            <span class="font-bold text-sm text-slate-800">Academic Workload Planner</span>
+            <span class="sub-badge">Study Studio</span>
+            <span class="main-title">DeadlineRadar</span>
           </div>
         </div>
 
@@ -166,6 +189,32 @@
       <main class="page-content">
         <div ng-view></div>
       </main>
+
+      <!-- Floating Study Companion ("Nimbus") -->
+      <div class="study-companion-dock" ng-if="mainVm.isAuthenticated()">
+        <div class="companion-bubble" ng-if="mainVm.isCompanionBubbleOpen" ng-click="mainVm.nextCompanionMessage()" title="Click for new tip!">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.25rem;">
+            <strong style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pastel-lavender-dark);">Nimbus • Study Companion</strong>
+            <span style="font-size: 0.7rem; color: var(--text-muted); cursor: pointer;" ng-click="mainVm.toggleCompanion(); $event.stopPropagation();">&times;</span>
+          </div>
+          <div>{{ mainVm.companionMessage }}</div>
+        </div>
+
+        <button class="companion-avatar-btn" ng-click="mainVm.toggleCompanion()" title="Study Companion Nimbus">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+            <!-- Cloud Body -->
+            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" fill="#FFFFFF"/>
+            <!-- Blushing Cheeks -->
+            <circle cx="8" cy="14" r="1.5" fill="#F9D0E2"/>
+            <circle cx="16" cy="14" r="1.5" fill="#F9D0E2"/>
+            <!-- Eyes with blink animation -->
+            <circle class="companion-eye" cx="9.5" cy="12" r="1.2" fill="#302B43"/>
+            <circle class="companion-eye" cx="14.5" cy="12" r="1.2" fill="#302B43"/>
+            <!-- Happy Smile -->
+            <path d="M10.5 14.5C11.2 15.3 12.8 15.3 13.5 14.5" stroke="#302B43" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 

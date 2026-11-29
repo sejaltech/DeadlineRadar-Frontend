@@ -97,7 +97,7 @@
         if (next.$$route.requiresAuth && !isAuthenticated) {
           event.preventDefault();
           $location.path('/login');
-        } else if ((next.$$route.originalPath === '/login' || next.$$route.originalPath === '/register') && isAuthenticated) {
+        } else if ((next.$$route.originalPath === '/' || next.$$route.originalPath === '/login' || next.$$route.originalPath === '/register') && isAuthenticated) {
           event.preventDefault();
           $location.path('/dashboard');
         }

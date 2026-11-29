@@ -91,7 +91,7 @@
             return;
           }
 
-          var name = vm.subjectForm.subjectName.trim();
+          var name = (vm.subjectForm.subjectName || '').trim();
           if (name.length < 2 || name.length > 100) {
             vm.modalError = 'Subject name must be between 2 and 100 characters.';
             return;
@@ -117,6 +117,9 @@
               vm.modalLoading = false;
             });
         };
+
+        // Form submission alias for backwards compatibility
+        vm.submitForm = vm.saveSubject;
 
         vm.confirmDelete = function(subject) {
           vm.subjectToDelete = subject;

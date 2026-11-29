@@ -1,138 +1,168 @@
-<!-- Weekly Academic Progress Reports View -->
+<!-- ==========================================================================
+     DeadlineRadar "Pastel Interactive Study Studio" Weekly Reports View
+     Personalized Academic Progress Recap, Velocity Badges & Print Layout
+     ========================================================================== -->
+
 <div>
   <!-- Header with Week Selector -->
-  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem;">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem;">
     <div>
-      <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--slate-900);">Weekly Progress Report</h1>
-      <p class="text-muted text-sm mt-1">Review completion rates, subject velocity, and remaining study commitments for the selected week.</p>
+      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+        <span class="badge badge-low">Weekly Recap</span>
+        <span class="handwritten-note" style="font-size: 1.15rem; color: var(--pastel-lavender-dark);">celebrate your momentum 🏆</span>
+      </div>
+      <h1 style="font-size: 2.15rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em;">
+        Weekly Progress Report
+      </h1>
+      <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.25rem;">
+        Personalized academic progress recap reviewing completion percentage, velocity, and upcoming commitments.
+      </p>
     </div>
 
     <!-- Week Navigation Controls -->
-    <div style="display: flex; align-items: center; gap: 0.5rem;">
-      <button class="btn btn-secondary btn-sm" ng-click="vm.changeWeek(-1)" title="Previous Week">
+    <div style="display: flex; align-items: center; gap: 0.65rem;">
+      <button class="btn btn-secondary btn-sm btn-magnetic" ng-click="vm.changeWeek(-1)" title="Previous Week">
         <dr-icon name="chevron-left" size="16"></dr-icon>
-        <span>Prev Week</span>
+        <span>Prev</span>
       </button>
 
-      <div style="padding: 0.4rem 0.85rem; background: var(--white); border: 1px solid var(--border-color); border-radius: var(--radius-md); font-weight: 700; font-size: 0.85rem; color: var(--slate-900);">
+      <div style="padding: 0.5rem 1rem; background: #FFFFFF; border: 1.5px solid var(--border-pastel-lavender); border-radius: var(--radius-pill); font-weight: 700; font-size: 0.85rem; color: var(--text-primary); box-shadow: var(--shadow-xs);">
         {{ vm.startDateStr }} &rarr; {{ vm.endDateStr }}
-        <span class="badge badge-low text-xs" ng-if="vm.weekOffset === 0" style="margin-left: 0.25rem;">CURRENT</span>
+        <span class="badge badge-low text-xs" ng-if="vm.weekOffset === 0" style="margin-left: 0.35rem; font-size: 0.65rem;">CURRENT</span>
       </div>
 
-      <button class="btn btn-secondary btn-sm" ng-click="vm.changeWeek(1)" title="Next Week">
-        <span>Next Week</span>
+      <button class="btn btn-secondary btn-sm btn-magnetic" ng-click="vm.changeWeek(1)" title="Next Week">
+        <span>Next</span>
         <dr-icon name="chevron-right" size="16"></dr-icon>
       </button>
 
-      <button class="btn btn-primary btn-sm" ng-click="vm.printReport()" style="margin-left: 0.5rem;" title="Print Report">
-        Print / PDF
+      <button class="btn btn-primary btn-sm btn-magnetic" ng-click="vm.printReport()" style="margin-left: 0.5rem;" title="Print Report">
+        <span>Print Studio Report</span>
       </button>
     </div>
   </div>
 
   <!-- Loading State -->
   <div ng-if="vm.loading" style="padding: 4rem 2rem; text-align: center;">
-    <div style="display: inline-block; width: 40px; height: 40px; border: 3px solid var(--primary-100); border-top-color: var(--primary-600); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-    <p class="text-muted text-sm mt-3">Compiling weekly report...</p>
+    <div style="display: inline-block; width: 44px; height: 44px; border: 3px solid var(--pastel-lavender); border-top-color: var(--pastel-lavender-dark); border-radius: 50%; animation: radar-sweep 1s linear infinite;"></div>
+    <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 1rem; font-weight: 600;">Compiling Weekly Academic Progress...</p>
   </div>
 
   <div ng-if="!vm.loading">
-    <!-- 1. Weekly Performance Summary Cards -->
+    <!-- 1. Weekly Performance Summary Bento Row -->
     <div class="stats-grid">
-      <div class="stat-card">
+      <!-- Total -->
+      <div class="stat-card dr-card-lavender">
         <div>
           <div class="stat-label">Total for Week</div>
           <div class="stat-value">{{ vm.weekReport.total }}</div>
           <div class="stat-subtext">{{ vm.weekReport.totalHours }} total hrs scheduled</div>
         </div>
         <div class="stat-icon primary">
-          <dr-icon name="assignment" size="22"></dr-icon>
+          <dr-icon name="assignment" size="24"></dr-icon>
         </div>
       </div>
 
-      <div class="stat-card">
+      <!-- Completed -->
+      <div class="stat-card dr-card-mint">
         <div>
-          <div class="stat-label">Completed</div>
-          <div class="stat-value" style="color: var(--prio-low);">{{ vm.weekReport.completed }}</div>
-          <div class="stat-subtext">{{ vm.weekReport.completedHours }} hrs completed</div>
+          <div class="stat-label">Tasks Completed</div>
+          <div class="stat-value" style="color: var(--pastel-mint-dark);">{{ vm.weekReport.completed }}</div>
+          <div class="stat-subtext">{{ vm.weekReport.completedHours }} hrs finished</div>
         </div>
         <div class="stat-icon success">
-          <dr-icon name="check-circle" size="22"></dr-icon>
+          <dr-icon name="check-circle" size="24"></dr-icon>
         </div>
       </div>
 
-      <div class="stat-card">
+      <!-- Remaining -->
+      <div class="stat-card dr-card-peach">
         <div>
-          <div class="stat-label">Pending / In Progress</div>
-          <div class="stat-value" style="color: var(--prio-medium);">{{ vm.weekReport.pending + vm.weekReport.inProgress }}</div>
+          <div class="stat-label">Pending / Active</div>
+          <div class="stat-value" style="color: var(--pastel-peach-dark);">{{ vm.weekReport.pending + vm.weekReport.inProgress }}</div>
           <div class="stat-subtext">{{ vm.weekReport.totalHours - vm.weekReport.completedHours }} hrs remaining</div>
         </div>
         <div class="stat-icon warning">
-          <dr-icon name="clock" size="22"></dr-icon>
+          <dr-icon name="clock" size="24"></dr-icon>
         </div>
       </div>
 
-      <div class="stat-card">
+      <!-- Velocity Rate -->
+      <div class="stat-card dr-card-blue">
         <div>
-          <div class="stat-label">Weekly Completion</div>
-          <div class="stat-value" style="color: var(--primary-700);">{{ vm.weekReport.completionPercentage }}%</div>
-          <div class="stat-subtext">Completion velocity</div>
+          <div class="stat-label">Weekly Velocity</div>
+          <div class="stat-value" style="color: var(--pastel-blue-dark);">{{ vm.weekReport.completionPercentage }}%</div>
+          <div class="stat-subtext">Completion momentum</div>
         </div>
-        <div class="stat-icon primary">
-          <dr-icon name="report" size="22"></dr-icon>
+        <div class="stat-icon info">
+          <dr-icon name="report" size="24"></dr-icon>
         </div>
       </div>
     </div>
 
     <!-- 2. Subject Breakdown in Selected Week -->
-    <div class="dr-card" style="margin-bottom: 2rem;">
+    <div class="dr-card dr-card-lavender" style="margin-bottom: 2rem;">
       <div class="card-header">
         <div class="card-title">
-          <dr-icon name="book" size="18" style="color: var(--primary-600);"></dr-icon>
+          <dr-icon name="book" size="20"></dr-icon>
           <span>Subject Velocity for This Week</span>
         </div>
-        <span class="text-xs text-muted">{{ vm.weekReport.subjectBreakdown.length }} Subjects Active</span>
+        <span class="badge badge-low">{{ vm.weekReport.subjectBreakdown.length }} Subjects Active</span>
       </div>
 
-      <div ng-if="vm.weekReport.subjectBreakdown.length === 0" class="text-center" style="padding: 2.5rem 1rem;">
-        <dr-icon name="book" size="28" style="color: var(--slate-300); margin-bottom: 0.5rem;"></dr-icon>
-        <div class="font-bold text-sm text-slate-800">No Assignments Scheduled in This Week</div>
-        <p class="text-xs text-muted mt-1">Use the week controls above to navigate to other weeks.</p>
-      </div>
-
-      <div ng-if="vm.weekReport.subjectBreakdown.length > 0" style="display: flex; flex-direction: column; gap: 1rem;">
-        <div ng-repeat="sub in vm.weekReport.subjectBreakdown" style="background: var(--slate-50); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-            <div class="font-bold text-sm" style="color: var(--slate-900);">{{ sub.subjectName }}</div>
-            <div class="text-xs text-muted">
-              {{ sub.completed }} of {{ sub.total }} completed ({{ sub.percentage }}%) &bull; {{ sub.hours }} hrs total
-            </div>
-          </div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar-fill" ng-style="{'width': sub.percentage + '%'}"></div>
-          </div>
+      <div ng-if="vm.weekReport.subjectBreakdown.length === 0" class="empty-state" style="padding: 2.5rem 1rem;">
+        <div class="empty-state-icon">
+          <dr-icon name="book" size="26"></dr-icon>
         </div>
+        <div class="empty-state-title" style="font-size: 1.1rem;">No Coursework Scheduled for This Week</div>
+        <p class="empty-state-text" style="font-size: 0.85rem; margin-bottom: 0;">
+          Use the week navigation buttons above to review other weeks.
+        </p>
+      </div>
+
+      <div class="table-responsive" ng-if="vm.weekReport.subjectBreakdown.length > 0">
+        <table class="dr-table">
+          <thead>
+            <tr>
+              <th>Course / Subject</th>
+              <th>Total Tasks</th>
+              <th>Completed</th>
+              <th>Pending Hours</th>
+              <th>Progress</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="s in vm.weekReport.subjectBreakdown">
+              <td><strong>{{ s.subjectName }}</strong></td>
+              <td>{{ s.total }}</td>
+              <td><span style="color: var(--pastel-mint-dark); font-weight: 700;">{{ s.completed }}</span></td>
+              <td>{{ s.pendingHours }} hrs</td>
+              <td>
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <div class="progress-bar-wrap" style="width: 120px;">
+                    <div class="progress-bar-fill mint" ng-style="{'width': s.completionPercentage + '%'}"></div>
+                  </div>
+                  <span style="font-weight: 700; font-size: 0.8rem;">{{ s.completionPercentage }}%</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
-    <!-- 3. Assignments Due in Selected Week Table -->
+    <!-- 3. Assignments Table in Selected Week -->
     <div class="dr-card" style="padding: 0; overflow: hidden;">
-      <div class="card-header" style="padding: 1.25rem 1.5rem; margin-bottom: 0;">
-        <div class="card-title">
-          <dr-icon name="assignment" size="18" style="color: var(--primary-600);"></dr-icon>
-          <span>Assignments Due in Week: {{ vm.startDateStr }} to {{ vm.endDateStr }}</span>
-        </div>
-      </div>
-
-      <div ng-if="vm.weekReport.assignments.length === 0" class="text-center" style="padding: 2.5rem 1rem;">
-        <div class="font-semibold text-sm text-slate-700">No deadlines recorded for this period.</div>
+      <div style="padding: 1.1rem 1.5rem; background: var(--pastel-lavender-light); border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between;">
+        <span style="font-weight: 800; font-size: 1rem; color: var(--text-primary);">Week Deliverables List</span>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">{{ vm.weekReport.assignments.length }} tasks in timeframe</span>
       </div>
 
       <div class="table-responsive" ng-if="vm.weekReport.assignments.length > 0">
         <table class="dr-table">
           <thead>
             <tr>
-              <th>Assignment</th>
+              <th>Title</th>
               <th>Subject</th>
               <th>Due Date</th>
               <th>Priority</th>
@@ -142,11 +172,11 @@
           </thead>
           <tbody>
             <tr ng-repeat="a in vm.weekReport.assignments">
-              <td class="font-bold text-sm">{{ a.title }}</td>
-              <td><span class="badge" style="background: var(--slate-100); color: var(--slate-700);">{{ a.subjectName }}</span></td>
-              <td class="font-semibold">{{ a.dueDate }}</td>
+              <td><strong>{{ a.title }}</strong></td>
+              <td><span class="badge badge-low" style="font-size: 0.72rem;">{{ a.subjectName }}</span></td>
+              <td>{{ a.dueDate }}</td>
               <td><span class="badge" ng-class="'badge-' + (a.priority | lowercase)">{{ a.priority }}</span></td>
-              <td>{{ a.estimatedHours || 0 }} hrs</td>
+              <td>{{ a.estimatedHours || 0 }}h</td>
               <td>
                 <span class="badge" ng-class="{'badge-completed': a.status === 'Completed', 'badge-in-progress': a.status === 'In Progress', 'badge-pending': a.status === 'Pending'}">
                   {{ a.status }}
@@ -155,6 +185,10 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div ng-if="vm.weekReport.assignments.length === 0" class="empty-state" style="padding: 2.5rem 1rem;">
+        <p class="empty-state-text" style="font-size: 0.85rem; margin-bottom: 0;">No individual assignments in this week window.</p>
       </div>
     </div>
   </div>

@@ -2,8 +2,8 @@
   'use strict';
 
   angular.module('deadlineRadarApp')
-    .controller('AssignmentsController', ['$q', 'AssignmentService', 'SubjectService', 'WorkloadService', 'ToastService', 'APP_CONFIG',
-      function($q, AssignmentService, SubjectService, WorkloadService, ToastService, APP_CONFIG) {
+    .controller('AssignmentsController', ['$rootScope', '$location', '$q', 'AssignmentService', 'SubjectService', 'WorkloadService', 'ToastService', 'APP_CONFIG',
+      function($rootScope, $location, $q, AssignmentService, SubjectService, WorkloadService, ToastService, APP_CONFIG) {
         var vm = this;
 
         vm.assignments = [];
@@ -34,7 +34,7 @@
           subjectId: '',
           title: '',
           description: '',
-          dueDate: '',
+          dueDate: null,
           priority: 'Medium',
           estimatedHours: 2.0,
           status: 'Pending'
@@ -44,6 +44,27 @@
         vm.showDeleteModal = false;
         vm.assignmentToDelete = null;
         vm.deleteLoading = false;
+
+        function toDateObj(val) {
+          if (!val) return new Date();
+          if (val instanceof Date) return val;
+          var parts = String(val).split('T')[0].split('-');
+          if (parts.length === 3) {
+            return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          }
+          return new Date(val);
+        }
+
+        function toDateString(d) {
+          if (!d) return '';
+          if (d instanceof Date) {
+            var year = d.getFullYear();
+            var month = ('0' + (d.getMonth() + 1)).slice(-2);
+            var day = ('0' + d.getDate()).slice(-2);
+            return year + '-' + month + '-' + day;
+          }
+          return String(d).split('T')[0];
+        }
 
         vm.loadData = function() {
           vm.loading = true;
@@ -66,26 +87,40 @@
           });
         };
 
+        // Client-side filtering & sorting
         vm.applyFilters = function() {
-          var query = (vm.searchQuery || '').toLowerCase().trim();
-          var subId = vm.filterSubject ? Number(vm.filterSubject) : null;
-          var prio = vm.filterPriority || null;
-          var stat = vm.filterStatus || null;
+          var list = vm.assignments.slice();
 
-          var list = vm.assignments.filter(function(item) {
-            if (subId && item.subjectId !== subId) return false;
-            if (prio && item.priority !== prio) return false;
-            if (stat && item.status !== stat) return false;
+          // Search query filter
+          if (vm.searchQuery && vm.searchQuery.trim()) {
+            var q = vm.searchQuery.trim().toLowerCase();
+            list = list.filter(function(a) {
+              return (a.title && a.title.toLowerCase().indexOf(q) !== -1) ||
+                     (a.description && a.description.toLowerCase().indexOf(q) !== -1) ||
+                     (a.subjectName && a.subjectName.toLowerCase().indexOf(q) !== -1);
+            });
+          }
 
-            if (query) {
-              var inTitle = item.title && item.title.toLowerCase().indexOf(query) !== -1;
-              var inDesc = item.description && item.description.toLowerCase().indexOf(query) !== -1;
-              var inSubject = item.subjectName && item.subjectName.toLowerCase().indexOf(query) !== -1;
-              if (!inTitle && !inDesc && !inSubject) return false;
-            }
+          // Subject filter
+          if (vm.filterSubject) {
+            list = list.filter(function(a) {
+              return a.subjectId === Number(vm.filterSubject);
+            });
+          }
 
-            return true;
-          });
+          // Priority filter
+          if (vm.filterPriority) {
+            list = list.filter(function(a) {
+              return a.priority === vm.filterPriority;
+            });
+          }
+
+          // Status filter
+          if (vm.filterStatus) {
+            list = list.filter(function(a) {
+              return a.status === vm.filterStatus;
+            });
+          }
 
           // Sorting
           list.sort(function(a, b) {
@@ -138,6 +173,9 @@
             .then(function(updated) {
               assignment.status = newStatus;
               vm.applyFilters();
+              if (newStatus === 'Completed') {
+                $rootScope.$broadcast('celebrate:confetti', { title: assignment.title });
+              }
             })
             .catch(function(err) {
               ToastService.error(err.message || 'Failed to update status.');
@@ -146,6 +184,12 @@
 
         // Add Modal
         vm.openAddModal = function() {
+          if (vm.subjects.length === 0) {
+            ToastService.warning('Please create at least one course notebook before adding assignments.');
+            $location.path('/subjects');
+            return;
+          }
+
           vm.modalMode = 'add';
           vm.modalError = '';
           vm.assignmentForm = {
@@ -153,7 +197,7 @@
             subjectId: vm.subjects.length > 0 ? vm.subjects[0].subjectId : '',
             title: '',
             description: '',
-            dueDate: vm.todayStr,
+            dueDate: toDateObj(vm.todayStr),
             priority: 'Medium',
             estimatedHours: 2.0,
             status: 'Pending'
@@ -170,9 +214,9 @@
             subjectId: assignment.subjectId,
             title: assignment.title,
             description: assignment.description || '',
-            dueDate: assignment.dueDate,
+            dueDate: toDateObj(assignment.dueDate),
             priority: assignment.priority || 'Medium',
-            estimatedHours: assignment.estimatedHours !== null && assignment.estimatedHours !== undefined ? assignment.estimatedHours : 2.0,
+            estimatedHours: assignment.estimatedHours !== null && assignment.estimatedHours !== undefined ? Number(assignment.estimatedHours) : 2.0,
             status: assignment.status || 'Pending'
           };
           vm.showModal = true;
@@ -186,12 +230,12 @@
           vm.modalError = '';
 
           if (form && form.$invalid) {
-            vm.modalError = 'Please check the required fields (title, subject, due date).';
+            vm.modalError = 'Please check the required fields (title, course, due date).';
             return;
           }
 
           if (!vm.assignmentForm.subjectId) {
-            vm.modalError = 'Please select a subject.';
+            vm.modalError = 'Please select a subject notebook.';
             return;
           }
 
@@ -200,7 +244,8 @@
             return;
           }
 
-          if (!vm.assignmentForm.dueDate) {
+          var dateStr = toDateString(vm.assignmentForm.dueDate);
+          if (!dateStr) {
             vm.modalError = 'Due date is required.';
             return;
           }
@@ -209,7 +254,7 @@
             subjectId: Number(vm.assignmentForm.subjectId),
             title: vm.assignmentForm.title.trim(),
             description: vm.assignmentForm.description ? vm.assignmentForm.description.trim() : '',
-            dueDate: vm.assignmentForm.dueDate,
+            dueDate: dateStr,
             priority: vm.assignmentForm.priority,
             estimatedHours: Number(vm.assignmentForm.estimatedHours) || 0,
             status: vm.assignmentForm.status
@@ -235,6 +280,9 @@
               vm.modalLoading = false;
             });
         };
+
+        // Form submission alias for backwards compatibility
+        vm.submitForm = vm.saveAssignment;
 
         // Delete confirmation
         vm.confirmDelete = function(assignment) {

@@ -1,14 +1,26 @@
-<!-- Student Profile View -->
+<!-- ==========================================================================
+     DeadlineRadar "Pastel Interactive Study Studio" Profile View
+     Student Studio Pass, Academic Velocity & Account Security
+     ========================================================================== -->
+
 <div>
   <!-- Header -->
-  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem;">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem;">
     <div>
-      <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--slate-900);">Student Profile</h1>
-      <p class="text-muted text-sm mt-1">Manage your student credentials, review semester statistics, and account security.</p>
+      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+        <span class="badge badge-low">Student Pass</span>
+        <span class="handwritten-note" style="font-size: 1.15rem; color: var(--pastel-lavender-dark);">academic passport 🎓</span>
+      </div>
+      <h1 style="font-size: 2.15rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em;">
+        Student Profile
+      </h1>
+      <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.25rem;">
+        Manage student credentials, review semester velocity, and access security settings.
+      </p>
     </div>
 
     <div>
-      <button class="btn btn-danger" ng-click="vm.logout()">
+      <button class="btn btn-danger btn-magnetic" ng-click="vm.logout()">
         <dr-icon name="logout" size="18"></dr-icon>
         <span>Sign Out</span>
       </button>
@@ -17,105 +29,105 @@
 
   <!-- Loading State -->
   <div ng-if="vm.loading" style="padding: 4rem 2rem; text-align: center;">
-    <div style="display: inline-block; width: 40px; height: 40px; border: 3px solid var(--primary-100); border-top-color: var(--primary-600); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-    <p class="text-muted text-sm mt-3">Loading profile data...</p>
+    <div style="display: inline-block; width: 44px; height: 44px; border: 3px solid var(--pastel-lavender); border-top-color: var(--pastel-lavender-dark); border-radius: 50%; animation: radar-sweep 1s linear infinite;"></div>
+    <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 1rem; font-weight: 600;">Loading Profile Studio Data...</p>
   </div>
 
-  <div ng-if="!vm.loading" style="display: grid; grid-template-columns: 1.2fr 2fr; gap: 1.5rem;">
-    <!-- Profile Card -->
-    <div class="dr-card text-center" style="padding: 2rem 1.5rem;">
-      <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-600), var(--primary-800)); color: var(--white); font-weight: 800; font-size: 2rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);">
+  <div ng-if="!vm.loading" style="display: grid; grid-template-columns: 1.1fr 2fr; gap: 1.75rem;" class="profile-layout-grid">
+    <!-- Student Pass Card -->
+    <div class="dr-card dr-card-lavender text-center" style="padding: 2.5rem 1.75rem;">
+      <div style="width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, var(--pastel-lavender) 0%, var(--pastel-blush) 100%); color: var(--pastel-lavender-dark); font-weight: 800; font-size: 2.25rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.35rem; box-shadow: 0 8px 24px rgba(221, 208, 250, 0.7); border: 3px solid #FFFFFF;">
         {{ vm.user.name.charAt(0).toUpperCase() || 'S' }}
       </div>
 
-      <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--slate-900);">{{ vm.user.name }}</h2>
-      <p class="text-muted text-sm mt-1">{{ vm.user.email }}</p>
+      <h2 style="font-size: 1.55rem; font-weight: 800; color: var(--text-primary);">{{ vm.user.name }}</h2>
+      <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.25rem;">{{ vm.user.email }}</p>
 
-      <div style="display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.75rem; background: var(--prio-low-bg); color: var(--prio-low); padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 700;">
+      <div style="display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; background: var(--pastel-mint); color: var(--pastel-mint-dark); padding: 0.35rem 0.95rem; border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 800;">
         <dr-icon name="check-circle" size="14"></dr-icon>
-        <span>Student Account Verified</span>
+        <span>Student Account Active</span>
       </div>
 
-      <div style="border-top: 1px solid var(--border-subtle); margin-top: 1.5rem; padding-top: 1.25rem; text-align: left; font-size: 0.85rem;">
-        <div style="display: flex; justify-content: space-between; margin-bottom: 0.65rem;">
-          <span class="text-muted">Student User ID:</span>
-          <span class="font-bold">#{{ vm.user.userId }}</span>
+      <div style="border-top: 1px dashed rgba(48, 43, 67, 0.12); margin-top: 2rem; padding-top: 1.5rem; text-align: left; font-size: 0.88rem;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+          <span style="color: var(--text-muted);">Student ID:</span>
+          <strong style="color: var(--text-primary);">#{{ vm.user.userId }}</strong>
         </div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 0.65rem;">
-          <span class="text-muted">Authentication:</span>
-          <span class="font-bold">JWT Bearer</span>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+          <span style="color: var(--text-muted);">Security Protocol:</span>
+          <strong style="color: var(--text-primary);">JWT Bearer</strong>
         </div>
         <div style="display: flex; justify-content: space-between;">
-          <span class="text-muted">Total Subjects:</span>
-          <span class="font-bold">{{ vm.academicSummary.totalSubjects }}</span>
+          <span style="color: var(--text-muted);">Course Notebooks:</span>
+          <strong style="color: var(--primary-700);">{{ vm.academicSummary.totalSubjects }} Active</strong>
         </div>
       </div>
     </div>
 
-    <!-- Academic Velocity & Account Settings Card -->
-    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-      <!-- Academic Summary Card -->
-      <div class="dr-card">
+    <!-- Academic Velocity & Performance Summary -->
+    <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+      <!-- Performance Summary Card -->
+      <div class="dr-card dr-card-mint">
         <div class="card-header">
           <div class="card-title">
-            <dr-icon name="zap" size="18" style="color: var(--primary-600);"></dr-icon>
-            <span>Academic Performance Summary</span>
+            <dr-icon name="zap" size="20" style="color: var(--pastel-mint-dark);"></dr-icon>
+            <span>Semester Velocity Summary</span>
           </div>
+          <span class="badge badge-low">{{ vm.academicSummary.completionRate }}% Overall</span>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.25rem;">
-          <div style="background: var(--slate-50); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem; text-align: center;">
-            <div class="text-xs text-muted font-bold uppercase">Total Assignments</div>
-            <div style="font-size: 1.75rem; font-weight: 800; color: var(--slate-900); margin-top: 0.25rem;">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+          <div style="background: #FFFFFF; border: 1.5px solid var(--border-pastel-lavender); border-radius: var(--radius-md); padding: 1.15rem; text-align: center;">
+            <div class="stat-label">Total Coursework</div>
+            <div style="font-size: 1.85rem; font-weight: 800; color: var(--text-primary); margin-top: 0.25rem;">
               {{ vm.academicSummary.totalAssignments }}
             </div>
           </div>
 
-          <div style="background: var(--slate-50); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem; text-align: center;">
-            <div class="text-xs text-muted font-bold uppercase">Completed</div>
-            <div style="font-size: 1.75rem; font-weight: 800; color: var(--prio-low); margin-top: 0.25rem;">
+          <div style="background: #FFFFFF; border: 1.5px solid var(--border-pastel-mint); border-radius: var(--radius-md); padding: 1.15rem; text-align: center;">
+            <div class="stat-label">Completed</div>
+            <div style="font-size: 1.85rem; font-weight: 800; color: var(--pastel-mint-dark); margin-top: 0.25rem;">
               {{ vm.academicSummary.completedAssignments }}
             </div>
           </div>
 
-          <div style="background: var(--slate-50); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem; text-align: center;">
-            <div class="text-xs text-muted font-bold uppercase">Completion Rate</div>
-            <div style="font-size: 1.75rem; font-weight: 800; color: var(--primary-700); margin-top: 0.25rem;">
+          <div style="background: #FFFFFF; border: 1.5px solid var(--border-pastel-blue); border-radius: var(--radius-md); padding: 1.15rem; text-align: center;">
+            <div class="stat-label">Velocity</div>
+            <div style="font-size: 1.85rem; font-weight: 800; color: var(--pastel-blue-dark); margin-top: 0.25rem;">
               {{ vm.academicSummary.completionRate }}%
             </div>
           </div>
         </div>
 
         <div>
-          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem;">
-            <span class="text-muted">Total Pending Workload</span>
-            <span class="font-bold">{{ vm.academicSummary.pendingHours }} hrs remaining</span>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.45rem;">
+            <span style="color: var(--text-secondary);">Pending Study Workload</span>
+            <strong style="color: var(--text-primary);">{{ vm.academicSummary.pendingHours }} hrs remaining</strong>
           </div>
           <div class="progress-bar-wrap">
-            <div class="progress-bar-fill" ng-style="{'width': vm.academicSummary.completionRate + '%'}"></div>
+            <div class="progress-bar-fill mint" ng-style="{'width': vm.academicSummary.completionRate + '%'}"></div>
           </div>
         </div>
       </div>
 
-      <!-- Account Security Information Card -->
+      <!-- Account Security Card -->
       <div class="dr-card">
         <div class="card-header">
           <div class="card-title">
-            <dr-icon name="shield" size="18" style="color: var(--primary-600);"></dr-icon>
-            <span>Account Security & API Information</span>
+            <dr-icon name="shield" size="20"></dr-icon>
+            <span>Account Security & Session</span>
           </div>
         </div>
 
-        <p class="text-sm text-slate-700 mb-3" style="line-height: 1.6;">
-          Your account is secured via Spring Security and stateless JSON Web Tokens (JWT). Sessions expire automatically after 24 hours.
-        </p>
+        <div style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.25rem;">
+          Your DeadlineRadar account is protected with authenticated session tokens. To end your current session across university laboratory or shared workstations, use the Sign Out button below.
+        </div>
 
-        <!-- Note regarding backend capabilities as instructed in prompt -->
-        <div class="alert alert-info" style="margin-bottom: 0; font-size: 0.825rem;">
-          <dr-icon name="info" size="18"></dr-icon>
-          <div>
-            <strong>Backend Integration Notice:</strong> The existing Spring Boot backend provides profile reading (`GET /api/auth/me`). Profile editing and password updating APIs are not currently implemented on the backend per strict instructions to not modify backend contracts.
-          </div>
+        <div style="display: flex; justify-content: flex-end;">
+          <button class="btn btn-secondary btn-magnetic" ng-click="vm.logout()">
+            <dr-icon name="logout" size="16"></dr-icon>
+            <span>End Active Session</span>
+          </button>
         </div>
       </div>
     </div>
