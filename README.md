@@ -109,9 +109,25 @@ cp .env.example .env
 | Variable | Default Value | Description |
 |---|---|---|
 | `PORT` | `4200` | Port for the lightweight static web server |
-| `API_BASE_URL` | `http://localhost:8080` | Spring Boot backend REST API base URL |
+| `API_BASE_URL` | Auto-detected: `http://localhost:8080/api` (local) or `https://deadlineradar-backend.onrender.com/api` (production) | Spring Boot REST API base URL |
 
 *(Note: Never commit your `.env` file containing any sensitive settings. `.gitignore` is pre-configured to exclude all `.env` files.)*
+
+---
+
+## 🚀 Vercel Deployment Guide
+
+1. Log into your [Vercel Dashboard](https://vercel.com/dashboard).
+2. Click **Add New...** ➔ **Project**.
+3. Import your GitHub repository: `https://github.com/sejaltech/DeadlineRadar-Frontend`.
+4. **Project Configuration:**
+   - **Framework Preset:** `Other`
+   - **Root Directory:** `./`
+   - **Build Command:** *(Leave empty / disabled — pure static AngularJS SPA)*
+   - **Output Directory:** *(Leave empty / `.`)*
+5. The repository includes [vercel.json](file:///Users/sejalsingh/Desktop/Software%20Eng.%20Website/frontend/vercel.json) to automatically handle static asset caching, security headers, and client-side SPA route rewrites.
+6. Click **Deploy**. Vercel will instantly publish your frontend.
+7. Production API requests will automatically route to the live Render backend: `https://deadlineradar-backend.onrender.com/api`.
 
 ---
 
