@@ -10,7 +10,6 @@
         vm.error = null;
         vm.assignments = [];
         vm.notifications = [];
-        vm.dismissedIds = {};
 
         vm.activeTab = 'ALL'; // 'ALL', 'due_today', 'overdue', 'upcoming', 'conflict'
 
@@ -32,25 +31,46 @@
             });
         };
 
+        vm.markAsRead = function(notification) {
+          if (!notification || notification.isRead) return;
+          notification.isRead = true;
+          NotificationService.markAsRead(notification.id);
+          ToastService.info('Notification marked as read.');
+        };
+
+        // Backward compatibility
+        vm.dismissNotification = vm.markAsRead;
         vm.dismiss = function(id) {
-          vm.dismissedIds[id] = true;
-          ToastService.info('Notification dismissed.');
+          var n = vm.notifications.find(function(item) { return item.id === id; });
+          if (n) {
+            vm.markAsRead(n);
+          } else {
+            NotificationService.markAsRead(id);
+          }
         };
 
-        vm.clearAllDismissed = function() {
-          vm.notifications.forEach(function(n) {
-            vm.dismissedIds[n.id] = true;
-          });
-          ToastService.info('All notifications cleared from view.');
+        vm.markAllAsRead = function() {
+          NotificationService.markAllAsRead(vm.notifications);
+          ToastService.info('All notifications marked as read.');
         };
 
-        vm.resetDismissed = function() {
-          vm.dismissedIds = {};
+        vm.clearAllDismissed = vm.markAllAsRead;
+
+        vm.resetView = function() {
+          vm.activeTab = 'ALL';
+          // Reset View must not restore unread status
+        };
+
+        vm.resetDismissed = vm.resetView;
+
+        vm.getUnreadCount = function() {
+          return vm.notifications.filter(function(n) {
+            return !n.isRead;
+          }).length;
         };
 
         vm.getVisibleNotifications = function() {
           return vm.notifications.filter(function(n) {
-            if (vm.dismissedIds[n.id]) return false;
             if (vm.activeTab === 'ALL') return true;
             return n.type === vm.activeTab;
           });
@@ -58,7 +78,6 @@
 
         vm.getTabCount = function(type) {
           return vm.notifications.filter(function(n) {
-            if (vm.dismissedIds[n.id]) return false;
             if (type === 'ALL') return true;
             return n.type === type;
           }).length;

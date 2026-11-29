@@ -2,9 +2,35 @@
   'use strict';
 
   angular.module('deadlineRadarApp')
-    .factory('NotificationService', ['WorkloadService', 'ConflictService', function(WorkloadService, ConflictService) {
-      return {
-        getNotifications: function(assignments) {
+    .factory('NotificationService', ['$window', '$rootScope', 'WorkloadService', 'ConflictService', 'AuthService',
+      function($window, $rootScope, WorkloadService, ConflictService, AuthService) {
+        var cachedNotifications = [];
+        var cachedUnreadCount = 0;
+
+        function getStorageKey() {
+          var user = AuthService.getUser();
+          var userId = user ? (user.userId || user.email || 'user') : 'guest';
+          return 'dr_read_notifications_' + userId;
+        }
+
+        function getReadMap() {
+          var key = getStorageKey();
+          try {
+            var stored = $window.localStorage.getItem(key);
+            return stored ? JSON.parse(stored) : {};
+          } catch(e) {
+            return {};
+          }
+        }
+
+        function saveReadMap(map) {
+          var key = getStorageKey();
+          try {
+            $window.localStorage.setItem(key, JSON.stringify(map));
+          } catch(e) {}
+        }
+
+        function buildNotifications(assignments) {
           assignments = assignments || [];
           var todayStr = WorkloadService.getTodayString();
           var notifications = [];
@@ -83,14 +109,84 @@
             });
           });
 
+          // Apply persistent read status
+          var readMap = getReadMap();
+          notifications.forEach(function(n) {
+            n.isRead = !!readMap[n.id];
+          });
+
+          cachedNotifications = notifications;
+          cachedUnreadCount = notifications.filter(function(n) {
+            return !n.isRead;
+          }).length;
+
           return {
             list: notifications,
             totalCount: notifications.length,
+            unreadCount: cachedUnreadCount,
             overdueCount: notifications.filter(function(n) { return n.type === 'overdue'; }).length,
             dueTodayCount: notifications.filter(function(n) { return n.type === 'due_today'; }).length,
             conflictCount: conflicts.length
           };
         }
-      };
-    }]);
+
+        function markAsRead(notificationId) {
+          if (!notificationId) return cachedUnreadCount;
+          var readMap = getReadMap();
+          readMap[notificationId] = true;
+          saveReadMap(readMap);
+
+          cachedNotifications.forEach(function(n) {
+            if (n.id === notificationId) {
+              n.isRead = true;
+            }
+          });
+
+          cachedUnreadCount = cachedNotifications.filter(function(n) {
+            return !n.isRead;
+          }).length;
+
+          $rootScope.$broadcast('notifications:updated', {
+            unreadCount: cachedUnreadCount,
+            list: cachedNotifications
+          });
+
+          return cachedUnreadCount;
+        }
+
+        function markAllAsRead(list) {
+          var targetList = list && list.length ? list : cachedNotifications;
+          var readMap = getReadMap();
+          targetList.forEach(function(n) {
+            readMap[n.id] = true;
+            n.isRead = true;
+          });
+          saveReadMap(readMap);
+
+          cachedUnreadCount = 0;
+
+          $rootScope.$broadcast('notifications:updated', {
+            unreadCount: 0,
+            list: cachedNotifications
+          });
+
+          return 0;
+        }
+
+        function getUnreadCount() {
+          return cachedUnreadCount;
+        }
+
+        function isRead(id) {
+          return !!getReadMap()[id];
+        }
+
+        return {
+          getNotifications: buildNotifications,
+          markAsRead: markAsRead,
+          markAllAsRead: markAllAsRead,
+          getUnreadCount: getUnreadCount,
+          isRead: isRead
+        };
+      }]);
 })();

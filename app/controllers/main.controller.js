@@ -118,7 +118,7 @@
             AssignmentService.getAssignments()
               .then(function(assignments) {
                 var notes = NotificationService.getNotifications(assignments);
-                vm.notificationBadgeCount = notes.totalCount;
+                vm.notificationBadgeCount = notes.unreadCount;
               })
               .catch(function() {
                 vm.notificationBadgeCount = 0;
@@ -127,6 +127,15 @@
             vm.notificationBadgeCount = 0;
           }
         };
+
+        // Reactive notification badge updates
+        $rootScope.$on('notifications:updated', function(event, data) {
+          if (data && typeof data.unreadCount === 'number') {
+            vm.notificationBadgeCount = data.unreadCount;
+          } else {
+            vm.refreshNotificationBadge();
+          }
+        });
 
         // Listen for route changes
         $rootScope.$on('$routeChangeSuccess', function() {

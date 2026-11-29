@@ -20,11 +20,12 @@
     </div>
 
     <div style="display: flex; gap: 0.65rem;">
-      <button class="btn btn-secondary btn-sm btn-magnetic" ng-click="vm.clearAllDismissed()" ng-disabled="vm.getVisibleNotifications().length === 0">
-        Dismiss All
+      <button class="btn btn-secondary btn-sm btn-magnetic" ng-click="vm.markAllAsRead()" ng-disabled="vm.getUnreadCount() === 0">
+        <dr-icon name="check" size="14"></dr-icon>
+        <span>Mark All as Read</span>
       </button>
-      <button class="btn btn-ghost btn-sm btn-magnetic" ng-click="vm.resetDismissed()">
-        Reset View
+      <button class="btn btn-ghost btn-sm btn-magnetic" ng-click="vm.resetView()">
+        <span>Reset View</span>
       </button>
     </div>
   </div>
@@ -70,8 +71,9 @@
     <div
       ng-repeat="n in vm.getVisibleNotifications()"
       class="dr-card"
-      ng-class="{'dr-card-blush': n.type === 'overdue' || n.type === 'due_today', 'dr-card-peach': n.type === 'conflict', 'dr-card-blue': n.type === 'upcoming'}"
-      style="padding: 1.25rem 1.65rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1.25rem;"
+      ng-class="{'dr-card-blush': (n.type === 'overdue' || n.type === 'due_today') && !n.isRead, 'dr-card-peach': n.type === 'conflict' && !n.isRead, 'dr-card-blue': n.type === 'upcoming' && !n.isRead}"
+      style="padding: 1.25rem 1.65rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1.25rem; transition: all 0.25s ease;"
+      ng-style="{'opacity': n.isRead ? '0.82' : '1'}"
     >
       <div style="display: flex; align-items: flex-start; gap: 1rem; flex: 1;">
         <!-- Notification Type Icon -->
@@ -86,7 +88,11 @@
             <span class="badge" ng-class="{'badge-high': n.type === 'overdue' || n.type === 'due_today', 'badge-medium': n.type === 'conflict', 'badge-low': n.type === 'upcoming'}">
               {{ n.type === 'due_today' ? 'Due Today' : (n.type === 'overdue' ? 'Overdue' : (n.type === 'conflict' ? 'Conflict' : 'Upcoming')) }}
             </span>
-            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">{{ n.timestamp }}</span>
+            <span class="badge badge-low" ng-if="n.isRead" style="font-size: 0.65rem; padding: 0.15rem 0.5rem;">
+              <dr-icon name="check" size="10"></dr-icon>
+              <span>Read</span>
+            </span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">{{ n.timestamp || n.date }}</span>
           </div>
 
           <h4 style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem;">
@@ -98,12 +104,16 @@
         </div>
       </div>
 
-      <!-- Dismiss Button -->
-      <div>
-        <button class="btn btn-ghost btn-sm btn-magnetic" ng-click="vm.dismissNotification(n)" title="Dismiss Alert">
+      <!-- Mark as Read Button or Read status label -->
+      <div style="display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;">
+        <button class="btn btn-ghost btn-sm btn-magnetic" ng-if="!n.isRead" ng-click="vm.markAsRead(n)" title="Mark as Read">
           <dr-icon name="check" size="14"></dr-icon>
-          <span>Dismiss</span>
+          <span>Mark as Read</span>
         </button>
+        <span class="badge badge-low" ng-if="n.isRead" style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; padding: 0.35rem 0.65rem;">
+          <dr-icon name="check" size="12"></dr-icon>
+          <span>Read</span>
+        </span>
       </div>
     </div>
   </div>

@@ -3,42 +3,38 @@
      Modern Bento-Grid, Animated Stationery & Signature Radar Hero
      ========================================================================== -->
 
-<div class="landing-page" style="position: relative; overflow-x: hidden;">
+<div class="landing-page">
 
-  <!-- Sticky Pastel Navigation Bar (Single, non-duplicated navbar) -->
-  <header style="background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-pastel-lavender); padding: 1.1rem 2.5rem; position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 20px rgba(221, 208, 250, 0.25);">
-    <div style="max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+  <!-- Sticky Pastel Navigation Bar -->
+  <header class="landing-header">
+    <div class="landing-header-container">
       <!-- Logo -->
-      <a href="#/" style="display: flex; align-items: center; gap: 0.85rem; text-decoration: none;">
+      <a href="#/" class="landing-brand">
         <div class="sidebar-logo-icon">
           <dr-icon name="radar" size="24"></dr-icon>
         </div>
-        <div style="display: flex; flex-direction: column;">
-          <span style="font-size: 1.35rem; font-weight: 800; font-family: var(--font-heading); color: var(--text-primary); letter-spacing: -0.025em; line-height: 1.1;">
-            DeadlineRadar
-          </span>
-          <span style="font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pastel-lavender-dark);">
-            Pastel Study Studio
-          </span>
+        <div class="landing-brand-text">
+          <span class="landing-brand-title">DeadlineRadar</span>
+          <span class="landing-brand-badge">Pastel Study Studio</span>
         </div>
       </a>
 
-      <!-- Center Links -->
-      <nav style="display: flex; align-items: center; gap: 2rem;" class="landing-nav-links">
-        <a href="#features" style="font-weight: 600; font-size: 0.925rem; color: var(--text-secondary);">Features</a>
-        <a href="#radar-preview" style="font-weight: 600; font-size: 0.925rem; color: var(--text-secondary);">Radar Engine</a>
-        <a href="#how-it-works" style="font-weight: 600; font-size: 0.925rem; color: var(--text-secondary);">How It Works</a>
-        <a href="#philosophy" style="font-weight: 600; font-size: 0.925rem; color: var(--text-secondary);">Why Pastel?</a>
+      <!-- Center Desktop Nav Links -->
+      <nav class="landing-nav-links">
+        <button type="button" class="landing-nav-link" ng-click="vm.scrollTo('features')">Features</button>
+        <button type="button" class="landing-nav-link" ng-click="vm.scrollTo('radar-engine')">Radar Engine</button>
+        <button type="button" class="landing-nav-link" ng-click="vm.scrollTo('how-it-works')">How It Works</button>
+        <button type="button" class="landing-nav-link" ng-click="vm.scrollTo('why-pastel')">Why Pastel?</button>
       </nav>
 
-      <!-- Auth Action CTA -->
-      <div style="display: flex; gap: 0.85rem; align-items: center;">
-        <div ng-if="!vm.isAuthenticated" style="display: flex; gap: 0.75rem; align-items: center;">
-          <a href="#/login" class="btn btn-secondary btn-sm btn-magnetic">Student Login</a>
-          <a href="#/register" class="btn btn-primary btn-sm btn-magnetic">
+      <!-- Auth Action CTA Group -->
+      <div class="landing-header-actions">
+        <div ng-if="!vm.isAuthenticated" class="landing-auth-group">
+          <button type="button" class="btn btn-secondary btn-sm btn-magnetic" ng-click="vm.goToLogin()">Student Login</button>
+          <button type="button" class="btn btn-primary btn-sm btn-magnetic" ng-click="vm.getStarted()">
             <span>Get Started Free</span>
             <dr-icon name="arrow-right" size="14"></dr-icon>
-          </a>
+          </button>
         </div>
         <div ng-if="vm.isAuthenticated">
           <a href="#/dashboard" class="btn btn-primary btn-sm btn-magnetic">
@@ -46,81 +42,91 @@
             <span>Open Study Studio</span>
           </a>
         </div>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button type="button" class="landing-mobile-toggle" ng-click="vm.toggleMobileNav()" title="Toggle Navigation Menu" aria-label="Toggle Navigation">
+          <dr-icon name="menu" size="20" ng-if="!vm.isMobileNavOpen"></dr-icon>
+          <dr-icon name="close" size="20" ng-if="vm.isMobileNavOpen"></dr-icon>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="landing-mobile-drawer" ng-class="{'open': vm.isMobileNavOpen}" ng-if="vm.isMobileNavOpen">
+      <nav class="landing-mobile-nav">
+        <button type="button" class="landing-mobile-link" ng-click="vm.scrollTo('features')">
+          <dr-icon name="sparkles" size="16"></dr-icon>
+          <span>Features</span>
+        </button>
+        <button type="button" class="landing-mobile-link" ng-click="vm.scrollTo('radar-engine')">
+          <dr-icon name="radar" size="16"></dr-icon>
+          <span>Radar Engine</span>
+        </button>
+        <button type="button" class="landing-mobile-link" ng-click="vm.scrollTo('how-it-works')">
+          <dr-icon name="assignment" size="16"></dr-icon>
+          <span>How It Works</span>
+        </button>
+        <button type="button" class="landing-mobile-link" ng-click="vm.scrollTo('why-pastel')">
+          <dr-icon name="book" size="16"></dr-icon>
+          <span>Why Pastel?</span>
+        </button>
+
+        <div class="landing-mobile-divider"></div>
+
+        <div ng-if="!vm.isAuthenticated" class="landing-mobile-auth">
+          <button type="button" class="btn btn-secondary btn-block" ng-click="vm.goToLogin()">Student Login</button>
+          <button type="button" class="btn btn-primary btn-block" ng-click="vm.getStarted()">
+            <span>Get Started Free</span>
+            <dr-icon name="arrow-right" size="14"></dr-icon>
+          </button>
+        </div>
+        <div ng-if="vm.isAuthenticated" class="landing-mobile-auth">
+          <a href="#/dashboard" class="btn btn-primary btn-block">
+            <dr-icon name="dashboard" size="16"></dr-icon>
+            <span>Open Study Studio</span>
+          </a>
+        </div>
+      </nav>
     </div>
   </header>
 
   <!-- ==========================================================================
        Hero Section: Creative Asymmetrical Studio Layout with Floating Stationery
        ========================================================================== -->
-  <section style="position: relative; padding: 5rem 2rem 6.5rem; max-width: 1300px; margin: 0 auto;">
-    
-    <!-- Floating Pastel Stationery SVGs -->
-    <!-- 1. Floating Notebook (Top Right) -->
-    <div style="position: absolute; top: 30px; right: 8%; width: 72px; height: 86px; pointer-events: none; animation: float-slow 5s ease-in-out infinite; z-index: 2;">
-      <svg viewBox="0 0 72 86" fill="none" style="filter: drop-shadow(0 12px 20px rgba(221, 208, 250, 0.7));">
-        <rect x="6" y="4" width="62" height="78" rx="8" fill="#DDD0FA"/>
-        <rect x="12" y="10" width="50" height="66" rx="5" fill="#FFFFFF"/>
-        <line x1="20" y1="24" x2="54" y2="24" stroke="#C1AAF6" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="20" y1="36" x2="48" y2="36" stroke="#C1AAF6" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="20" y1="48" x2="52" y2="48" stroke="#C1AAF6" stroke-width="2.5" stroke-linecap="round"/>
-        <!-- Spine stitches -->
-        <circle cx="10" cy="20" r="2.5" fill="#8153E7"/>
-        <circle cx="10" cy="42" r="2.5" fill="#8153E7"/>
-        <circle cx="10" cy="64" r="2.5" fill="#8153E7"/>
-        <!-- Pastel bookmark ribbon -->
-        <path d="M42 4V28L47 23L52 28V4H42Z" fill="#F9D0E2"/>
-      </svg>
-    </div>
+  <section class="hero-section">
 
-    <!-- 2. Floating Study Clock (Top Left) -->
-    <div style="position: absolute; top: 50px; left: 4%; width: 64px; height: 64px; pointer-events: none; animation: float-reverse 6s ease-in-out infinite; z-index: 2;">
-      <svg viewBox="0 0 64 64" fill="none" style="filter: drop-shadow(0 10px 18px rgba(255, 220, 197, 0.8));">
+    <!-- Floating Decorative Element: Clock (Safely Positioned in Top-Left Margin) -->
+    <div class="hero-deco-clock" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
         <circle cx="32" cy="32" r="28" fill="#FFDCC5"/>
         <circle cx="32" cy="32" r="22" fill="#FFFFFF"/>
         <circle cx="32" cy="32" r="2.5" fill="#D9731E"/>
         <line x1="32" y1="32" x2="32" y2="18" stroke="#D9731E" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="32" y1="32" x2="42" y2="32" stroke="#D9731E" stroke-width="2" stroke-linecap="round"/>
+        <line x1="32" y1="32" x2="42" y2="32" stroke="#D9731E" stroke-width="2.5" stroke-linecap="round"/>
         <!-- Cute pastel alarm bells -->
         <circle cx="18" cy="11" r="5" fill="#FFDCC5"/>
         <circle cx="46" cy="11" r="5" fill="#FFDCC5"/>
       </svg>
     </div>
 
-    <!-- 3. Floating Sparkling Stars -->
-    <div style="position: absolute; top: 140px; right: 28%; pointer-events: none; animation: star-twinkle 3s ease-in-out infinite;">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="#FFF0B8" stroke="#E3C966" stroke-width="1.5">
+    <!-- Floating Sparkling Stars (Safely Positioned in Background Buffer) -->
+    <div class="hero-deco-star-1" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#FFF0B8" stroke="#E3C966" stroke-width="1.5">
         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
       </svg>
     </div>
 
-    <div style="position: absolute; bottom: 80px; left: 12%; pointer-events: none; animation: star-twinkle 4s ease-in-out infinite 1s;">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="#C9EDDF" stroke="#87CDB6" stroke-width="1.5">
+    <div class="hero-deco-star-2" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#C9EDDF" stroke="#87CDB6" stroke-width="1.5">
         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-      </svg>
-    </div>
-
-    <!-- 4. Floating Calendar Sheet (Bottom Right) -->
-    <div style="position: absolute; bottom: 40px; right: 5%; width: 68px; height: 72px; pointer-events: none; animation: float-slow 7s ease-in-out infinite alternate; z-index: 2;">
-      <svg viewBox="0 0 68 72" fill="none" style="filter: drop-shadow(0 12px 22px rgba(249, 208, 226, 0.7));">
-        <rect x="4" y="8" width="60" height="58" rx="8" fill="#F9D0E2"/>
-        <rect x="4" y="8" width="60" height="18" rx="8" fill="#F5ADC9"/>
-        <rect x="10" y="32" width="10" height="10" rx="3" fill="#FFFFFF"/>
-        <rect x="25" y="32" width="10" height="10" rx="3" fill="#FFFFFF"/>
-        <rect x="40" y="32" width="10" height="10" rx="3" fill="#FFFFFF"/>
-        <rect x="10" y="47" width="10" height="10" rx="3" fill="#FFFFFF"/>
-        <rect x="25" y="47" width="10" height="10" rx="3" fill="#C9EDDF"/>
-        <!-- Ring binders -->
-        <rect x="16" y="2" width="4" height="10" rx="2" fill="#B92E63"/>
-        <rect x="48" y="2" width="4" height="10" rx="2" fill="#B92E63"/>
       </svg>
     </div>
 
     <!-- Hero Content Grid: Asymmetrical Two-Column Hero -->
-    <div style="display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 3.5rem; align-items: center;" class="hero-grid">
+    <div class="hero-grid">
       <!-- Left Column: Confident Typography & Magnetic CTAs -->
-      <div>
-        <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--pastel-lavender-light); border: 1.5px solid var(--border-pastel-lavender); padding: 0.45rem 1rem; border-radius: var(--radius-pill); margin-bottom: 1.5rem; box-shadow: var(--shadow-xs);">
+      <div class="hero-text-col">
+        <div class="hero-badge-wrap">
           <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--pastel-lavender-dark); animation: radar-blip-pulse 2s infinite;"></span>
           <span style="font-size: 0.775rem; font-weight: 800; color: var(--pastel-lavender-dark); text-transform: uppercase; letter-spacing: 0.06em;">
             Pastel Study Studio 2.0
@@ -128,51 +134,78 @@
           <span class="handwritten-note" style="margin-left: 0.35rem; font-size: 1.1rem;">zen mode on ✨</span>
         </div>
 
-        <h1 style="font-size: clamp(2.75rem, 5vw, 4.25rem); font-weight: 800; color: var(--text-primary); line-height: 1.08; letter-spacing: -0.035em; margin-bottom: 1.5rem;">
+        <h1 class="hero-title">
           Less Stress.<br/>
-          <span style="background: linear-gradient(135deg, #7C4DF0 0%, #D83A56 50%, #D9731E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+          <span class="hero-title-gradient">
             More Progress.
           </span>
         </h1>
 
-        <p style="font-size: 1.2rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 2.25rem; max-width: 540px;">
-          Make deadlines feel less overwhelming. Plan smarter, stay organized, and find your academic balance.
+        <p class="hero-desc">
+          Make deadlines feel less overwhelming. Plan smarter, stay organized, and find your academic balance with a radar visualizer that keeps you calm and in control.
         </p>
 
         <!-- Magnetic Call-to-Action Buttons -->
-        <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 2.5rem;">
-          <button class="btn btn-primary btn-lg btn-magnetic" ng-click="vm.getStarted()">
+        <div class="hero-ctas">
+          <button type="button" class="btn btn-primary btn-lg btn-magnetic" ng-click="vm.getStarted()">
             <span>Start Planning Free</span>
             <dr-icon name="arrow-right" size="18"></dr-icon>
           </button>
-          <button class="btn btn-secondary btn-lg btn-magnetic" ng-click="vm.goToLogin()" ng-if="!vm.isAuthenticated">
+          <button type="button" class="btn btn-secondary btn-lg btn-magnetic" ng-click="vm.goToLogin()" ng-if="!vm.isAuthenticated">
             <dr-icon name="sparkles" size="18"></dr-icon>
             <span>Student Sign In</span>
           </button>
         </div>
 
-        <!-- Student Trust Pill -->
-        <div style="display: flex; align-items: center; gap: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
-          <div style="display: flex; margin-left: 6px;">
-            <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--pastel-blush); border: 2px solid #FFFFFF; margin-left: -6px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; color: var(--pastel-blush-dark);">A</div>
-            <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--pastel-mint); border: 2px solid #FFFFFF; margin-left: -6px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; color: var(--pastel-mint-dark);">S</div>
-            <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--pastel-blue); border: 2px solid #FFFFFF; margin-left: -6px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; color: var(--pastel-blue-dark);">M</div>
-            <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--pastel-yellow); border: 2px solid #FFFFFF; margin-left: -6px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; color: var(--pastel-yellow-dark);">K</div>
-          </div>
+        <!-- Student Focus Area -->
+        <div class="hero-trust-pill">
           <div>
-            <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">Designed for University Students</div>
-            <div style="font-size: 0.75rem; color: var(--text-muted);">Software Engineering • Science • Architecture & More</div>
+            <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.01em;">Designed for University Students</div>
+            <div style="font-size: 0.775rem; color: var(--text-muted); font-weight: 500; margin-top: 0.2rem;">Software Engineering • Science • Architecture & More</div>
           </div>
         </div>
       </div>
 
       <!-- Right Column: Interactive Studio Hero Preview (Floating Cards & Mini Radar) -->
-      <div style="position: relative;">
+      <div class="hero-dashboard-col">
         <!-- Glowing Backdrop -->
-        <div style="position: absolute; inset: -15px; border-radius: var(--radius-2xl); background: linear-gradient(135deg, rgba(221, 208, 250, 0.4), rgba(249, 208, 226, 0.3)); filter: blur(20px); z-index: 0;"></div>
+        <div style="position: absolute; inset: -15px; border-radius: var(--radius-2xl); background: linear-gradient(135deg, rgba(221, 208, 250, 0.45), rgba(249, 208, 226, 0.35)); filter: blur(22px); z-index: 0;" aria-hidden="true"></div>
+
+        <!-- Floating Decorative Element: Notebook (Anchored Top-Right Outside Card) -->
+        <div class="hero-deco-notebook" aria-hidden="true">
+          <svg viewBox="0 0 72 86" fill="none">
+            <rect x="6" y="4" width="62" height="78" rx="8" fill="#DDD0FA"/>
+            <rect x="12" y="10" width="50" height="66" rx="5" fill="#FFFFFF"/>
+            <line x1="20" y1="24" x2="54" y2="24" stroke="#C1AAF6" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="20" y1="36" x2="48" y2="36" stroke="#C1AAF6" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="20" y1="48" x2="52" y2="48" stroke="#C1AAF6" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Spine stitches -->
+            <circle cx="10" cy="20" r="2.5" fill="#8153E7"/>
+            <circle cx="10" cy="42" r="2.5" fill="#8153E7"/>
+            <circle cx="10" cy="64" r="2.5" fill="#8153E7"/>
+            <!-- Pastel bookmark ribbon -->
+            <path d="M42 4V28L47 23L52 28V4H42Z" fill="#F9D0E2"/>
+          </svg>
+        </div>
+
+        <!-- Floating Decorative Element: Calendar Sheet (Anchored Bottom-Right Outside Card) -->
+        <div class="hero-deco-calendar" aria-hidden="true">
+          <svg viewBox="0 0 68 72" fill="none">
+            <rect x="4" y="8" width="60" height="58" rx="8" fill="#F9D0E2"/>
+            <rect x="4" y="8" width="60" height="18" rx="8" fill="#F5ADC9"/>
+            <rect x="10" y="32" width="10" height="10" rx="3" fill="#FFFFFF"/>
+            <rect x="25" y="32" width="10" height="10" rx="3" fill="#FFFFFF"/>
+            <rect x="40" y="32" width="10" height="10" rx="3" fill="#FFFFFF"/>
+            <rect x="10" y="47" width="10" height="10" rx="3" fill="#FFFFFF"/>
+            <rect x="25" y="47" width="10" height="10" rx="3" fill="#C9EDDF"/>
+            <!-- Ring binders -->
+            <rect x="16" y="2" width="4" height="10" rx="2" fill="#B92E63"/>
+            <rect x="48" y="2" width="4" height="10" rx="2" fill="#B92E63"/>
+          </svg>
+        </div>
 
         <!-- Main Studio Hero Window Card -->
-        <div class="dr-card dr-card-lavender" style="position: relative; z-index: 1; padding: 1.75rem; box-shadow: var(--shadow-xl); border: 1.5px solid var(--border-pastel-lavender);">
+        <div class="hero-dashboard-card dr-card dr-card-lavender">
           <!-- Mac-style cute pastel window dots -->
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-subtle);">
             <div style="display: flex; gap: 0.45rem;">
@@ -187,7 +220,7 @@
           </div>
 
           <!-- Mini Animated Radar Hero Mockup -->
-          <div style="position: relative; width: 220px; height: 220px; margin: 0 auto 1.5rem; border-radius: 50%; background: radial-gradient(circle, #FFFFFF 0%, var(--pastel-lavender-light) 65%, var(--pastel-lavender) 100%); border: 2px solid var(--pastel-lavender); box-shadow: inset 0 0 20px rgba(221, 208, 250, 0.6);">
+          <div class="hero-radar-dish">
             <!-- Sweep Beam -->
             <div class="radar-sweep-beam" style="animation-duration: 7s;"></div>
             <!-- Concentric rings -->
@@ -204,31 +237,58 @@
           </div>
 
           <!-- Miniature Bento Preview Grid -->
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 0.85rem;">
             <!-- Mini Card 1 -->
             <div style="background: #FFFFFF; border: 1px solid var(--border-pastel-lavender); padding: 0.85rem; border-radius: var(--radius-md); box-shadow: var(--shadow-xs);">
               <div style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Next Due</div>
-              <div style="font-size: 1.05rem; font-weight: 800; color: var(--text-primary); margin-top: 0.2rem;">Sprint Architecture</div>
+              <div style="font-size: 1rem; font-weight: 800; color: var(--text-primary); margin-top: 0.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Sprint Architecture</div>
               <div style="font-size: 0.72rem; color: var(--prio-high); font-weight: 700; margin-top: 0.25rem;">Due Tomorrow • 3.5 hrs</div>
             </div>
 
             <!-- Mini Card 2 -->
             <div style="background: #FFFFFF; border: 1px solid var(--border-pastel-mint); padding: 0.85rem; border-radius: var(--radius-md); box-shadow: var(--shadow-xs);">
               <div style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Study Balance</div>
-              <div style="font-size: 1.05rem; font-weight: 800; color: var(--pastel-mint-dark); margin-top: 0.2rem;">92% On Track</div>
+              <div style="font-size: 1rem; font-weight: 800; color: var(--pastel-mint-dark); margin-top: 0.2rem;">92% On Track</div>
               <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 500; margin-top: 0.25rem;">Zero crunch clashes!</div>
             </div>
           </div>
-        </div>
 
-        <!-- Floating Badge Overlap (Academic Streak) -->
-        <div style="position: absolute; -bottom: 22px; -left: 24px; z-index: 5; background: #FFFFFF; border: 1.5px solid var(--pastel-peach); padding: 0.75rem 1.15rem; border-radius: var(--radius-pill); box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 0.65rem; animation: float-slow 4.5s ease-in-out infinite;">
-          <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--pastel-peach); color: var(--pastel-peach-dark); display: flex; align-items: center; justify-content: center;">
-            <dr-icon name="flame" size="16"></dr-icon>
-          </div>
-          <div>
-            <span style="font-size: 0.85rem; font-weight: 800; color: var(--text-primary);">4-Day Focus Streak</span>
-            <span style="font-size: 0.7rem; color: var(--pastel-peach-dark); font-weight: 600; display: block;">Ahead on 3 subjects</span>
+          <!-- Mini Bar Graph Widget: Weekly Study Velocity -->
+          <div style="background: #FFFFFF; border: 1px solid var(--border-pastel-blue); padding: 0.85rem 1rem; border-radius: var(--radius-md); box-shadow: var(--shadow-xs);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+              <span style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Weekly Study Velocity</span>
+              <span style="font-size: 0.72rem; font-weight: 800; color: var(--pastel-blue-dark);">24.5 hrs logged</span>
+            </div>
+            <div style="display: flex; align-items: flex-end; justify-content: space-between; height: 46px; gap: 8px; padding-top: 4px;">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;">
+                <div style="width: 100%; height: 26px; background: var(--pastel-lavender); border-radius: 4px 4px 0 0;" title="Mon: 3.5 hrs"></div>
+                <span style="font-size: 0.62rem; color: var(--text-muted); font-weight: 600;">M</span>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;">
+                <div style="width: 100%; height: 38px; background: var(--pastel-lavender-dark); border-radius: 4px 4px 0 0;" title="Tue: 5 hrs"></div>
+                <span style="font-size: 0.62rem; color: var(--text-muted); font-weight: 600;">T</span>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;">
+                <div style="width: 100%; height: 24px; background: var(--pastel-mint); border-radius: 4px 4px 0 0;" title="Wed: 3 hrs"></div>
+                <span style="font-size: 0.62rem; color: var(--text-muted); font-weight: 600;">W</span>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;">
+                <div style="width: 100%; height: 32px; background: var(--pastel-peach); border-radius: 4px 4px 0 0;" title="Thu: 4 hrs"></div>
+                <span style="font-size: 0.62rem; color: var(--text-muted); font-weight: 600;">T</span>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;">
+                <div style="width: 100%; height: 42px; background: var(--pastel-blush); border-radius: 4px 4px 0 0;" title="Fri: 5.5 hrs"></div>
+                <span style="font-size: 0.62rem; color: var(--text-muted); font-weight: 600;">F</span>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;">
+                <div style="width: 100%; height: 18px; background: var(--pastel-yellow); border-radius: 4px 4px 0 0;" title="Sat: 2 hrs"></div>
+                <span style="font-size: 0.62rem; color: var(--text-muted); font-weight: 600;">S</span>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;">
+                <div style="width: 100%; height: 12px; background: var(--pastel-mint); border-radius: 4px 4px 0 0;" title="Sun: 1.5 hrs"></div>
+                <span style="font-size: 0.62rem; color: var(--text-muted); font-weight: 600;">S</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -244,10 +304,10 @@
         <dr-icon name="sparkles" size="14" style="color: var(--pastel-mint-dark);"></dr-icon>
         <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--pastel-mint-dark);">Interactive Study Studio</span>
       </div>
-      <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em;">
+      <h2 style="font-size: clamp(2rem, 3.5vw, 2.5rem); font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em;">
         Designed to Make Heavy Semesters Feel Light
       </h2>
-      <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 620px; margin: 0.75rem auto 0;">
+      <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 620px; margin: 0.75rem auto 0; line-height: 1.6;">
         Replace stressful spreadsheets and boring checklists with an intuitive, playful workspace built for human focus.
       </p>
     </div>
@@ -255,7 +315,8 @@
     <!-- Bento Grid Showcase -->
     <div class="bento-grid">
       <!-- Bento 1: Concentric Deadline Radar (Col 7) -->
-      <div class="bento-col-7 dr-card dr-card-lavender" id="radar-preview">
+      <div class="bento-col-7 dr-card dr-card-lavender" id="radar-engine">
+        <span id="radar-preview" style="position: absolute; top: -90px;"></span>
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
           <div class="stat-icon primary">
             <dr-icon name="radar" size="24"></dr-icon>
@@ -270,7 +331,7 @@
         </p>
 
         <!-- Mini Radar Ring Graphic -->
-        <div style="background: rgba(255, 255, 255, 0.7); border: 1.5px solid var(--border-pastel-lavender); border-radius: var(--radius-lg); padding: 1.25rem; display: flex; align-items: center; justify-content: space-around;">
+        <div style="background: rgba(255, 255, 255, 0.7); border: 1.5px solid var(--border-pastel-lavender); border-radius: var(--radius-lg); padding: 1.25rem; display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 1rem;">
           <div style="text-align: center;">
             <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--prio-high); margin: 0 auto 0.35rem; box-shadow: 0 0 10px rgba(216, 58, 86, 0.6);"></div>
             <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-primary);">Inner Ring</div>
@@ -301,7 +362,7 @@
           Conflict Detective
         </h3>
         <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.25rem;">
-          Identifies when 2 or more major assignments land on the exact same date or exceed sustainable daily study limits (>8 hours).
+          Identifies when 2 or more major assignments land on the exact same date or exceed sustainable daily study limits (&gt;8 hours).
         </p>
         <div style="background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(249, 208, 226, 0.9); border-radius: var(--radius-md); padding: 0.85rem 1rem;">
           <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; font-weight: 700; color: var(--pastel-blush-dark);">
@@ -362,7 +423,7 @@
     <div style="max-width: 1100px; margin: 0 auto;">
       <div style="text-align: center; margin-bottom: 3.5rem;">
         <span class="handwritten-note" style="font-size: 1.5rem; color: var(--pastel-lavender-dark);">as simple as 1, 2, 3</span>
-        <h2 style="font-size: 2.35rem; font-weight: 800; color: var(--text-primary); margin-top: 0.35rem;">
+        <h2 style="font-size: clamp(2rem, 3.5vw, 2.35rem); font-weight: 800; color: var(--text-primary); margin-top: 0.35rem;">
           How DeadlineRadar Guides Your Semester
         </h2>
       </div>
@@ -374,8 +435,8 @@
             1
           </div>
           <h4 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Set Up Subjects</h4>
-          <p style="font-size: 0.9rem; color: var(--text-secondary);">
-            Add your semester courses in seconds with personalized pastel notebook covers.
+          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
+            Add your semester courses in seconds with personalized pastel notebook covers and credit estimates.
           </p>
         </div>
 
@@ -385,7 +446,7 @@
             2
           </div>
           <h4 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Log Deadlines & Hours</h4>
-          <p style="font-size: 0.9rem; color: var(--text-secondary);">
+          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
             Enter assignments with estimated study hours and priority weights so the engine can calculate workload.
           </p>
         </div>
@@ -396,7 +457,7 @@
             3
           </div>
           <h4 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Steer with the Radar</h4>
-          <p style="font-size: 0.9rem; color: var(--text-secondary);">
+          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
             Watch your deadlines pulse in real-time. Detect crunch zones, celebrate completions, and breeze through finals!
           </p>
         </div>
@@ -405,23 +466,84 @@
   </section>
 
   <!-- ==========================================================================
-       Final CTA Banner & Aesthetic Animated Footer
+       Why Pastel Section: The Science of Calm, Focused Study
+       ========================================================================== -->
+  <section id="why-pastel" style="padding: 5rem 2rem; max-width: 1240px; margin: 0 auto;">
+    <span id="philosophy" style="position: absolute; top: -90px;"></span>
+    <div style="text-align: center; margin-bottom: 3.5rem;">
+      <div style="display: inline-flex; align-items: center; gap: 0.45rem; background: var(--pastel-lavender-light); border: 1px solid var(--border-pastel-lavender); padding: 0.35rem 0.95rem; border-radius: var(--radius-pill); margin-bottom: 0.85rem;">
+        <dr-icon name="sparkles" size="14" style="color: var(--pastel-lavender-dark);"></dr-icon>
+        <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pastel-lavender-dark);">Calm Study Psychology</span>
+      </div>
+      <h2 style="font-size: clamp(2rem, 3.5vw, 2.6rem); font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em;">
+        Why Pastel? Because Panic Never Solved a Deadline.
+      </h2>
+      <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 640px; margin: 0.85rem auto 0; line-height: 1.6;">
+        Traditional student planners use high-alert red alarms and cold corporate tables that heighten anxiety. DeadlineRadar is engineered around calming pastel psychology to keep your mind clear and your momentum steady.
+      </p>
+    </div>
+
+    <!-- 3-Column Bento Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.75rem;">
+      <!-- Card 1: Lavender -->
+      <div class="dr-card dr-card-lavender" style="padding: 2rem;">
+        <div class="stat-icon primary" style="margin-bottom: 1.25rem;">
+          <dr-icon name="target" size="24"></dr-icon>
+        </div>
+        <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.65rem;">
+          Reduced Cognitive Fatigue
+        </h3>
+        <p style="font-size: 0.925rem; color: var(--text-secondary); line-height: 1.6;">
+          Soft violet and lavender wavelengths create visual serenity during late-night study sessions, minimizing eye strain compared to harsh high-contrast monitors.
+        </p>
+      </div>
+
+      <!-- Card 2: Mint -->
+      <div class="dr-card dr-card-mint" style="padding: 2rem;">
+        <div class="stat-icon success" style="margin-bottom: 1.25rem;">
+          <dr-icon name="check-circle" size="24"></dr-icon>
+        </div>
+        <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.65rem;">
+          Clear, Gentle Priority Cues
+        </h3>
+        <p style="font-size: 0.925rem; color: var(--text-secondary); line-height: 1.6;">
+          Color-coded tones highlight what matters without overwhelming you: soft blush for urgent 48h turn-ins, warm peach for upcoming work, and fresh mint for completed tasks.
+        </p>
+      </div>
+
+      <!-- Card 3: Peach -->
+      <div class="dr-card dr-card-peach" style="padding: 2rem;">
+        <div class="stat-icon yellow" style="margin-bottom: 1.25rem;">
+          <dr-icon name="flame" size="24"></dr-icon>
+        </div>
+        <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.65rem;">
+          Aesthetic Study Motivation
+        </h3>
+        <p style="font-size: 0.925rem; color: var(--text-secondary); line-height: 1.6;">
+          Your workspace looks and feels like a thoughtfully curated stationery desk with notebooks, clean rings, and celebratory confetti that makes planning genuinely enjoyable.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Final CTA Banner
        ========================================================================== -->
   <section style="padding: 5rem 2rem; max-width: 980px; margin: 0 auto; text-align: center;">
     <div class="dr-card dr-card-lavender" style="padding: 3.5rem 2rem; border-radius: var(--radius-2xl); position: relative; overflow: hidden;">
-      <div style="position: absolute; top: -30px; left: -30px; width: 140px; height: 140px; border-radius: 50%; background: var(--pastel-blush); opacity: 0.4; filter: blur(30px);"></div>
-      <div style="position: absolute; bottom: -30px; right: -30px; width: 140px; height: 140px; border-radius: 50%; background: var(--pastel-mint); opacity: 0.4; filter: blur(30px);"></div>
+      <div style="position: absolute; top: -30px; left: -30px; width: 140px; height: 140px; border-radius: 50%; background: var(--pastel-blush); opacity: 0.4; filter: blur(30px);" aria-hidden="true"></div>
+      <div style="position: absolute; bottom: -30px; right: -30px; width: 140px; height: 140px; border-radius: 50%; background: var(--pastel-mint); opacity: 0.4; filter: blur(30px);" aria-hidden="true"></div>
 
       <span class="handwritten-note" style="font-size: 1.6rem; color: var(--primary-700); margin-bottom: 0.75rem;">your future self will thank you</span>
-      <h2 style="font-size: 2.6rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em; margin-bottom: 1rem;">
+      <h2 style="font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em; margin-bottom: 1rem;">
         Ready to Master Your Deadlines?
       </h2>
-      <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 540px; margin: 0 auto 2.25rem;">
+      <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 540px; margin: 0 auto 2.25rem; line-height: 1.6;">
         Join students creating calm, balanced study habits with DeadlineRadar today.
       </p>
 
       <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-        <button class="btn btn-primary btn-lg btn-magnetic" ng-click="vm.getStarted()">
+        <button type="button" class="btn btn-primary btn-lg btn-magnetic" ng-click="vm.getStarted()">
           <span>Create Free Account</span>
           <dr-icon name="arrow-right" size="18"></dr-icon>
         </button>
@@ -429,28 +551,25 @@
     </div>
   </section>
 
-  <!-- Animated Pastel Studio Footer -->
-  <footer style="background: #FFFFFF; border-top: 1px solid var(--border-pastel-lavender); padding: 3rem 2rem; position: relative;">
-    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem;">
-      <div style="display: flex; align-items: center; gap: 0.75rem;">
-        <div class="sidebar-logo-icon" style="width: 36px; height: 36px;">
-          <dr-icon name="radar" size="18"></dr-icon>
+  <!-- ==========================================================================
+       Clean & Minimal Pastel Studio Footer
+       ========================================================================== -->
+  <footer class="landing-footer">
+    <div class="landing-footer-container">
+      <div class="landing-footer-brand">
+        <div class="sidebar-logo-icon" style="width: 38px; height: 38px;">
+          <dr-icon name="radar" size="20"></dr-icon>
         </div>
         <div>
-          <span style="font-weight: 800; font-family: var(--font-heading); font-size: 1.1rem; color: var(--text-primary);">DeadlineRadar</span>
-          <span style="display: block; font-size: 0.72rem; color: var(--text-muted);">Academic Workload Planner • University Engineering Project</span>
+          <span style="font-weight: 800; font-family: var(--font-heading); font-size: 1.15rem; color: var(--text-primary); letter-spacing: -0.02em;">DeadlineRadar</span>
+          <span style="display: block; font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem;">Academic Workload Planner • University Engineering Study Studio</span>
         </div>
       </div>
 
-      <div style="display: flex; align-items: center; gap: 1.75rem; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">
-        <a href="#/login">Login</a>
-        <a href="#/register">Register</a>
-        <a href="#/dashboard" ng-if="vm.isAuthenticated">Studio Dashboard</a>
-      </div>
-
-      <div style="font-size: 0.8rem; color: var(--text-muted);">
-        Crafted with <span style="color: var(--prio-high);">♥</span> for students everywhere • 2026
+      <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">
+        &copy; 2026 DeadlineRadar. Engineered for student productivity.
       </div>
     </div>
   </footer>
+
 </div>
